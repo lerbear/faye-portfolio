@@ -1420,7 +1420,7 @@ function scrollStrip(dir) {
     return;
   }
 
-  el.heroSub.textContent = `· Fangyu(Faye) Cai · 作品展示墙`;
+  if (el.heroSub) el.heroSub.textContent = `· Fangyu(Faye) Cai · 作品展示墙`;
 
   readUrl();       // 先从 URL 恢复筛选状态，再建胶囊
   buildFilters();

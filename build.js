@@ -137,24 +137,45 @@ const ABOUT = {
 function aboutCSS() {
   return `
 /* ===== About 覆盖层 ===== */
+/* 全覆盖：铺满整个视口，四周不留空隙；自带顶栏 */
 .ovl {
-  position: fixed; inset: 0; z-index: 15;
-  overflow-y: auto; overscroll-behavior: contain;
-  /* 斜向渐变：从白色（85%）过渡到透明，透出下面的页面 */
+  position: fixed; inset: 0; z-index: 25;
+  display: flex; flex-direction: column; overflow: hidden;
   background: linear-gradient(135deg,
-              rgba(255,255,255,.85) 0%,
-              rgba(255,255,255,.62) 34%,
-              rgba(255,255,255,.26) 66%,
-              rgba(255,255,255,0) 100%);
+              rgba(255,255,255,.94) 0%,
+              rgba(255,255,255,.78) 30%,
+              rgba(255,255,255,.38) 62%,
+              rgba(255,255,255,.06) 100%);
 }
 .ovl[hidden] { display: none; }
-.ovl::before {
-  content: ""; position: fixed; inset: -12% -22%; pointer-events: none;
+.ovl::before {           /* 斜向反光带，增加玻璃感 */
+  content: ""; position: absolute; inset: -12% -22%; pointer-events: none;
   background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,.5) 50%, transparent 58%);
+}
+/* 顶栏：左品牌名 + 右 ✕ */
+.ovl__bar {
+  flex: none; position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 40px;
+  background: rgba(255,255,255,.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
+  border-bottom: 1px solid rgba(20, 48, 31, .07);
+}
+.ovl__brand { font-size: 19px; font-weight: 700; letter-spacing: .01em; color: #111827; }
+.ovl__brand em { font-style: italic; font-weight: 400; color: #25965D; }
+.ovl__x {
+  font-size: 16px; line-height: 1; color: #111827; background: none; border: 0;
+  cursor: pointer; padding: 6px 10px; border-radius: 999px;
+  transition: background .2s ease, color .2s ease;
+}
+.ovl__x:hover { background: rgba(37,150,93,.14); color: #1b6e44; }
+.ovl__scroll {
+  flex: 1; overflow-y: auto; overscroll-behavior: contain;
+  padding: 34px 24px 90px;
 }
 .ovl__panel {
   position: relative; max-width: 880px; margin: 0 auto;
-  padding: 158px 24px 110px;
 }
 .ovl__card {
   background: rgba(255,255,255,.5);
@@ -199,25 +220,10 @@ function aboutCSS() {
   font-size: 14.5px; line-height: 1.65; }
 .ovl__dots::before { content: "•"; position: absolute; left: 0; color: #25965D; }
 
-/* 打开覆盖层时：导航加毛玻璃、原链接隐藏、出现 ✕ */
 body.about-open { overflow: hidden; }
-body.about-open .nav {
-  background: rgba(255,255,255,.62);
-  -webkit-backdrop-filter: blur(22px) saturate(1.5);
-  backdrop-filter: blur(22px) saturate(1.5);
-  box-shadow: 0 6px 24px rgba(15, 16, 21, .10);
-}
-body.about-open .nav__links,
-body.about-open .hero__links { visibility: hidden; opacity: 0; }
-.nav__close {
-  font-family: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont,
-               "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
-  font-size: 15px; line-height: 1.2; letter-spacing: .1em; color: #111827;
-  background: none; border: 0; cursor: pointer; padding: 0;
-}
-.nav__close:hover { color: #1b6e44; }
 @media (max-width: 720px) {
-  .ovl__panel { padding: 120px 18px 80px; }
+  .ovl__bar { padding: 16px 18px; }
+  .ovl__scroll { padding: 20px 14px 70px; }
   .ovl__card { padding: 34px 22px 40px; border-radius: 22px; }
   .ovl__exp-head { flex-direction: column; gap: 2px; }
 }
@@ -240,6 +246,11 @@ function aboutBody() {
   const BOX = 471.79;   // 原图坐标系尺寸，路径按这个走
   return ''
   + '<div class="ovl" id="ovlAbout" role="dialog" aria-modal="true" aria-label="关于我" hidden>\n'
+  + '  <header class="ovl__bar">\n'
+  + '    <span class="ovl__brand">Faye <em>Cai</em></span>\n'
+  + '    <button class="ovl__x" type="button" data-close aria-label="关闭">✕</button>\n'
+  + '  </header>\n'
+  + '  <div class="ovl__scroll">\n'
   + '  <div class="ovl__panel">\n'
   + '    <div class="ovl__card">\n'
   + '      <svg class="ovl__avatar" viewBox="0 0 ' + BOX + ' ' + BOX + '" role="img" aria-label="蔡芳瑜">\n'
@@ -265,36 +276,29 @@ function aboutJS() {
   'use strict';
   var ovl = document.getElementById('ovlAbout');
   if (!ovl) return;
-  var nav = document.querySelector('.nav') || document.querySelector('header');
-  var closeBtn = null;
-
-  function ensureCloseBtn() {
-    if (closeBtn || !nav) return;
-    closeBtn = document.createElement('button');
-    closeBtn.type = 'button';
-    closeBtn.className = 'nav__close';
-    closeBtn.setAttribute('aria-label', '关闭');
-    closeBtn.textContent = '\\u2715';
-    nav.appendChild(closeBtn);
-    closeBtn.addEventListener('click', function (e) { e.preventDefault(); close(); });
-  }
-
   function open() {
     ovl.hidden = false;
     document.body.classList.add('about-open');
-    ensureCloseBtn();
-    var f = ovl.querySelector('.ovl__avatar');
-    if (f) f.focus && f.focus();
+    var x = ovl.querySelector('[data-close]');
+    if (x) x.focus && x.focus();
   }
   function close() {
     ovl.hidden = true;
     document.body.classList.remove('about-open');
   }
 
+  // 开启入口：导航里的 /About，以及各页手写的 [data-open-about]
   document.querySelectorAll('[data-open-about]').forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); open(); });
   });
-  ovl.addEventListener('click', function (e) { if (e.target === ovl) close(); });
+
+  // 关闭：自己的 ✕、Esc、点击卡片以外的区域
+  ovl.querySelectorAll('[data-close]').forEach(function (b) {
+    b.addEventListener('click', function (e) { e.preventDefault(); close(); });
+  });
+  ovl.addEventListener('click', function (e) {
+    if (!e.target.closest('.ovl__card')) close();
+  });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !ovl.hidden) close();
   });
@@ -318,7 +322,13 @@ function syncWorkAbout() {
   const P = path.join(WORK, 'index.html');
   if (!fs.existsSync(P)) return;
   let s = fs.readFileSync(P, 'utf8');
-  if (s.includes('id="ovlAbout"')) { console.log('· work 已带 About 覆盖层'); return; }
+  // 先拆掉旧的注入块（幂等，方便改版后重灌）
+  const MARK = '<!-- ===== About 覆盖层（浮在当前页上，不跳转） ===== -->';
+  const i = s.indexOf(MARK);
+  if (i >= 0) {
+    const j = s.indexOf('</' + 'script>', i);
+    if (j >= 0) s = s.slice(0, i) + s.slice(j + 9);
+  }
   if (!s.includes('</body>')) { console.warn('⚠ work 页没有 </body>'); return; }
   fs.writeFileSync(P, s.replace('</body>', aboutSnippet() + '\n</body>'));
   console.log('✔ work：注入 About 覆盖层');
