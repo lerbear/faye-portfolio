@@ -72,12 +72,8 @@ input  { font: inherit; color: inherit; }
 
 .hero { padding: 40px 0 22px; }
 
-.hero__row {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-}
+/* 快捷链接现在放在标题下方、左对齐 */
+.hero__title { margin-bottom: 0; }
 
 /* 选中态：文字底色浅绿 + 文字深绿（对齐 case study 页） */
 ::selection { background: var(--brand-lime); color: var(--brand); }
@@ -962,10 +958,12 @@ cursor: pointer;
 
 /* ── 标题右侧的快捷链接（普通文档流，滚动即消失） ── */
 .hero__links {
-  display: flex;
-  align-items: center;
-  gap: 26px;
-  padding-bottom: 12px;
+display: flex;
+align-items: center;
+justify-content: flex-start;   /* 左对齐 */
+gap: 26px;
+margin-top: 20px;
+padding-bottom: 0;
 }
 .hero__links a {
   font-family: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont,
@@ -988,6 +986,6 @@ cursor: pointer;
 .hero__links a:hover::after { background: #25965D; }
 
 @media (max-width: 720px) {
-  .hero__links { gap: 16px; padding-bottom: 6px; }
+  .hero__links { gap: 16px; margin-top: 14px; }
   .hero__links a { font-size: 12.5px; letter-spacing: .08em; }
 }

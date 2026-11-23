@@ -103,7 +103,7 @@ const ABOUT = {
   education: [
     '<b>华南农业大学</b>　2020.09 – 2024.06',
     '广播电视编导学士 &amp; 法学双学位',
-    '绩点：4.07 / 5.00（专业排名：7 / 86，均分 90+）',
+    '绩点：4.07 / 5.00（Class Rank: 7 / 86）',
     '相关课程：媒介传播学 / 新媒体运营 / 电视广告制作 / 电视摄像 / 电视采访 / 法理学 / 商法 / 民法 / 国际经济法 / 合同法 / 司法文书写作'
   ],
   jobs: [
@@ -126,8 +126,8 @@ const ABOUT = {
   ],
   skills: [
     ['音视频制作', 'Premiere Pro / After Effects / Capcut / DaVinci Resolve'],
-    ['设计与网页', 'Figma / Canva / AI / ID（InDesign）/ WordPress（Gutenberg、Kadence Blocks）/ HTML · CSS · JS'],
-    ['营销与数据', 'YouTube SEO / Google Search Console · Analytics / UTM 追踪配置 / 线索录入 / CRM 操作'],
+    ['设计与网页', 'Figma / Canva / AI / ID（InDesign）/ WordPress'],
+    ['营销与数据', 'YouTube SEO / UTM 追踪配置 / 线索录入 / CRM 操作'],
     ['语言能力', '普通话（母语）· 客家话（母语）· 英语（流利，CET-6）· 日语（基础）'],
     ['个人兴趣', '绘画']
   ]
