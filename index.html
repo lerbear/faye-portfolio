@@ -252,12 +252,12 @@
 </section>
 </main>
 
-  <script>
+<script>
   (function () {
     'use strict';
 
 
-var NAV = [{"label":"/Project","href":"#projects"},{"label":"/Work","href":"/work/"},{"label":"/About","href":"/about/"}];
+var NAV = [{"label":"/Project","href":"#projects"},{"label":"/Work","href":"/work/"},{"label":"/About","href":"#about","overlay":true}];
 var navBox = document.getElementById('navLinks');
 NAV.forEach(function (item) {
   if (item.close) {
@@ -271,6 +271,15 @@ NAV.forEach(function (item) {
       if (window.history.length > 1) window.history.back();
       else window.location.href = '/';
     });
+    return;
+  }
+  if (item.overlay) {
+    var o = document.createElement('a');
+    o.href = item.href || '#about';
+    o.textContent = item.label;
+    o.setAttribute('data-open-about', '');
+    o.setAttribute('role', 'button');
+    navBox.appendChild(o);
     return;
   }
   var a = document.createElement('a');
@@ -305,5 +314,202 @@ NAV.forEach(function (item) {
     onScroll();
   })();
   </script>
+
+
+<!-- ===== About 覆盖层（浮在当前页上，不跳转） ===== -->
+<style>
+/* ===== About 覆盖层 ===== */
+.ovl {
+  position: fixed; inset: 0; z-index: 15;
+  overflow-y: auto; overscroll-behavior: contain;
+  /* 斜向渐变：从白色（85%）过渡到透明，透出下面的页面 */
+  background: linear-gradient(135deg,
+              rgba(255,255,255,.85) 0%,
+              rgba(255,255,255,.62) 34%,
+              rgba(255,255,255,.26) 66%,
+              rgba(255,255,255,0) 100%);
+}
+.ovl[hidden] { display: none; }
+.ovl::before {
+  content: ""; position: fixed; inset: -12% -22%; pointer-events: none;
+  background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,.5) 50%, transparent 58%);
+}
+.ovl__panel {
+  position: relative; max-width: 880px; margin: 0 auto;
+  padding: 158px 24px 110px;
+}
+.ovl__card {
+  background: rgba(255,255,255,.5);
+  -webkit-backdrop-filter: blur(26px) saturate(1.4);
+  backdrop-filter: blur(26px) saturate(1.4);
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 28px;
+  padding: 54px 56px 60px;
+  box-shadow: 0 30px 80px rgba(16, 60, 38, .16);
+}
+/* 头像是异形相框（不是正圆）：形状由内联 SVG 的 clipPath 决定 */
+.ovl__avatar {
+  display: block; width: 132px; height: 132px;
+  margin: 0 auto 22px;
+  filter: drop-shadow(0 12px 26px rgba(16, 60, 38, .20));
+}
+.ovl__card h1 {
+  font-size: clamp(26px, 3vw, 36px); font-weight: 700; letter-spacing: -.02em;
+  color: #111827; text-align: center; margin: 0;
+}
+.ovl__card h1 span { display: block; font-size: .5em; font-weight: 500;
+  letter-spacing: .14em; color: #6B7280; margin-top: 6px; }
+.ovl__tagline { text-align: center; color: #1b6e44; font-size: clamp(14px,1.4vw,17px);
+  margin: 14px 0 0; letter-spacing: .04em; }
+.ovl__sec { margin-top: 40px; }
+.ovl__sec > h2 {
+  font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(20,48,31,.55); margin: 0 0 14px; padding-bottom: 8px;
+  border-bottom: 1px solid rgba(20,48,31,.10); font-weight: 600;
+}
+.ovl__sec ul { list-style: none; margin: 0; padding: 0; }
+.ovl__sec li { margin-bottom: 6px; color: #4B5563; font-size: 14.5px; line-height: 1.7; }
+.ovl__sec li b { color: #111827; font-weight: 600; }
+.ovl__exp { margin-bottom: 20px; }
+.ovl__exp:last-child { margin-bottom: 0; }
+.ovl__exp-head { display: flex; justify-content: space-between; align-items: baseline;
+  gap: 14px; flex-wrap: wrap; }
+.ovl__exp-head b { color: #111827; font-weight: 600; }
+.ovl__exp-head time { color: #1b6e44; font-size: 13px; white-space: nowrap; }
+.ovl__exp-role { color: #4B5563; margin: 4px 0 8px; font-size: 14.5px; }
+.ovl__dots { position: relative; padding-left: 16px; margin-bottom: 7px; color: #4B5563;
+  font-size: 14.5px; line-height: 1.65; }
+.ovl__dots::before { content: "•"; position: absolute; left: 0; color: #25965D; }
+
+/* 打开覆盖层时：导航加毛玻璃、原链接隐藏、出现 ✕ */
+body.about-open { overflow: hidden; }
+body.about-open .nav {
+  background: rgba(255,255,255,.62);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: 0 6px 24px rgba(15, 16, 21, .10);
+}
+body.about-open .nav__links,
+body.about-open .hero__links { visibility: hidden; opacity: 0; }
+.nav__close {
+  font-family: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont,
+               "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 15px; line-height: 1.2; letter-spacing: .1em; color: #111827;
+  background: none; border: 0; cursor: pointer; padding: 0;
+}
+.nav__close:hover { color: #1b6e44; }
+@media (max-width: 720px) {
+  .ovl__panel { padding: 120px 18px 80px; }
+  .ovl__card { padding: 34px 22px 40px; border-radius: 22px; }
+  .ovl__exp-head { flex-direction: column; gap: 2px; }
+}
+</style>
+<div class="ovl" id="ovlAbout" role="dialog" aria-modal="true" aria-label="关于我" hidden>
+  <div class="ovl__panel">
+    <div class="ovl__card">
+      <svg class="ovl__avatar" viewBox="0 0 471.79 471.79" role="img" aria-label="蔡芳瑜">
+        <defs><clipPath id="aboutAvatarClip" clipPathUnits="userSpaceOnUse"><path d="M463.47,309.70C463.47,368.91 418.61,416.92 363.27,416.92C341.45,416.92 321.25,409.44 304.80,396.77C285.19,437.16 245.74,464.75 200.26,464.75C135.23,464.75 82.53,408.35 82.53,338.78C82.53,334.84 82.70,330.94 83.03,327.10C35.87,318.40 -0.00,274.41 -0.00,221.47C-0.00,162.26 44.86,114.26 100.20,114.26C100.20,55.05 145.06,7.05 200.40,7.05C229.29,7.05 255.32,20.14 273.60,41.06C294.65,19.97 322.94,7.05 354.06,7.05C419.08,7.05 471.79,63.45 471.79,133.02C471.79,171.75 455.45,206.39 429.75,229.50C450.43,249.14 463.47,277.79 463.47,309.70Z"/></clipPath></defs>
+        <image href="/assets/about-avatar.webp" x="0" y="0" width="471.79" height="471.79" preserveAspectRatio="xMidYMid slice" clip-path="url(#aboutAvatarClip)"/>
+      </svg>
+      <h1>蔡芳瑜 <span>FAYE CAI</span></h1>
+      <p class="ovl__tagline">B2B 内容营销与海外视频增长</p>
+      <section class="ovl__sec">
+        <h2>教育背景</h2>
+        <ul>
+          <li><b>华南农业大学</b>　2020.09 – 2024.06</li>
+          <li>广播电视编导学士 &amp; 法学双学位</li>
+          <li>绩点：4.07 / 5.00（专业排名：7 / 86，均分 90+）</li>
+          <li>相关课程：媒介传播学 / 新媒体运营 / 电视广告制作 / 电视摄像 / 电视采访 / 法理学 / 商法 / 民法 / 国际经济法 / 合同法 / 司法文书写作</li>
+        </ul>
+      </section>
+      <section class="ovl__sec">
+        <h2>工作与实习经历</h2>
+        <div class="ovl__exp">
+          <div class="ovl__exp-head"><b>赛业生物科技 (Cyagen Biosciences)</b><time>广州 · 2024.07 – 2025.11</time></div>
+          <p class="ovl__exp-role">国际市场部视频运营专员</p>
+          <ul>
+            <li class="ovl__dots">海外视频全链路制作：独立策划并制作面向全球市场的 B2B 生命科学视频，涵盖科普白板动画、产品操作教程、视频播客及活动宣发与 ZOOM / YouTube 直播统筹。</li>
+            <li class="ovl__dots">YouTube 增长与数据追踪：执行频道日常 SEO 优化，配置 UTM 追踪链接以监测渠道流量，支持商业线索获取。</li>
+            <li class="ovl__dots">精准线索获取与受众转化：统筹多场全球 Webinar，吸引来自 Genentech（基因泰克）、莫斯科国立大学等顶尖机构的决策人员观看；通过视觉节奏优化，使 46 分钟的网络研讨会实现 51.6% 的平均完播度，有效建立学术信任并沉淀高价值线索。</li>
+            <li class="ovl__dots">跨团队营销与 CRM 协作：结合不同国家/地区社媒平台特性（LinkedIn / 韩国展会等），围绕业务目标制作展会视频及社媒视觉材料；负责视频渠道的 CRM 线索录入，实现视觉内容与整体营销策略的高效协同。</li>
+          </ul>
+        </div>
+        <div class="ovl__exp">
+          <div class="ovl__exp-head"><b>Lilie IELTS</b><time>远程兼职 · 2025.12 – 至今</time></div>
+          <p class="ovl__exp-role">海外市场助理</p>
+          <ul>
+            <li class="ovl__dots">视频与双语字幕精校：负责长视频教育内容剪辑、画面视觉排版及双语字幕制作。</li>
+            <li class="ovl__dots">网页内容维护：基于 WordPress 进行课程网页的内容更新。</li>
+          </ul>
+        </div>
+        <div class="ovl__exp">
+          <div class="ovl__exp-head"><b>广东广播电视台 · 教育频道</b><time>广州 · 2023.12 – 2024.03</time></div>
+          <p class="ovl__exp-role">新媒体实习生</p>
+          <ul>
+            <li class="ovl__dots">参与《2024 粤港澳台青年元宵晚会》新媒体宣发短视频的脚本策划、现场拍摄与后期剪辑，以及平台运营（抖音、视频号）。</li>
+          </ul>
+        </div>
+        <div class="ovl__exp">
+          <div class="ovl__exp-head"><b>南方都市报 · 南都大数据研究院</b><time>广州 · 2023.11 – 2023.12</time></div>
+          <p class="ovl__exp-role">数据新闻视频实习生</p>
+          <ul>
+            <li class="ovl__dots">负责新闻选题的资料搜索与核查，以及数据可视化短视频制作。</li>
+          </ul>
+        </div>
+      </section>
+      <section class="ovl__sec">
+        <h2>技能与语言</h2>
+        <ul>
+          <li><b>音视频制作</b>　Premiere Pro / After Effects / Capcut / DaVinci Resolve</li>
+          <li><b>设计与网页</b>　Figma / Canva / AI / ID（InDesign）/ WordPress（Gutenberg、Kadence Blocks）/ HTML · CSS · JS</li>
+          <li><b>营销与数据</b>　YouTube SEO / Google Search Console · Analytics / UTM 追踪配置 / 线索录入 / CRM 操作</li>
+          <li><b>语言能力</b>　普通话（母语）· 客家话（母语）· 英语（流利，CET-6）· 日语（基础）</li>
+          <li><b>个人兴趣</b>　绘画</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var ovl = document.getElementById('ovlAbout');
+  if (!ovl) return;
+  var nav = document.querySelector('.nav') || document.querySelector('header');
+  var closeBtn = null;
+
+  function ensureCloseBtn() {
+    if (closeBtn || !nav) return;
+    closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'nav__close';
+    closeBtn.setAttribute('aria-label', '关闭');
+    closeBtn.textContent = '\u2715';
+    nav.appendChild(closeBtn);
+    closeBtn.addEventListener('click', function (e) { e.preventDefault(); close(); });
+  }
+
+  function open() {
+    ovl.hidden = false;
+    document.body.classList.add('about-open');
+    ensureCloseBtn();
+    var f = ovl.querySelector('.ovl__avatar');
+    if (f) f.focus && f.focus();
+  }
+  function close() {
+    ovl.hidden = true;
+    document.body.classList.remove('about-open');
+  }
+
+  document.querySelectorAll('[data-open-about]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); open(); });
+  });
+  ovl.addEventListener('click', function (e) { if (e.target === ovl) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !ovl.hidden) close();
+  });
+})();
+</script>
+
 </body>
 </html>

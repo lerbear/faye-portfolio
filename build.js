@@ -44,7 +44,7 @@ function navFor(onIndex) {
   return [
     { label: '/Project', href: onIndex ? '#projects' : '/#projects' },
     { label: '/Work', href: '/work/' },        // 真实页面（作品墙）
-    { label: '/About', href: '/about/' },      // 真实页面
+    { label: '/About', href: '#about', overlay: true }   // 浮层，不跳转
   ];
 }
 const NAV = navFor(true);   // 首页
@@ -67,12 +67,260 @@ NAV.forEach(function (item) {
     });
     return;
   }
+  if (item.overlay) {
+    var o = document.createElement('a');
+    o.href = item.href || '#about';
+    o.textContent = item.label;
+    o.setAttribute('data-open-about', '');
+    o.setAttribute('role', 'button');
+    navBox.appendChild(o);
+    return;
+  }
   var a = document.createElement('a');
   a.href = item.href || '#';
   a.textContent = item.label;
   navBox.appendChild(a);
 });
 `;
+
+// 头像的异形裁切路径（设计里不是正圆）
+const AVATAR_CLIP_D = (function () {
+  try {
+    const s = fs.readFileSync(path.join(ROOT, 'assets', 'about-clip.svg'), 'utf8');
+    return (s.match(/<path d="([^"]+)"/) || [])[1] || '';
+  } catch (e) { return ''; }
+})();
+
+// ============================================================
+// About —— 全站「覆盖层」：不换页面、地址不变，只是浮在当前页上
+// 打开后导航右侧变成 ✕，点 ✕ / Esc / 点空白处关闭
+// ============================================================
+const ABOUT = {
+  name: '蔡芳瑜',
+  en: 'FAYE CAI',
+  tagline: 'B2B 内容营销与海外视频增长',
+  avatar: '/assets/about-avatar.webp',
+  education: [
+    '<b>华南农业大学</b>　2020.09 – 2024.06',
+    '广播电视编导学士 &amp; 法学双学位',
+    '绩点：4.07 / 5.00（专业排名：7 / 86，均分 90+）',
+    '相关课程：媒介传播学 / 新媒体运营 / 电视广告制作 / 电视摄像 / 电视采访 / 法理学 / 商法 / 民法 / 国际经济法 / 合同法 / 司法文书写作'
+  ],
+  jobs: [
+    ['赛业生物科技 (Cyagen Biosciences)', '广州 · 2024.07 – 2025.11', '国际市场部视频运营专员', [
+      '海外视频全链路制作：独立策划并制作面向全球市场的 B2B 生命科学视频，涵盖科普白板动画、产品操作教程、视频播客及活动宣发与 ZOOM / YouTube 直播统筹。',
+      'YouTube 增长与数据追踪：执行频道日常 SEO 优化，配置 UTM 追踪链接以监测渠道流量，支持商业线索获取。',
+      '精准线索获取与受众转化：统筹多场全球 Webinar，吸引来自 Genentech（基因泰克）、莫斯科国立大学等顶尖机构的决策人员观看；通过视觉节奏优化，使 46 分钟的网络研讨会实现 51.6% 的平均完播度，有效建立学术信任并沉淀高价值线索。',
+      '跨团队营销与 CRM 协作：结合不同国家/地区社媒平台特性（LinkedIn / 韩国展会等），围绕业务目标制作展会视频及社媒视觉材料；负责视频渠道的 CRM 线索录入，实现视觉内容与整体营销策略的高效协同。'
+    ]],
+    ['Lilie IELTS', '远程兼职 · 2025.12 – 至今', '海外市场助理', [
+      '视频与双语字幕精校：负责长视频教育内容剪辑、画面视觉排版及双语字幕制作。',
+      '网页内容维护：基于 WordPress 进行课程网页的内容更新。'
+    ]],
+    ['广东广播电视台 · 教育频道', '广州 · 2023.12 – 2024.03', '新媒体实习生', [
+      '参与《2024 粤港澳台青年元宵晚会》新媒体宣发短视频的脚本策划、现场拍摄与后期剪辑，以及平台运营（抖音、视频号）。'
+    ]],
+    ['南方都市报 · 南都大数据研究院', '广州 · 2023.11 – 2023.12', '数据新闻视频实习生', [
+      '负责新闻选题的资料搜索与核查，以及数据可视化短视频制作。'
+    ]]
+  ],
+  skills: [
+    ['音视频制作', 'Premiere Pro / After Effects / Capcut / DaVinci Resolve'],
+    ['设计与网页', 'Figma / Canva / AI / ID（InDesign）/ WordPress（Gutenberg、Kadence Blocks）/ HTML · CSS · JS'],
+    ['营销与数据', 'YouTube SEO / Google Search Console · Analytics / UTM 追踪配置 / 线索录入 / CRM 操作'],
+    ['语言能力', '普通话（母语）· 客家话（母语）· 英语（流利，CET-6）· 日语（基础）'],
+    ['个人兴趣', '绘画']
+  ]
+};
+
+// 覆盖层样式：斜向渐变（白 85% → 透明）+ 毛玻璃面板
+function aboutCSS() {
+  return `
+/* ===== About 覆盖层 ===== */
+.ovl {
+  position: fixed; inset: 0; z-index: 15;
+  overflow-y: auto; overscroll-behavior: contain;
+  /* 斜向渐变：从白色（85%）过渡到透明，透出下面的页面 */
+  background: linear-gradient(135deg,
+              rgba(255,255,255,.85) 0%,
+              rgba(255,255,255,.62) 34%,
+              rgba(255,255,255,.26) 66%,
+              rgba(255,255,255,0) 100%);
+}
+.ovl[hidden] { display: none; }
+.ovl::before {
+  content: ""; position: fixed; inset: -12% -22%; pointer-events: none;
+  background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,.5) 50%, transparent 58%);
+}
+.ovl__panel {
+  position: relative; max-width: 880px; margin: 0 auto;
+  padding: 158px 24px 110px;
+}
+.ovl__card {
+  background: rgba(255,255,255,.5);
+  -webkit-backdrop-filter: blur(26px) saturate(1.4);
+  backdrop-filter: blur(26px) saturate(1.4);
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 28px;
+  padding: 54px 56px 60px;
+  box-shadow: 0 30px 80px rgba(16, 60, 38, .16);
+}
+/* 头像是异形相框（不是正圆）：形状由内联 SVG 的 clipPath 决定 */
+.ovl__avatar {
+  display: block; width: 132px; height: 132px;
+  margin: 0 auto 22px;
+  filter: drop-shadow(0 12px 26px rgba(16, 60, 38, .20));
+}
+.ovl__card h1 {
+  font-size: clamp(26px, 3vw, 36px); font-weight: 700; letter-spacing: -.02em;
+  color: #111827; text-align: center; margin: 0;
+}
+.ovl__card h1 span { display: block; font-size: .5em; font-weight: 500;
+  letter-spacing: .14em; color: #6B7280; margin-top: 6px; }
+.ovl__tagline { text-align: center; color: #1b6e44; font-size: clamp(14px,1.4vw,17px);
+  margin: 14px 0 0; letter-spacing: .04em; }
+.ovl__sec { margin-top: 40px; }
+.ovl__sec > h2 {
+  font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(20,48,31,.55); margin: 0 0 14px; padding-bottom: 8px;
+  border-bottom: 1px solid rgba(20,48,31,.10); font-weight: 600;
+}
+.ovl__sec ul { list-style: none; margin: 0; padding: 0; }
+.ovl__sec li { margin-bottom: 6px; color: #4B5563; font-size: 14.5px; line-height: 1.7; }
+.ovl__sec li b { color: #111827; font-weight: 600; }
+.ovl__exp { margin-bottom: 20px; }
+.ovl__exp:last-child { margin-bottom: 0; }
+.ovl__exp-head { display: flex; justify-content: space-between; align-items: baseline;
+  gap: 14px; flex-wrap: wrap; }
+.ovl__exp-head b { color: #111827; font-weight: 600; }
+.ovl__exp-head time { color: #1b6e44; font-size: 13px; white-space: nowrap; }
+.ovl__exp-role { color: #4B5563; margin: 4px 0 8px; font-size: 14.5px; }
+.ovl__dots { position: relative; padding-left: 16px; margin-bottom: 7px; color: #4B5563;
+  font-size: 14.5px; line-height: 1.65; }
+.ovl__dots::before { content: "•"; position: absolute; left: 0; color: #25965D; }
+
+/* 打开覆盖层时：导航加毛玻璃、原链接隐藏、出现 ✕ */
+body.about-open { overflow: hidden; }
+body.about-open .nav {
+  background: rgba(255,255,255,.62);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: 0 6px 24px rgba(15, 16, 21, .10);
+}
+body.about-open .nav__links,
+body.about-open .hero__links { visibility: hidden; opacity: 0; }
+.nav__close {
+  font-family: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont,
+               "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 15px; line-height: 1.2; letter-spacing: .1em; color: #111827;
+  background: none; border: 0; cursor: pointer; padding: 0;
+}
+.nav__close:hover { color: #1b6e44; }
+@media (max-width: 720px) {
+  .ovl__panel { padding: 120px 18px 80px; }
+  .ovl__card { padding: 34px 22px 40px; border-radius: 22px; }
+  .ovl__exp-head { flex-direction: column; gap: 2px; }
+}
+`;
+}
+
+function aboutBody() {
+  const edu = ABOUT.education.map(function (t) { return '          <li>' + t + '</li>'; }).join('\n');
+  const jobs = ABOUT.jobs.map(function (j) {
+    return '        <div class="ovl__exp">\n'
+      + '          <div class="ovl__exp-head"><b>' + esc(j[0]) + '</b><time>' + esc(j[1]) + '</time></div>\n'
+      + '          <p class="ovl__exp-role">' + esc(j[2]) + '</p>\n'
+      + '          <ul>\n' + j[3].map(function (t) { return '            <li class="ovl__dots">' + esc(t) + '</li>'; }).join('\n') + '\n          </ul>\n'
+      + '        </div>';
+  }).join('\n');
+  const skills = ABOUT.skills.map(function (s) {
+    return '          <li><b>' + esc(s[0]) + '</b>　' + esc(s[1]) + '</li>';
+  }).join('\n');
+
+  const BOX = 471.79;   // 原图坐标系尺寸，路径按这个走
+  return ''
+  + '<div class="ovl" id="ovlAbout" role="dialog" aria-modal="true" aria-label="关于我" hidden>\n'
+  + '  <div class="ovl__panel">\n'
+  + '    <div class="ovl__card">\n'
+  + '      <svg class="ovl__avatar" viewBox="0 0 ' + BOX + ' ' + BOX + '" role="img" aria-label="蔡芳瑜">\n'
+  + '        <defs><clipPath id="aboutAvatarClip" clipPathUnits="userSpaceOnUse">'
+  + '<path d="' + AVATAR_CLIP_D + '"/></clipPath></defs>\n'
+  + '        <image href="' + ABOUT.avatar + '" x="0" y="0" width="' + BOX + '" height="' + BOX
+  + '" preserveAspectRatio="xMidYMid slice" clip-path="url(#aboutAvatarClip)"/>\n'
+  + '      </svg>\n'
+  + '      <h1>' + esc(ABOUT.name) + ' <span>' + esc(ABOUT.en) + '</span></h1>\n'
+  + '      <p class="ovl__tagline">' + esc(ABOUT.tagline) + '</p>\n'
+  + '      <section class="ovl__sec">\n        <h2>教育背景</h2>\n        <ul>\n' + edu + '\n        </ul>\n      </section>\n'
+  + '      <section class="ovl__sec">\n        <h2>工作与实习经历</h2>\n' + jobs + '\n      </section>\n'
+  + '      <section class="ovl__sec">\n        <h2>技能与语言</h2>\n        <ul>\n' + skills + '\n        </ul>\n      </section>\n'
+  + '    </div>\n'
+  + '  </div>\n'
+  + '</div>';
+}
+
+// 覆盖层的开关逻辑（每个页面注入一份）
+function aboutJS() {
+  return `
+(function () {
+  'use strict';
+  var ovl = document.getElementById('ovlAbout');
+  if (!ovl) return;
+  var nav = document.querySelector('.nav') || document.querySelector('header');
+  var closeBtn = null;
+
+  function ensureCloseBtn() {
+    if (closeBtn || !nav) return;
+    closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'nav__close';
+    closeBtn.setAttribute('aria-label', '关闭');
+    closeBtn.textContent = '\\u2715';
+    nav.appendChild(closeBtn);
+    closeBtn.addEventListener('click', function (e) { e.preventDefault(); close(); });
+  }
+
+  function open() {
+    ovl.hidden = false;
+    document.body.classList.add('about-open');
+    ensureCloseBtn();
+    var f = ovl.querySelector('.ovl__avatar');
+    if (f) f.focus && f.focus();
+  }
+  function close() {
+    ovl.hidden = true;
+    document.body.classList.remove('about-open');
+  }
+
+  document.querySelectorAll('[data-open-about]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); open(); });
+  });
+  ovl.addEventListener('click', function (e) { if (e.target === ovl) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !ovl.hidden) close();
+  });
+})();
+`;
+}
+
+// 组装成一段，注入到页面的 </body> 前
+function aboutSnippet() {
+  return '\n<!-- ===== About 覆盖层（浮在当前页上，不跳转） ===== -->\n'
+    + '<style>' + aboutCSS() + '</style>\n'
+    + aboutBody()
+    + '\n<script>' + aboutJS() + '</' + 'script>\n';
+}
+
+// 把 About 覆盖层注入 /work（幂等）
+function syncWorkAbout() {
+  const P = path.join(WORK, 'index.html');
+  if (!fs.existsSync(P)) return;
+  let s = fs.readFileSync(P, 'utf8');
+  if (s.includes('id="ovlAbout"')) { console.log('· work 已带 About 覆盖层'); return; }
+  if (!s.includes('</body>')) { console.warn('⚠ work 页没有 </body>'); return; }
+  fs.writeFileSync(P, s.replace('</body>', aboutSnippet() + '\n</body>'));
+  console.log('✔ work：注入 About 覆盖层');
+}
+
 
 // ---- 右栏文字（手写，可随意改）----
 const INTRO = {
@@ -460,7 +708,7 @@ __PROJECT__
 </section>
 </main>
 
-  <script>
+<script>
   (function () {
     'use strict';
 
@@ -491,6 +739,8 @@ ${NAV_JS(NAV, false)}
     onScroll();
   })();
   </script>
+
+${aboutSnippet()}
 </body>
 </html>
 `;
@@ -543,8 +793,8 @@ fs.writeFileSync(path.join(ROOT, 'index.html'), index);
 // ============================================================
 const WALL = path.join(ROOT, '..', 'portfolio-wall');
 const WORK = path.join(ROOT, 'work');
-const ABOUT = path.join(ROOT, 'about');
 const WORK_URL = 'work/';   // 相对路径，避免写死域名（换域名不用改代码）
+// 注：/about 已改为「覆盖层」，随每个页面注入，不再有独立目录。
 
 // ---- /Work：把作品墙搬进来并改造子路径 ----
 function buildWall() {
@@ -602,177 +852,6 @@ function buildWall() {
   console.log('✔ work/index.html、styles.css、layout.js、app.js、assets/、data/videos.json');
 }
 
-// ---- /About：覆盖层风格（斜向渐变 + 毛玻璃），导航为 ✕ 关闭 ----
-function buildAbout() {
-  fs.mkdirSync(ABOUT, { recursive: true });
-  const css = (INDEX.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '';
-
-  const jobs = [
-    ['赛业生物科技 (Cyagen Biosciences)', '广州 · 2024.07 – 2025.11', '国际市场部视频运营专员', [
-      '海外视频全链路制作：独立策划并制作面向全球市场的 B2B 生命科学视频，涵盖科普白板动画、产品操作教程、视频播客及活动宣发与 ZOOM / YouTube 直播统筹。',
-      'YouTube 增长与数据追踪：执行频道日常 SEO 优化，配置 UTM 追踪链接以监测渠道流量，支持商业线索获取。',
-      '精准线索获取与受众转化：统筹多场全球 Webinar，吸引来自 Genentech（基因泰克）、莫斯科国立大学等顶尖机构的决策人员观看；通过视觉节奏优化，使 46 分钟的网络研讨会实现 51.6% 的平均完播度，有效建立学术信任并沉淀高价值线索。',
-      '跨团队营销与 CRM 协作：结合不同国家/地区社媒平台特性（LinkedIn / 韩国展会等），围绕业务目标制作展会视频及社媒视觉材料；负责视频渠道的 CRM 线索录入，实现视觉内容与整体营销策略的高效协同。'
-    ]],
-    ['Lilie IELTS', '远程兼职 · 2025.12 – 至今', '自由职业视频与网页内容维护', [
-      '视频与双语字幕精校：负责长视频教育内容剪辑、画面视觉排版及双语字幕制作。',
-      '网页内容维护：基于 WordPress 进行课程网页的内容更新。'
-    ]],
-    ['广东广播电视台 · 教育频道', '广州 · 2023.12 – 2024.03', '新媒体实习生', [
-      '参与《2024 粤港澳台青年元宵晚会》新媒体宣发短视频的脚本策划、现场拍摄与后期剪辑，以及平台运营（抖音、视频号）。'
-    ]],
-    ['南方都市报 · 南都大数据研究院', '广州 · 2023.11 – 2023.12', '数据新闻视频实习生', [
-      '负责新闻选题的资料搜索与核查，以及数据可视化短视频制作。'
-    ]]
-  ];
-
-  const jobHtml = jobs.map(function (j) {
-    return '        <div class="exp">\n'
-      + '          <div class="exp__head"><b>' + esc(j[0]) + '</b><time>' + esc(j[1]) + '</time></div>\n'
-      + '          <p class="exp__role">' + esc(j[2]) + '</p>\n'
-      + '          <ul class="exp__list">\n'
-      + j[3].map(function (t) { return '            <li>' + esc(t) + '</li>'; }).join('\n')
-      + '\n          </ul>\n        </div>';
-  }).join('\n');
-
-  const html = `<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(SITE.title)} · About</title>
-<meta name="description" content="${esc(SITE.description)}">
-<meta name="theme-color" content="${SITE.bgColor}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>${css}
-
-/* ===== About：覆盖层观感 ===== */
-/* 斜向渐变：白（85%）→ 透明，压在站点纸纹之上 */
-.about {
-  position: relative;
-  min-height: 100vh;
-  padding: 148px 24px 110px;
-  background: linear-gradient(135deg,
-              rgba(255,255,255,.85) 0%,
-              rgba(255,255,255,.62) 34%,
-              rgba(255,255,255,.26) 66%,
-              rgba(255,255,255,0) 100%);
-  overflow: hidden;
-}
-.about::before {           /* 斜向光带，增加一点“玻璃反光” */
-  content: "";
-  position: absolute; inset: -12% -22%;
-  pointer-events: none;
-  background: linear-gradient(115deg,
-              transparent 42%, rgba(255,255,255,.5) 50%, transparent 58%);
-}
-/* 毛玻璃面板 */
-.about__panel {
-  position: relative;
-  max-width: 880px;
-  margin: 0 auto;
-  padding: 54px 56px 60px;
-  border-radius: 28px;
-  background: rgba(255,255,255,.52);
-  -webkit-backdrop-filter: blur(26px) saturate(1.4);
-  backdrop-filter: blur(26px) saturate(1.4);
-  border: 1px solid rgba(255,255,255,.72);
-  box-shadow: 0 30px 80px rgba(16, 60, 38, .16);
-}
-.about__avatar {
-  width: 118px; height: 118px; border-radius: 50%;
-  object-fit: cover; display: block; margin: 0 auto 22px;
-  border: 3px solid rgba(255,255,255,.9);
-  box-shadow: 0 12px 30px rgba(16, 60, 38, .18);
-}
-.about__panel h1 {
-  font-size: clamp(26px, 3vw, 36px); font-weight: 700; letter-spacing: -.02em;
-  color: #111827; text-align: center; margin: 0;
-}
-.about__panel h1 span { display: block; font-size: .5em; font-weight: 500;
-  letter-spacing: .14em; color: #6B7280; margin-top: 6px; }
-.about__tagline { text-align: center; color: #1b6e44; font-size: clamp(14px,1.4vw,17px);
-  margin: 14px 0 0; letter-spacing: .04em; }
-.about__sec { margin-top: 40px; }
-.about__sec h2 {
-  font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase;
-  color: rgba(20,48,31,.55); margin: 0 0 14px; padding-bottom: 8px;
-  border-bottom: 1px solid rgba(20,48,31,.10); font-weight: 600;
-}
-.about__sec ul { list-style: none; margin: 0; padding: 0; }
-.education li { margin-bottom: 6px; color: #374151; }
-.education b { color: #111827; }
-.exp { margin-bottom: 20px; }
-.exp:last-child { margin-bottom: 0; }
-.exp__head { display: flex; justify-content: space-between; align-items: baseline;
-  gap: 14px; flex-wrap: wrap; }
-.exp__head b { color: #111827; font-weight: 600; }
-.exp__head time { color: #1b6e44; font-size: 13px; white-space: nowrap; }
-.exp__role { color: #4B5563; margin: 4px 0 8px; font-size: 14.5px; }
-.exp__list li { position: relative; padding-left: 16px; margin-bottom: 7px;
-  color: #4B5563; font-size: 14.5px; line-height: 1.65; }
-.exp__list li::before { content: "•"; position: absolute; left: 0; color: #25965D; }
-.skills li { color: #4B5563; margin-bottom: 6px; font-size: 14.5px; }
-.skills b { color: #111827; font-weight: 600; }
-@media (max-width: 720px) {
-  .about { padding: 118px 18px 80px; }
-  .about__panel { padding: 34px 22px 40px; border-radius: 22px; }
-  .exp__head { flex-direction: column; gap: 2px; }
-}
-</style>
-</head>
-<body>
-  <header class="nav">
-    <a class="nav__logo" href="/">Faye <em>Cai</em></a>
-    <nav class="nav__links" id="navLinks" aria-label="主导航"></nav>
-  </header>
-
-  <main class="about">
-    <div class="about__panel">
-      <img class="about__avatar" src="/assets/about-avatar.webp" alt="蔡芳瑜">
-      <h1>蔡芳瑜 <span>FAYE CAI</span></h1>
-      <p class="about__tagline">B2B 内容营销与海外视频增长</p>
-
-      <section class="about__sec education">
-        <h2>教育背景</h2>
-        <ul>
-          <li><b>华南农业大学</b>　2020.09 – 2024.06</li>
-          <li>广播电视编导学士 &amp; 法学双学位</li>
-          <li>绩点：4.07 / 5.00（专业排名：7 / 86，均分 90+）</li>
-          <li>相关课程：媒介传播学 / 新媒体运营 / 电视广告制作 / 电视摄像 / 电视采访 / 法理学 / 商法 / 民法 / 国际经济法 / 合同法 / 司法文书写作</li>
-        </ul>
-      </section>
-
-      <section class="about__sec">
-        <h2>工作与实习经历</h2>
-${jobHtml}
-      </section>
-
-      <section class="about__sec skills">
-        <h2>技能与语言</h2>
-        <ul>
-          <li><b>音视频制作</b>　Premiere Pro / After Effects / Capcut / DaVinci Resolve</li>
-          <li><b>设计与网页</b>　Figma / Canva / WordPress（Gutenberg、Kadence Blocks）/ HTML · CSS · JS</li>
-          <li><b>营销与数据</b>　YouTube SEO / Google Search Console · Analytics / UTM 追踪配置 / 线索录入 / CRM 操作</li>
-          <li><b>语言能力</b>　普通话（母语）· 客家话（母语）· 英语（流利，CET-6）· 日语（基础）</li>
-          <li><b>个人兴趣</b>　绘画</li>
-        </ul>
-      </section>
-    </div>
-  </main>
-<script>
-${NAV_JS([], true)}
-</script>
-</body>
-</html>
-`;
-  fs.writeFileSync(path.join(ABOUT, 'index.html'), html);
-  console.log('✔ about/index.html（覆盖层风格，含 ✕ 关闭）');
-}
-
-
 // 深链接 fallback：作品墙是 SPA，详情页路径要回退到它自己的 index.html
 fs.writeFileSync(path.join(ROOT, '_redirects'),
   '/work/*  /work/index.html  200\n/video/*  /work/index.html  200\n');
@@ -786,7 +865,10 @@ if (SYNC_WALL) {
 } else {
   console.log('· 跳过 portfolio-wall 同步（墙以 work/ 为准；要整体重灌请加 --sync-wall）');
 }
-buildAbout();
+// About 改为全站覆盖层，不再生成独立页
+
+// /work 是墙本体，About 覆盖层直接注入它（不随 --sync-wall 走）
+syncWorkAbout();
 
 // 去重：像素相同的媒体只留一份
 let dedupLog = '';

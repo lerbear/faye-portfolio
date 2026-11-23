@@ -20,6 +20,11 @@ const types = {
 
 http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
+  // /work 补成 /work/（SPA 路由靠目录形式才认）
+  if (urlPath === '/work' || urlPath === '/about') {
+    res.writeHead(301, { Location: urlPath + '/' });
+    return res.end();
+  }
   let file = path.normalize(path.join(root, urlPath));
   if (!file.startsWith(root)) { res.writeHead(403); return res.end('forbidden'); }
   if (urlPath === '/' || fs.existsSync(file) && fs.statSync(file).isDirectory()) {
