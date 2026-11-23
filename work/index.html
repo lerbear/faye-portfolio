@@ -25,46 +25,6 @@
 <body>
 
 <div class="app">
-  <!-- ── 左侧图标导航 ─────────────────────────────────────── -->
-  <aside class="sidenav" aria-label="主导航">
-    <button class="sidenav__logo" aria-label="首页">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-        <path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="1.6" rx="2"/>
-        <path d="M10 9.5v5l4-2.5z" fill="currentColor"/>
-      </svg>
-    </button>
-    <nav class="sidenav__nav">
-      <button class="sidenav__item is-active" title="作品">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          <rect x="3" y="3" width="8" height="8" rx="1.5" fill="currentColor"/>
-          <rect x="13" y="3" width="8" height="8" rx="1.5" fill="currentColor" opacity=".45"/>
-          <rect x="3" y="13" width="8" height="8" rx="1.5" fill="currentColor" opacity=".45"/>
-          <rect x="13" y="13" width="8" height="8" rx="1.5" fill="currentColor" opacity=".45"/>
-        </svg>
-      </button>
-      <button class="sidenav__item" title="视频">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          <rect x="2.5" y="5" width="14" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M16.5 10.5l5-3v9l-5-3z" fill="currentColor"/>
-        </svg>
-      </button>
-      <button class="sidenav__item" title="收藏">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          <path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"
-                fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-        </svg>
-      </button>
-    </nav>
-    <div class="sidenav__spacer"></div>
-    <button class="sidenav__item" title="设置">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-        <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
-        <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"
-              stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-    </button>
-  </aside>
-
   <!-- ── 主区域 ──────────────────────────────────────────── -->
   <main class="main">
     <header class="hero">
@@ -73,7 +33,12 @@
           <h1 class="hero__title">/Work</h1>
           <p class="hero__sub" id="heroSub">Cyagen · YouTube 作品集</p>
         </div>
-        <div class="hero__count" id="resultCount"></div>
+        <nav class="hero__links" aria-label="快捷导航">
+          <a href="/">/home</a>
+          <a href="/#projects">/project</a>
+          <a href="/about/">/about</a>
+        </nav>
+        <span id="resultCount" hidden></span>
       </div>
 
       <nav class="tabs" role="tablist">

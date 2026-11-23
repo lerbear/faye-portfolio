@@ -58,47 +58,7 @@ input  { font: inherit; color: inherit; }
    骨架
    ============================================================ */
 
-.app { display: flex; min-height: 100vh; }
-
-/* —— 左侧导航（Canva 实测 70px 宽） —— */
-.sidenav {
-  flex: 0 0 70px;
-  width: 70px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 14px 0 18px;
-  background: var(--surface);
-  border-right: 1px solid var(--line-soft);
-  position: sticky;
-  top: 0;
-  height: 100vh;
-}
-
-.sidenav__logo {
-  width: 38px; height: 38px;
-  display: grid; place-items: center;
-  border-radius: var(--r-md);
-  color: var(--brand);
-  background: var(--brand-soft);
-  margin-bottom: 10px;
-}
-.sidenav__logo:hover { background: rgba(139, 61, 255, .16); }
-
-.sidenav__nav { display: flex; flex-direction: column; gap: 4px; }
-
-.sidenav__item {
-  width: 42px; height: 42px;
-  display: grid; place-items: center;
-  border-radius: var(--r-md);
-  color: var(--ink-3);
-  transition: background .15s, color .15s;
-}
-.sidenav__item:hover { background: rgba(15, 16, 21, .05); color: var(--ink); }
-.sidenav__item.is-active { background: var(--brand-soft); color: var(--brand); }
-
-.sidenav__spacer { flex: 1; }
+.app { display: block; min-height: 100vh; }
 
 .main {
   flex: 1;
@@ -869,24 +829,6 @@ cursor: pointer;
 
   .app { flex-direction: column; }
 
-  .sidenav {
-    position: fixed; left: 0; right: 0; bottom: 0; top: auto;
-    width: 100%; height: 58px;
-    flex: none;
-    flex-direction: row;
-    justify-content: space-around;
-    align-items: center;
-    padding: 0 8px calc(8px + env(safe-area-inset-bottom));
-    border-right: none;
-    border-top: 1px solid var(--line);
-    z-index: 60;
-  }
-  /* 关键：导航组原本仍是竖排，3×42px 会把 58px 的底栏顶乱 → 改横排 */
-  .sidenav__nav { flex-direction: row; gap: 2px; }
-  .sidenav__logo { width: 34px; height: 34px; margin-bottom: 0; }
-  .sidenav__item { width: 40px; height: 40px; }
-  .sidenav__spacer { display: none; }
-
   .main { padding: 0 14px 84px; }
 
   .hero { padding: 22px 0 16px; }
@@ -1017,3 +959,35 @@ cursor: pointer;
   cursor: pointer;
 }
 .detail__offline button:hover { background: rgba(255, 255, 255, .24); }
+
+/* ── 标题右侧的快捷链接（普通文档流，滚动即消失） ── */
+.hero__links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding-bottom: 12px;
+}
+.hero__links a {
+  font-family: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont,
+               "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: .1em;
+  color: rgba(17, 24, 39, .72);
+  text-decoration: none;
+  position: relative;
+  transition: color .25s ease, letter-spacing .3s ease;
+}
+.hero__links a::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: -5px; height: 1px;
+  background: transparent;
+  transition: background .25s ease;
+}
+.hero__links a:hover { color: #1b6e44; letter-spacing: .16em; }
+.hero__links a:hover::after { background: #25965D; }
+
+@media (max-width: 720px) {
+  .hero__links { gap: 16px; padding-bottom: 6px; }
+  .hero__links a { font-size: 12.5px; letter-spacing: .08em; }
+}
