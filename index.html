@@ -139,6 +139,13 @@
     .hero__intro .star { display: block; width: 200px; margin: -52px auto 12px; }
     .hero__intro h1, .hero__intro p { text-align: left; }
   }
+/* 关于我页的关闭按钮（复用导航链接的观感） */
+.nav__close { font-family: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont,
+              "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+              font-size: 15px; line-height: 1.2; letter-spacing: .1em;
+              color: rgba(17, 24, 39, .78); background: none; border: 0; padding: 0;
+              cursor: pointer; transition: color .25s ease; }
+.nav__close:hover { color: #1b6e44; }
 </style>
 </head>
 <body>
@@ -249,16 +256,29 @@
   (function () {
     'use strict';
 
-    var NAV = [{"label":"/Project","href":"#projects"},{"label":"/Work","href":"/work/"},{"label":"/About_Me","href":"/about/"}];
 
-    // 渲染右侧链接（DM Mono 大写，带下划线 hover）
-    var box = document.getElementById('navLinks');
-    NAV.forEach(function (item) {
-      var a = document.createElement('a');
-      a.href = item.href || '#';
-      a.textContent = item.label;
-      box.appendChild(a);
+var NAV = [{"label":"/Project","href":"#projects"},{"label":"/Work","href":"/work/"},{"label":"/About","href":"/about/"}];
+var navBox = document.getElementById('navLinks');
+NAV.forEach(function (item) {
+  if (item.close) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'nav__close';
+    b.setAttribute('aria-label', '关闭');
+    b.textContent = item.label;
+    navBox.appendChild(b);
+    b.addEventListener('click', function () {
+      if (window.history.length > 1) window.history.back();
+      else window.location.href = '/';
     });
+    return;
+  }
+  var a = document.createElement('a');
+  a.href = item.href || '#';
+  a.textContent = item.label;
+  navBox.appendChild(a);
+});
+
 
     // /Work：点击文件夹跳转。
     // 不用盖透明层（会挡住 iframe 里的 hover 展开），改成在 iframe 内部挂一个
