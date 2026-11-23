@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<!-- 支持 /work/<slug> 直达：所有相对路径统一按站点根解析 -->
+
+<title>作品展示墙 · Fangyu(Faye) Cai</title>
+<!-- 分享卡片（OG）：缩略图 assets/og-cover.jpg（1200×936，JPG 通用） -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="作品展示墙 · Fangyu(Faye) Cai">
+<meta property="og:description" content="Cyagen 多平台作品墙 · 视频 / 公众号 / 抖音 作品精选">
+<meta property="og:image" content="/work/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="936">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="作品展示墙 · Fangyu(Faye) Cai">
+<meta name="twitter:image" content="/work/assets/og-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+  <!-- ── 左侧图标导航 ─────────────────────────────────────── -->
+  <aside class="sidenav" aria-label="主导航">
+    <button class="sidenav__logo" aria-label="首页">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="1.6" rx="2"/>
+        <path d="M10 9.5v5l4-2.5z" fill="currentColor"/>
+      </svg>
+    </button>
+    <nav class="sidenav__nav">
+      <button class="sidenav__item is-active" title="作品">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <rect x="3" y="3" width="8" height="8" rx="1.5" fill="currentColor"/>
+          <rect x="13" y="3" width="8" height="8" rx="1.5" fill="currentColor" opacity=".45"/>
+          <rect x="3" y="13" width="8" height="8" rx="1.5" fill="currentColor" opacity=".45"/>
+          <rect x="13" y="13" width="8" height="8" rx="1.5" fill="currentColor" opacity=".45"/>
+        </svg>
+      </button>
+      <button class="sidenav__item" title="视频">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <rect x="2.5" y="5" width="14" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M16.5 10.5l5-3v9l-5-3z" fill="currentColor"/>
+        </svg>
+      </button>
+      <button class="sidenav__item" title="收藏">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"
+                fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </nav>
+    <div class="sidenav__spacer"></div>
+    <button class="sidenav__item" title="设置">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </aside>
+
+  <!-- ── 主区域 ──────────────────────────────────────────── -->
+  <main class="main">
+    <header class="hero">
+      <div class="hero__row">
+        <div>
+          <h1 class="hero__title">/Work</h1>
+          <p class="hero__sub" id="heroSub">Cyagen · YouTube 作品集</p>
+        </div>
+        <div class="hero__count" id="resultCount"></div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab is-active" role="tab" aria-selected="true">All</button>
+        <button class="tab" role="tab" aria-selected="false">YouTube</button>
+        <button class="tab" role="tab" aria-selected="false">LinkedIn</button>
+        <button class="tab" role="tab" aria-selected="false">公众号</button>
+        <button class="tab" role="tab" aria-selected="false">抖音</button>
+      </nav>
+
+      <div class="searchbar">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+          <input id="searchInput" type="search" placeholder="搜索类型、内容" autocomplete="off">
+        <button class="searchbar__clear" id="searchClear" hidden aria-label="清空">✕</button>
+      </div>
+
+      <div class="filters" id="filters"></div>
+    </header>
+
+    <div class="gallery" id="gallery"></div>
+    <p class="empty" id="empty" hidden>没有匹配的作品，试试换个筛选条件。</p>
+  </main>
+</div>
+
+<!-- ── 详情层 ─────────────────────────────────────────────── -->
+<div class="detail" id="detail" hidden>
+  <div class="detail__scrim" data-close></div>
+
+  <!-- 关闭按钮：纯图标悬在面板右上角外侧（Canva 式）；窄视口时由 CSS 收回面板内 -->
+  <div class="detail__inner">
+    <button class="detail__close" data-close aria-label="关闭">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <div class="detail__panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="detail__body">
+      <!-- 左列上下两个：视频 + 分镜条 -->
+      <div class="detail__main" id="detailMain">
+        <div class="stage" id="stage"></div>
+
+        <!-- 竖屏放大：仅移动端竖屏视频、播放时出现在预览右下空白处 -->
+        <button class="stage__zoom" id="stageZoom" type="button" aria-label="放大">
+          <svg class="ic-in" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M9 3.5H3.5V9M15 3.5h5.5V9M9 20.5H3.5V15M15 20.5h5.5V15"
+                  fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="ic-out" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M3.5 9V3.5H9M20.5 9V3.5H15M3.5 15v5.5H9M20.5 15v5.5H15"
+                  fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <!-- 分镜条：直接贴在预览下方，没有标题行也没有分割线 -->
+        <section class="filmstrip" aria-label="分镜">
+          <div class="filmstrip__stripwrap">
+            <div class="filmstrip__viewport" id="stripViewport">
+              <div class="filmstrip__track" id="stripTrack"></div>
+            </div>
+            <!-- 圆形箭头：叠在缩略图条上（对齐 Canva） -->
+            <button class="filmstrip__nav filmstrip__nav--prev" id="stripPrev" aria-label="上一段">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                <path d="M14.5 5L8 12l6.5 7" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="filmstrip__nav filmstrip__nav--next" id="stripNext" aria-label="下一段">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                <path d="M9.5 5L16 12l-6.5 7" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <!-- 滚动进度条：仅滑动时淡入，平时隐藏 -->
+            <div class="filmstrip__progress" aria-hidden="true"><i id="stripProgress"></i></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 右列一个：信息栏（标题也在这一栏，Canva 就是这么排的） -->
+      <aside class="info">
+        <h2 class="info__title" id="detailTitle"></h2>
+        <p class="info__meta" id="detailMeta"></p>
+
+        <div class="info__creator">
+          <img class="info__avatar" id="detailAvatar" src="cyagen-icon.png" alt="Cyagen">
+          <span class="info__by">
+            <b id="detailBy">Cyagen</b>
+            <small id="detailStats"></small>
+          </span>
+          <span class="info__pill" id="detailProduct"></span>
+        </div>
+
+        <div class="info__actions">
+          <a class="btn btn--primary" id="detailCta" target="_blank" rel="noopener noreferrer">
+            在 YouTube 打开
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <button class="iconbtn" id="detailCopy" title="复制链接" aria-label="复制链接">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+              <path d="M10 14a4 4 0 005.66 0l3-3A4 4 0 0012 4.34l-1.5 1.5M14 10a4 4 0 00-5.66 0l-3 3A4 4 0 0012 19.66l1.5-1.5"
+                    fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <p class="info__desc" id="detailDesc"></p>
+      </aside>
+    </div>
+    </div>
+  </div>
+</div>
+
+<script src="layout.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

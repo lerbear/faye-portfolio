@@ -1,0 +1,650 @@
+#!/usr/bin/env node
+/**
+ * 构建脚本 —— 生成「内嵌拼贴 + 手写右栏」的作品集首页。
+ *
+ * 用法：
+ *   1. 把 Canva「下载为 HTML」得到的文件放进 src/raw-landscape.html
+ *   2. node build.js
+ *
+ * 产出：
+ *   index.html                手写页：胶囊导航 + 布局 + 右栏文字；左栏 iframe 内嵌拼贴
+ *   components/collage.html   自包含拼贴组件（自己的字体/CSS/坐标），当黑盒用
+ *   assets/                   图片 / 字体（按内容哈希去重）
+ */
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const { execSync } = require('child_process');
+
+const ROOT = __dirname;
+const SRC = path.join(ROOT, 'src');
+const COMPONENTS = path.join(ROOT, 'components');
+const ASSETS = path.join(ROOT, 'assets');
+
+const SITE = {
+  title: '蔡芳瑜 · 作品集',
+  description: '蔡芳瑜（Faye Cai）的作品集 —— B2B 内容营销 / 新媒体运营 / 视觉叙事。',
+  bgColor: '#f7f1ea',
+};
+
+const CROP = 1080; // 从横版画布里取 x < CROP 的部分当左栏，右栏内容改手写
+
+// 项目区：从横版导出里提取内容，重排成手写响应式布局（图归图、字归字）
+const PROJECT_FILE = 'raw-project-landscape.html';
+const PROJECT_W = 1920;
+const PROJECT_H = 1080;
+
+// ---- 导航（改这里）----
+const ICO_GRID = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>';
+const ICO_IMAGE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.4"/><circle cx="8.6" cy="9.4" r="1.6"/><path d="M21 16l-5.2-5.2L8.5 18"/></svg>';
+const ICO_USER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.6 20a7.4 7.4 0 0 1 14.8 0"/></svg>';
+
+// 锚点只在首页有效；在其他页面里要指回首页的对应位置
+function navFor(onIndex) {
+  return [
+    { label: '/Project', href: onIndex ? '#projects' : '/#projects' },
+    { label: '/Work', href: '/work/' },        // 真实页面（作品墙）
+    { label: '/About_Me', href: '/about/' },   // 真实页面
+  ];
+}
+const NAV = navFor(true);   // 首页
+
+// ---- 右栏文字（手写，可随意改）----
+const INTRO = {
+  name: '蔡芳瑜',
+  lines: [
+    'B2B 内容营销 · 从流量到线索',
+    '擅长内容策略、跨渠道营销执行与销售赋能',
+    '3年+新媒体运营多边形战士',
+    '2年+海外内容营销',
+    '从策略判断到成片交付与数据复盘',
+  ],
+  tags: '○懂业务  ○做内容  ○带增长  ○高审美  ○强执行',
+};
+
+fs.mkdirSync(COMPONENTS, { recursive: true });
+fs.mkdirSync(ASSETS, { recursive: true });
+
+// ============ 资源去重 ============
+const written = new Map();
+function guessFontExt(buf) {
+  const m = buf.slice(0, 4).toString('latin1');
+  if (m === 'wOF2') return 'woff2';
+  if (m === 'wOFF') return 'woff';
+  if (m === 'OTTO') return 'otf';
+  if (buf[0] === 0 && buf[1] === 1) return 'ttf';
+  return 'bin';
+}
+function saveAsset(mime, b64) {
+  const buf = Buffer.from(b64, 'base64');
+  const hash = crypto.createHash('sha256').update(buf).digest('hex').slice(0, 16);
+  const ext = mime.startsWith('image/') ? mime.split('/')[1].replace('svg+xml', 'svg').replace('jpeg', 'jpg') : guessFontExt(buf);
+  const name = `${hash}.${ext}`;
+  if (!written.has(name)) { fs.writeFileSync(path.join(ASSETS, name), buf); written.set(name, buf.length); }
+  return 'assets/' + name;
+}
+const externalize = (html) => html.replace(/data:([^;]+);base64,([A-Za-z0-9+/=]+)/g, (m, mime, b64) => saveAsset(mime.trim(), b64));
+
+// ============ 拼贴组件 ============
+function buildCollage(page) {
+  const raw = fs.readFileSync(path.join(SRC, page.file), 'utf8');
+  const fontCss = (raw.match(/@font-face\s*\{[\s\S]*?\}/g) || []).join('\n  ').replace(/url\(assets\//g, 'url(../assets/');
+
+  const start = raw.indexOf('<div class="canvas">') + '<div class="canvas">'.length;
+  const end = raw.lastIndexOf('</div>', raw.indexOf('</body>'));
+  let inner = raw.slice(start, end);
+
+  inner = externalize(inner).replace(/src="assets\//g, 'src="../assets/');
+
+  // 1) 抽出铺满画布的背景图（当页面背景用），并从拼贴里删掉，避免双层叠加
+  let bgSrc = null;
+  inner = inner.replace(/<img [^>]*src="([^"]+)"[^>]*style="([^"]*)"[^>]*>/g, (tag, src, style) => {
+    if (bgSrc) return tag;
+    const wm = /width:([\d.]+)px/.exec(style);
+    const hm = /height:([\d.]+)px/.exec(style);
+    if (!wm || !hm) return tag;
+    if (parseFloat(wm[1]) >= page.w * 0.9 && parseFloat(hm[1]) >= page.h * 0.9) {
+      bgSrc = src.replace(/^\.\.\//, '');
+      return '';
+    }
+    return tag;
+  });
+
+  // 2) 去掉右栏（星芒图 + 中文介绍）→ 改由 index.html 手写
+  const starSrc = ((inner.match(/<img [^>]*src="([^"]*0717e879a03c9a46[^"]*)"/) || [])[1] || '').replace(/^\.\.\//, '') || null;
+  inner = inner.replace(/<img [^>]*0717e879a03c9a46[^>]*>/g, '');
+  inner = inner.replace(/<div [^>]*data-font-hash="YACkoCjjZNk_0"[^>]*>[\s\S]*?<\/div>/g, '');
+  inner = inner.replace(/<div [^>]*background-color:rgb\(255, 255, 255\)[^>]*><\/div>/g, '');
+  inner = inner.replace(/<[^>]*style="[^"]*left:([\d.]+)px[^"]*"[^>]*>/g, (tag, v) => parseFloat(v) >= CROP ? '' : tag);
+
+  // 坐标 px → %，字号/行高 px → cqw（用 (^|;) 前缀，避免 height 误伤 line-height）
+  const conv = (st, prop, base, unit, digits) => st.replace(
+    new RegExp('(^|;)\\s*' + prop + ':([\\d.]+)px', 'g'),
+    (m, pre, v) => pre + prop + ':' + (v / base * 100).toFixed(digits) + unit
+  );
+  inner = inner.replace(/style="([^"]*)"/g, (m, st) => {
+    let s = st;
+    s = conv(s, 'left', CROP, '%', 3);
+    s = conv(s, 'top', page.h, '%', 3);
+    s = conv(s, 'width', CROP, '%', 3);
+    s = conv(s, 'height', page.h, '%', 3);
+    s = conv(s, 'font-size', CROP, 'cqw', 4);
+    s = conv(s, 'line-height', CROP, 'cqw', 4);
+    return 'style="' + s + '"';
+  });
+  inner = inner.replace(/<img(?![^>]*loading=)/g, '<img loading="lazy" decoding="async"');
+
+  fs.writeFileSync(path.join(COMPONENTS, 'collage.html'), `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>拼贴</title>
+<style>
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:transparent}
+  .collage{position:relative;width:100%;height:100%;container-type:inline-size}
+  ${fontCss}
+</style>
+</head>
+<body>
+<div class="collage">
+${inner}
+</div>
+</body>
+</html>
+`);
+  return {
+    starSrc,
+    // 背景图给根目录的 index.html 用，去掉 ../ 前缀
+    heroBg: bgSrc || null,
+  };
+}
+
+// ============ 项目区：手写响应式布局（图归图、字归字） ============
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function buildProjectSection() {
+  const raw = fs.readFileSync(path.join(SRC, PROJECT_FILE), 'utf8');
+  const start = raw.indexOf('<div class="canvas">') + '<div class="canvas">'.length;
+  const end = raw.lastIndexOf('</div>', raw.indexOf('</body>'));
+  const inner = raw.slice(start, end);
+
+  const rectOf = (st) => ({
+    l: parseFloat((/left:(-?[\d.]+)px/.exec(st) || [0, 0])[1]),
+    t: parseFloat((/top:(-?[\d.]+)px/.exec(st) || [0, 0])[1]),
+    w: parseFloat((/width:([\d.]+)px/.exec(st) || [0, 0])[1]),
+    h: parseFloat((/height:([\d.]+)px/.exec(st) || [0, 0])[1]),
+  });
+  const area = (i) => i.w * i.h;
+
+  // 图片元素（含 dataURI）
+  const imgs = [...inner.matchAll(/<img [^>]*>/g)].map(m => {
+    const tag = m[0];
+    return {
+      src: (/src="([^"]+)"/.exec(tag) || [])[1] || '',
+      alt: (/alt="([^"]*)"/.exec(tag) || [])[1] || '',
+      ...rectOf((/style="([^"]*)"/.exec(tag) || [])[1] || ''),
+    };
+  }).filter(i => i.src);
+
+  // 文字元素
+  const texts = [...inner.matchAll(/<div[^>]*data-font-hash[^>]*style="([^"]*)"[^>]*>([\s\S]*?)<\/div>/g)].map(m => ({
+    fs: parseFloat((/font-size:([\d.]+)px/.exec(m[1]) || [0, 0])[1]),
+    ...rectOf(m[1]),
+    text: m[2].replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').trim(),
+  })).filter(t => t.text);
+
+  // 铺满画布的那张 = 背景图（拿去做区块底色，不当条目）
+  const bgImg = imgs.find(i => i.w >= PROJECT_W * 0.9 && i.h >= PROJECT_H * 0.9) || null;
+  const content = imgs.filter(i => i !== bgImg);
+
+  // 分类：大标题（左上最大图）、星芒（右侧大图）、序号（小图）
+  const byArea = [...content].sort((a, b) => area(b) - area(a));
+  const title = byArea.find(i => i.t < PROJECT_H * 0.35 && i.l < PROJECT_W * 0.65) || null;
+  const rest = content.filter(i => i !== title);
+  let star = null;
+  if (rest.length) {
+    star = rest.reduce((best, i) =>
+      (i.l > PROJECT_W * 0.55 && area(i) > area(best) ? i : best), rest[0]);
+    if (!(star.l > PROJECT_W * 0.55)) star = null;
+  }
+  // 序号按「行 → 列」排，和条目标题一一对应（避免相邻坐标猜错）
+  const nums = rest.filter(i => i !== star && i.w < 160)
+                   .sort((a, b) => Math.round(a.t / 200) - Math.round(b.t / 200) || a.l - b.l);
+
+  const heads = texts.filter(t => t.fs >= 30).sort((a, b) => a.t - b.t || a.l - b.l);
+  const bodies = texts.filter(t => t.fs < 30);
+
+  const items = heads.map((h, idx) => {
+    const num = nums[idx] || null;
+    const lines = bodies
+      .filter(b => Math.abs(b.l - h.l) < 170 && b.t > h.t && b.t < h.t + 230)
+      .sort((a, b) => a.t - b.t)
+      .map(b => b.text);
+    return { head: h.text, num, lines };
+  });
+
+  const out = ['<div class="proj">'];
+  if (title) out.push('  <img class="proj__title" src="' + externalize(title.src) + '" alt="' + esc(title.alt) + '">');
+  out.push('  <ol class="proj__list">');
+  items.forEach(it => {
+    out.push('    <li class="proj__item">');
+    if (it.num) out.push('      <img class="proj__num" src="' + externalize(it.num.src) + '" alt="">');
+    out.push('      <div class="proj__body">');
+    out.push('        <h3 class="proj__head">' + esc(it.head) + '</h3>');
+    it.lines.forEach(l => out.push('        <p class="proj__line">' + esc(l) + '</p>'));
+    out.push('      </div>');
+    out.push('    </li>');
+  });
+  out.push('  </ol>');
+  if (star) out.push('  <img class="proj__star" src="' + externalize(star.src) + '" alt="">');
+  out.push('</div>');
+  return { html: out.join('\n'), bgSrc: bgImg ? externalize(bgImg.src) : null };
+}
+
+// ============ 手写页 ============
+const INDEX = `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${SITE.title}</title>
+<meta name="description" content="${SITE.description}">
+<meta property="og:title" content="${SITE.title}">
+<meta property="og:description" content="${SITE.description}">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="${SITE.bgColor}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ 基础 ============ */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: ${SITE.bgColor} url(__BG__) center / cover no-repeat fixed;
+    color: #111827;
+    font: 16px/1.6 "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont,
+          "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; }
+
+  /* 选中文字底色：与作品墙一致（青柠底 + 深绿字） */
+  ::selection { background: #DBF8AA; color: #1b6e44; }
+  ::-moz-selection { background: #DBF8AA; color: #1b6e44; }
+
+  /* ============ 导航：顶部通栏（参考 code(5)：无底、左字标 + 右 DM Mono 链接） ============ */
+  html { scroll-behavior: smooth; }
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+         display: flex; justify-content: space-between; align-items: center;
+         padding: 28px 48px;
+         transition: background .3s ease, box-shadow .3s ease, padding .3s ease; }
+  /* 往下滑以后：只加透明玻璃底，高度/内边距不变（避免字看起来变小） */
+  .nav.is-scrolled { background: rgba(255,255,255,.74);
+                     -webkit-backdrop-filter: blur(20px) saturate(1.5);
+                     backdrop-filter: blur(20px) saturate(1.5);
+                     box-shadow: 0 6px 24px rgba(15, 16, 21, .10); }
+  .nav__logo { font-size: 19px; font-weight: 700; letter-spacing: .01em;
+               color: #111827; text-decoration: none;
+               transition: color .25s ease; }
+  .nav__logo:hover { color: #1b6e44; }
+  .nav__logo em { font-style: italic; font-weight: 400; color: #25965D; }
+  .nav__links { display: flex; gap: 30px; align-items: center; }
+  /* 字体跟随本项目（作品墙）：Plus Jakarta Sans + Noto Sans SC */
+  .nav__logo, .nav__links a { font-family: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont,
+                                  "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .nav__links a { font-size: 15px; line-height: 1.2; letter-spacing: .1em;
+                  color: rgba(17, 24, 39, .78); text-decoration: none; position: relative;
+                  transition: color .25s ease, letter-spacing .3s ease; }
+  /* 下划线用伪元素画，避免 padding 把文字顶偏、破坏与左边的对齐 */
+  .nav__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px;
+                         background: transparent; transition: background .25s ease; }
+  .nav__links a:hover { color: #1b6e44; letter-spacing: .16em; }
+  .nav__links a:hover::after { background: #25965D; }
+
+  /* ============ Hero：左拼贴 + 右介绍 ============ */
+  .hero { display: flex; align-items: center; gap: 3.5%; max-width: 1700px; margin: 0 auto;
+          min-height: 100vh; padding: 120px 48px 48px; }
+  /* 按视口高度封顶，避免拼贴过高溢出屏幕 */
+  .hero__collage { flex: 0 0 auto; width: min(66%, 80vh); min-width: 0; }
+  .collage-frame { position: relative; width: 100%; aspect-ratio: ${CROP} / 1081; overflow: hidden; }
+  .collage-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+
+  .hero__intro { flex: 1 1 auto; min-width: 0; padding-left: 2%; }
+  /* 星芒：固定尺寸 + 居中（和竖版一致），放在文字上方 */
+  .hero__intro .star { display: block; width: 240px; margin: -64px auto 18px; }
+  .hero__intro h1 { font-size: clamp(28px, 2.6vw, 42px); font-weight: 700; color: #111827; margin-bottom: 22px; }
+  .hero__intro p { font-size: clamp(14px, 1.25vw, 19px); color: #4B5563; margin-bottom: 14px; }
+  .hero__intro .tags { font-size: clamp(13px, 1.1vw, 17px); color: #6B7280; margin-top: 18px; }
+
+  /* ============ 项目区（往下滑到达，深色梅紫底） ============ */
+  /* 项目区：绿色底（可随意换） */
+  /* 项目区底色：直接用设计自己的背景图（换色只需换这一张） */
+  /* 项目区与 Work 区共用同一套底色/背景 */
+  .projects, .work { background: #bfe3cf url(__PROJBG__) center / cover no-repeat;
+              color: #14301f; padding: 96px 48px 120px; }
+  .work__inner { max-width: 820px; margin: 0 auto; text-align: center; }
+  /* 方案 A：绿底透上来，文件夹居中（不加卡片） */
+  /* 注意：不要盖透明点击层——会挡住 iframe 里文件夹自身的 hover 展开 */
+  .work__frame { display: flex; justify-content: center; padding: 8px 0; }
+  /* hover 时浮出的小字，本身就是跳转链接 */
+  .work__hint { display: inline-block; margin-top: 16px; font-size: 12.5px; letter-spacing: .12em;
+                color: rgba(20, 48, 31, .42); text-decoration: none;
+                opacity: 0; transform: translateY(3px);
+                transition: opacity .25s ease, transform .25s ease, color .25s ease; }
+  .work__inner:hover .work__hint { opacity: 1; transform: none; color: #1b6e44; }
+  /* 比文件夹本身略大，留出它自带的内边距，避免四边被裁 */
+  .work__frame iframe { display: block; width: 560px; height: 538px; border: 0; background: transparent; }
+  @media (max-width: 620px) {
+    /* 小屏整体缩放（除以 px 才得到无单位比例），避免横向溢出 */
+    .work__frame iframe { zoom: calc((100vw - 40px) / 560px); }
+  }
+  .projects__head { max-width: 1240px; margin: 0 auto 44px; }
+  .projects__head h2 { font-size: clamp(28px, 3vw, 44px); font-weight: 700; letter-spacing: -.03em; margin-bottom: 10px; }
+  .projects__head p { color: rgba(20, 48, 31, .66); font-size: 15px; }
+  .projects__list { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 72px; }
+  /* 项目条目：手写响应式（图归图、字归字） */
+  .proj { position: relative; max-width: 1240px; margin: 0 auto; }
+  /* 标题跟背景同基准（都按视口宽度缩放），避免宽屏下比例脱节 */
+  .proj__title { display: block; width: min(35.8vw, 520px); margin: 8px 0 44px; }
+  /* 列表：收缩到内容宽度再整体居中（文字仍左对齐，同自我介绍的处理） */
+  .proj__list { list-style: none; margin: 0 auto; padding: 0; width: max-content; max-width: 100%;
+                display: grid; grid-template-columns: repeat(3, max-content); gap: 56px 48px; }
+  /* 序号在左，标题正文在右 */
+  .proj__item { display: flex; align-items: flex-start; gap: 18px; }
+  .proj__num { width: 34px; height: auto; flex: none; margin-top: 4px; }
+  .proj__body { min-width: 0; }
+  .proj__head { font-size: clamp(17px, 1.5vw, 24px); font-weight: 700; letter-spacing: -.01em;
+                margin: 0 0 12px; color: #14301f; }
+  .proj__line { margin: 0 0 4px; font-size: clamp(12.5px, 1.05vw, 15px); color: rgba(20, 48, 31, .72); }
+  /* 星芒：右下角装饰（避开条目文字） */
+  .proj__star { display: block; position: absolute; right: 0; bottom: -6%; width: 21%; max-width: 270px;
+                pointer-events: none; opacity: .9; }
+
+  /* ============ 窄屏 ============ */
+  @media (max-width: 900px) {
+    .nav { padding: 20px 22px; }
+    .nav__links { gap: 16px; }
+    .nav__links a { font-size: 12.5px; letter-spacing: .08em; }
+    /* 项目区窄屏：单列堆叠 */
+    .proj__list { grid-template-columns: max-content; gap: 40px; }
+    .proj__title { width: min(62vw, 320px); margin: 4px 0 32px; }
+    .proj__star { position: static; display: block; width: 44%; max-width: 240px; margin: 24px 0 0 auto; }
+    .work { padding: 72px 22px 96px; }
+
+    /* 窄屏通栏：hero 去掉左右内边距，拼贴左右顶到屏幕边 */
+    .hero { flex-direction: column; align-items: stretch; gap: 30px; padding: 104px 0 40px; }
+    .hero__collage { flex: none; width: 100%; }
+    /* 介绍区：收缩到文字宽度再居中 → 左对齐的文字看起来也是居中的 */
+    .hero__intro { padding: 0 22px; width: max-content; max-width: 92%; margin: 0 auto; text-align: left; }
+    /* 星芒：固定尺寸，往上压 */
+    .hero__intro .star { display: block; width: 200px; margin: -52px auto 12px; }
+    .hero__intro h1, .hero__intro p { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="nav">
+    <a class="nav__logo" href="#top">Faye <em>Cai</em></a>
+    <nav class="nav__links" aria-label="主导航" id="navLinks"></nav>
+  </header>
+
+  <main>
+  <section class="hero">
+    <!-- 左：内嵌拼贴（黑盒） -->
+    <section class="hero__collage" aria-label="个人拼贴">
+      <div class="collage-frame">
+        <iframe src="components/collage.html" title="拼贴画布" loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <!-- 右：手写介绍 -->
+    <aside class="hero__intro">
+      <img class="star" src="__STAR__" alt="">
+      <h1>${INTRO.name}</h1>
+      ${INTRO.lines.map((l) => '      <p>' + l + '</p>').join('\n      ')}
+      <p class="tags">${INTRO.tags}</p>
+    </aside>
+  </section>
+
+  <!-- 项目区：往下滑到达；导航的「项目」锚到这里 -->
+<section id="projects" class="projects">
+__PROJECT__
+</section>
+
+<!-- /Work：文件夹页（自包含，iframe 内嵌） -->
+<section id="work" class="work">
+  <div class="work__inner">
+    <div class="work__frame">
+      <iframe src="components/_folder-frame.html" title="Work" loading="lazy" scrolling="no"></iframe>
+    </div>
+    <a class="work__hint" href="work/" target="_blank" rel="noopener">点击查看我的所有作品 ↗</a>
+  </div>
+</section>
+</main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var NAV = ${JSON.stringify(NAV)};
+
+    // 渲染右侧链接（DM Mono 大写，带下划线 hover）
+    var box = document.getElementById('navLinks');
+    NAV.forEach(function (item) {
+      var a = document.createElement('a');
+      a.href = item.href || '#';
+      a.textContent = item.label;
+      box.appendChild(a);
+    });
+
+    // /Work：点击文件夹跳转。
+    // 不用盖透明层（会挡住 iframe 里的 hover 展开），改成在 iframe 内部挂一个
+    // 只监听、不拦截的 click —— hover 行为完全不受影响。
+    var workFrame = document.querySelector('.work__frame iframe');
+    if (workFrame) {
+      workFrame.addEventListener('load', function () {
+        try {
+          var d = workFrame.contentDocument || workFrame.contentWindow.document;
+          d.addEventListener('click', function () {
+            window.open('work/', '_blank', 'noopener');
+          });
+        } catch (e) { /* 跨域时静默失败 */ }
+      });
+    }
+
+    // 往下滑以后，导航加透明玻璃底（首屏不加）
+    var navEl = document.querySelector('.nav');
+    function onScroll() {
+      var y = window.scrollY || document.documentElement.scrollTop;
+      navEl.classList.toggle('is-scrolled', y > window.innerHeight * .5);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+  </script>
+</body>
+</html>
+`;
+
+// ============ 执行 ============
+const { starSrc, heroBg } = buildCollage({ file: 'raw-landscape.html', w: 1920, h: 1081 });
+
+// 把背景纹理转成灰度版，给项目区混合模式换色用（失败则退回原图）
+let graySrc = heroBg;
+if (heroBg) {
+  try {
+    const out = path.join(ASSETS, 'texture-gray.jpg');
+    execSync('python "' + path.join(ROOT, 'tools', 'make-gray-texture.py') + '" "'
+      + path.join(ROOT, heroBg) + '" "' + out + '"', { stdio: 'ignore' });
+    graySrc = 'assets/texture-gray.jpg';
+    console.log('✔ assets/texture-gray.jpg（灰度纹理）');
+  } catch (e) {
+    console.warn('⚠ 灰度纹理生成失败，沿用原图:', e.message);
+  }
+}
+// /Work：文件夹页自带米色 body 背景，内嵌会变成两层。
+// 生成一个「透明底 + 禁止滚动」的副本给 iframe 用（原文件保留不动）。
+try {
+  const rawFolder = fs.readFileSync(path.join(COMPONENTS, 'folder-work.html'), 'utf8');
+  // 只隐藏滚动条，不要 overflow:hidden（会把文件夹下半截裁掉）
+  const override = '<style>html,body{background:transparent!important;padding:18px!important}'
+    + 'html{scrollbar-width:none!important}body::-webkit-scrollbar{display:none!important}</style>';
+  let frameHtml = rawFolder.includes('</head>')
+    ? rawFolder.replace('</head>', override + '\n</head>')
+    : override + rawFolder;
+  // 去掉它自带的「点击固定展开」脚本：只保留 CSS 的 :hover 展开，
+  // 点击统一交给外层的跳转监听（否则会出现"点一次展开、再点一次收回"的死循环）。
+  frameHtml = frameHtml.replace(/<script>[\s\S]*?<\/script>/g, '');
+  fs.writeFileSync(path.join(COMPONENTS, '_folder-frame.html'), frameHtml);
+  console.log('✔ components/_folder-frame.html（透明底 + 无滚动条）');
+} catch (e) { console.warn('⚠ Work 组件处理失败:', e.message); }
+
+const { html: projectSection, bgSrc: projectBg } = buildProjectSection();
+console.log('✔ 项目区（手写响应式，背景: ' + (projectBg || '无') + '）');
+const index = INDEX
+  .replace(/__STAR__/g, starSrc || '')
+  .replace(/__BG__/g, heroBg || '')
+  .replace(/__GRAY__/g, graySrc || '')
+  .replace(/__PROJECT__/g, projectSection)
+  .replace(/__PROJBG__/g, projectBg || '');
+fs.writeFileSync(path.join(ROOT, 'index.html'), index);
+
+// ============================================================
+// MPA：/ 主页 + /work/ 作品墙 + /about/
+// ============================================================
+const WALL = path.join(ROOT, '..', 'portfolio-wall');
+const WORK = path.join(ROOT, 'work');
+const ABOUT = path.join(ROOT, 'about');
+const WORK_URL = 'work/';   // 相对路径，避免写死域名（换域名不用改代码）
+
+// ---- /Work：把作品墙搬进来并改造子路径 ----
+function buildWall() {
+  fs.mkdirSync(path.join(WORK, 'data'), { recursive: true });
+  fs.mkdirSync(path.join(WORK, 'assets'), { recursive: true });
+
+  // 素材（图片/PDF 走独立图床，这里只是本地兜底用的相对模式）
+  fs.cpSync(path.join(WALL, 'assets'), path.join(WORK, 'assets'), { recursive: true });
+
+  const copy = (f, t) => fs.copyFileSync(path.join(WALL, f), path.join(WORK, t));
+  copy('styles.css', 'styles.css');
+  copy('layout.js', 'layout.js');
+  copy('app.js', 'app.js');
+  copy('cyagen-icon.png', 'cyagen-icon.png');
+  copy('data/videos.json', 'data/videos.json');
+
+  // 只拷贝「被 videos.json 引用到的」抽帧（cover / 分镜 / 精选帧），
+  // 源目录有上万个文件、两百多 MB，全拷没必要；以后改数据重跑 build.js 即可。
+  const wallData = JSON.parse(fs.readFileSync(path.join(WALL, 'data', 'videos.json'), 'utf8'));
+  const items = wallData.videos || wallData;
+  const refs = new Set();
+  items.forEach(v => {
+    [v.thumb, v.orgLogo, v.pdf].filter(Boolean).forEach(p => refs.add(p));
+    (v.storyboard || []).forEach(s => s.img && refs.add(s.img));
+    (v.highlights || []).forEach(s => s.img && refs.add(s.img));
+    (v.extraFrames || []).forEach(s => (s.img || s) && refs.add(s.img || s));
+  });
+  let copiedFrames = 0, missedFrames = 0;
+  refs.forEach(rel => {
+    const from = path.join(WALL, rel);
+    const to = path.join(WORK, rel);
+    if (!fs.existsSync(from)) { missedFrames++; return; }
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.copyFileSync(from, to);
+    copiedFrames++;
+  });
+  console.log(`✔ 抽帧：拷贝 ${copiedFrames} 个${missedFrames ? `，缺失 ${missedFrames} 个` : ''}`);
+
+  // index.html：去掉 <base href="/">；og/twitter 图改到 /work/assets/
+  let wIndex = fs.readFileSync(path.join(WALL, 'index.html'), 'utf8');
+  wIndex = wIndex
+    .replace('<base href="/">', '')
+    .replace(/(og:image|twitter:image)" content="\//g, '$1" content="/work/');
+  fs.writeFileSync(path.join(WORK, 'index.html'), wIndex);
+
+  // app.js：数据路径挂到 /work/；关闭详情回到 /work/ 而不是站点根
+  let wApp = fs.readFileSync(path.join(WORK, 'app.js'), 'utf8');
+  const before = wApp;
+  wApp = wApp
+    .replace("fetch('/data/videos.json'", "fetch('/work/data/videos.json'")
+    .replace("history.pushState({}, '', '/')", "history.pushState({}, '', './')");
+  if (wApp === before) console.warn('⚠ app.js 未按预期替换，请检查');
+  fs.writeFileSync(path.join(WORK, 'app.js'), wApp);
+
+  console.log('✔ work/index.html、styles.css、layout.js、app.js、assets/、data/videos.json');
+}
+
+// ---- /About：占位页（沿用全站导航/样式，内容待补）----
+function buildAbout() {
+  fs.mkdirSync(ABOUT, { recursive: true });
+  const css = (INDEX.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '';
+  const navLinks = navFor(false).map(n =>
+    '<a href="' + n.href + '">' + esc(n.label) + '</a>').join('\n      ');
+  const html = `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(SITE.title)} · About</title>
+<meta name="description" content="${esc(SITE.description)}">
+<meta name="theme-color" content="${SITE.bgColor}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>${css}</style>
+</head>
+<body>
+  <header class="nav">
+    <a class="nav__logo" href="/">Faye <em>Cai</em></a>
+    <nav class="nav__links" aria-label="主导航">
+      ${navLinks}
+    </nav>
+  </header>
+  <main>
+    <section class="hero" style="padding-top:150px">
+      <div class="hero__intro" style="margin:0 auto;text-align:center">
+        <h1>关于我</h1>
+        <p>这里放自我介绍。</p>
+        <p class="tags">${esc(INTRO.tags)}</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(ABOUT, 'index.html'), html);
+  console.log('✔ about/index.html（占位）');
+}
+
+// 深链接 fallback：作品墙是 SPA，详情页路径要回退到它自己的 index.html
+fs.writeFileSync(path.join(ROOT, '_redirects'),
+  '/work/*  /work/index.html  200\n/video/*  /work/index.html  200\n');
+
+// 墙已经并入本仓库，以后【直接在 canva-portfolio/work/ 里维护】（数据 videos.json、素材、页面）。
+// 默认不再从 ../portfolio-wall 反向同步，避免把你在 work/ 里的改动覆盖掉。
+// 确需整体重灌一次时：node build.js --sync-wall
+const SYNC_WALL = process.argv.includes('--sync-wall');
+if (SYNC_WALL) {
+  buildWall();
+} else {
+  console.log('· 跳过 portfolio-wall 同步（墙以 work/ 为准；要整体重灌请加 --sync-wall）');
+}
+buildAbout();
+
+// 去重：像素相同的媒体只留一份
+let dedupLog = '';
+try {
+  dedupLog = execSync('python "' + path.join(ROOT, 'tools', 'dedupe.py') + '" "' + ROOT + '"',
+    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+} catch (e) { dedupLog = '⚠ 去重脚本未运行: ' + (e.message || e); }
+console.log(dedupLog);
+
+const total = [...written.entries()].reduce((a, [k, v]) => a + v, 0);
+console.log('✔ components/collage.html（左栏黑盒）');
+console.log('✔ index.html（星芒: ' + (starSrc || '无') + '）');
+console.log(`✔ assets/ ${written.size} 个文件，${(total / 1024).toFixed(0)} KB`);
