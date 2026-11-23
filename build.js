@@ -298,6 +298,9 @@ function aboutJS() {
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !ovl.hidden) close();
   });
+
+  // 支持直接带 #about 打开（例如从 /about 重定向回首页时）
+  if (window.location.hash === '#about') open();
 })();
 `;
 }
@@ -853,8 +856,11 @@ function buildWall() {
 }
 
 // 深链接 fallback：作品墙是 SPA，详情页路径要回退到它自己的 index.html
+// 缺斜杠的路径先补上（否则 SPA 路由认不出来）；About 是覆盖层，没有独立页
 fs.writeFileSync(path.join(ROOT, '_redirects'),
-  '/work/*  /work/index.html  200\n/video/*  /work/index.html  200\n');
+  '/work        /work/           301\n'
+  + '/about       /#about          302\n'
+  + '\n/work/*  /work/index.html  200\n/video/*  /work/index.html  200\n');
 
 // 墙已经并入本仓库，以后【直接在 canva-portfolio/work/ 里维护】（数据 videos.json、素材、页面）。
 // 默认不再从 ../portfolio-wall 反向同步，避免把你在 work/ 里的改动覆盖掉。

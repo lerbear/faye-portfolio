@@ -21,8 +21,13 @@ const types = {
 http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
   // /work 补成 /work/（SPA 路由靠目录形式才认）
-  if (urlPath === '/work' || urlPath === '/about') {
-    res.writeHead(301, { Location: urlPath + '/' });
+  if (urlPath === '/work') {
+    res.writeHead(301, { Location: '/work/' });
+    return res.end();
+  }
+  // About 现在是「覆盖层」，不是独立页，直接落到首页并打开它
+  if (urlPath === '/about' || urlPath === '/about/') {
+    res.writeHead(302, { Location: '/#about' });
     return res.end();
   }
   let file = path.normalize(path.join(root, urlPath));
