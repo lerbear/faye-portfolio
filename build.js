@@ -42,7 +42,7 @@ const ICO_USER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 // 锚点只在首页有效；在其他页面里要指回首页的对应位置（供两处复用）
 function navFor(onIndex) {
   return [
-    { label: '/Project', href: '/project/' },   // 独立项目页（书签 tab）
+    { label: '/Project', href: '#projects' },   // 首页自己的项目区（锚点）
     { label: '/Work', href: '/work/' },        // 真实页面（作品墙）
     { label: '/About', href: '#about', overlay: true }   // 浮层，不跳转
   ];
