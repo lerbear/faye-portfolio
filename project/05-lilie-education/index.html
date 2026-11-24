@@ -4,79 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>教育长视频 · Project · 蔡芳瑜</title>
-<meta name="description" content="赛业生物项目案例：内容增长 / 整合营销 / 销售赋能 / 视频创作 / 教育长视频 / 传统媒体">
-
+<meta name="description" content="项目案例：内容增长 / 整合营销 / 销售赋能 / 视频创作 / 教育长视频 / 传统媒体">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/project.css">
-<style>
-/* ===== /Project 外壳 ===== */
-.ppage{background:#f3f5f4;color:#111827;font-family:"Plus Jakarta Sans","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.ptop{display:flex;align-items:center;justify-content:space-between;padding:20px 40px;border-bottom:1px solid rgba(17,24,39,.07)}
-.ptop__logo{font-size:19px;font-weight:700;text-decoration:none;color:#111827}.ptop__logo em{font-style:italic;font-weight:400;color:#25965D}
-.ptop__links{display:flex;gap:22px;font-size:13px;letter-spacing:.06em}.ptop__links a{color:rgba(17,24,39,.7);text-decoration:none}
-.ptop__links a:hover{color:#1b6e44}
-.phero{padding:88px 40px 26px}
-.phero__title{font-size:clamp(46px,7vw,86px);line-height:1;font-weight:600;letter-spacing:-.03em;color:#14301f;margin:0 0 26px}
-.phero__links{display:flex;gap:22px;font-size:14px}.phero__links a{color:#14301f;text-decoration:none;opacity:.75}.phero__links a:hover{opacity:1}
-.ptabs{display:flex;align-items:baseline;gap:6px;padding:14px 40px 0;border-top:1px solid rgba(20,48,31,.08);flex-wrap:wrap}
-.ptab{display:inline-flex;align-items:baseline;gap:.45em;background:none;border:0;cursor:pointer;padding:14px 18px 18px;font:inherit;color:#14301f;position:relative}
-.ptab__num{font-size:clamp(28px,4.4vw,44px);font-weight:600;line-height:1;letter-spacing:-.02em}
-.ptab__name{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;font-size:15px;color:#1b6e44;transition:max-width .38s ease,opacity .28s ease}
-.ptab:hover .ptab__name,.ptab.is-on .ptab__name{max-width:9em;opacity:1}
-.ptab.is-on::after{content:"";position:absolute;left:14px;right:14px;bottom:8px;height:2px;background:#25965D;border-radius:2px}
-.ppanels{padding:34px 40px 90px;max-width:1100px;margin:0 auto}
-.ppanel{display:none}.ppanel.is-on{display:block}
-.ppanel > main{margin:0 auto}
-.pplaceholder{padding:70px 24px;text-align:center;color:#4B5563;background:#fff;border:1px dashed #cbd5e1;border-radius:20px;font-size:15px;line-height:1.9}
-@media (max-width:720px){.ptop{padding:16px 18px}.ptop__links{gap:14px;font-size:12px}.phero{padding:56px 20px 18px}.ptabs{padding:10px 12px 0;gap:2px}.ptab{padding:10px 12px 14px}.ppanels{padding:24px 14px 70px}}
-</style>
+<link rel="stylesheet" href="/assets/project-page.css">
+<script src="/assets/vendor/chart.umd.min.js"></script>
 </head>
 <body class="ppage">
 
-<header class="ptop">
-  <a class="ptop__logo" href="/">Faye <em>Cai</em></a>
-  <nav class="ptop__links" aria-label="导航">
-    <a href="/">/home</a><a href="/project/">/project</a><a href="/work/">/work</a><a href="#about" data-open-about role="button">/about</a>
-  </nav>
-</header>
-
-<main>
-  <section class="phero">
+<main class="pwrap">
+  <header class="phero">
     <h1 class="phero__title">/Project</h1>
     <nav class="phero__links" aria-label="快捷导航">
       <a href="/">/home</a>
       <a href="/work/">/work</a>
       <a href="#about" data-open-about role="button">/about</a>
     </nav>
-  </section>
+    <nav class="ptabs" role="tablist" aria-label="项目书签">
+      <button class="ptab" id="tab-01" role="tab" aria-selected="false" aria-controls="panel-01" data-n="01" data-slug="01-content-growth" type="button">
+        <span class="ptab__num">01</span><span class="ptab__name">内容增长</span>
+      </button>
+      <button class="ptab" id="tab-02" role="tab" aria-selected="false" aria-controls="panel-02" data-n="02" data-slug="02-omnichannel-growth" type="button">
+        <span class="ptab__num">02</span><span class="ptab__name">整合营销</span>
+      </button>
+      <button class="ptab" id="tab-03" role="tab" aria-selected="false" aria-controls="panel-03" data-n="03" data-slug="03-sales-enablement" type="button">
+        <span class="ptab__num">03</span><span class="ptab__name">销售赋能</span>
+      </button>
+      <button class="ptab" id="tab-04" role="tab" aria-selected="false" aria-controls="panel-04" data-n="04" data-slug="04-video-production" type="button">
+        <span class="ptab__num">04</span><span class="ptab__name">视频创作</span>
+      </button>
+      <button class="ptab is-on" id="tab-05" role="tab" aria-selected="true" aria-controls="panel-05" data-n="05" data-slug="05-lilie-education" type="button">
+        <span class="ptab__num">05</span><span class="ptab__name">教育长视频</span>
+      </button>
+      <button class="ptab" id="tab-06" role="tab" aria-selected="false" aria-controls="panel-06" data-n="06" data-slug="06-traditional-media" type="button">
+        <span class="ptab__num">06</span><span class="ptab__name">传统媒体</span>
+      </button>
+    </nav>
+  </header>
 
-  <nav class="ptabs" role="tablist" aria-label="项目书签">
-    <button class="ptab" id="tab-01" role="tab" aria-selected="false" aria-controls="panel-01" data-n="01" data-slug="01-content-growth" type="button">
-      <span class="ptab__num">01</span><span class="ptab__name">内容增长</span>
-    </button>
-    <button class="ptab" id="tab-02" role="tab" aria-selected="false" aria-controls="panel-02" data-n="02" data-slug="02-omnichannel-growth" type="button">
-      <span class="ptab__num">02</span><span class="ptab__name">整合营销</span>
-    </button>
-    <button class="ptab" id="tab-03" role="tab" aria-selected="false" aria-controls="panel-03" data-n="03" data-slug="03-sales-enablement" type="button">
-      <span class="ptab__num">03</span><span class="ptab__name">销售赋能</span>
-    </button>
-    <button class="ptab" id="tab-04" role="tab" aria-selected="false" aria-controls="panel-04" data-n="04" data-slug="04-video-production" type="button">
-      <span class="ptab__num">04</span><span class="ptab__name">视频创作</span>
-    </button>
-    <button class="ptab is-on" id="tab-05" role="tab" aria-selected="true" aria-controls="panel-05" data-n="05" data-slug="05-lilie-education" type="button">
-      <span class="ptab__num">05</span><span class="ptab__name">教育长视频</span>
-    </button>
-    <button class="ptab" id="tab-06" role="tab" aria-selected="false" aria-controls="panel-06" data-n="06" data-slug="06-traditional-media" type="button">
-      <span class="ptab__num">06</span><span class="ptab__name">传统媒体</span>
-    </button>
-  </nav>
+    <section class="ppanel" id="panel-01" role="tabpanel" data-n="01" aria-labelledby="tab-01">
+      <div class="pcard">
+<div class="pplaceholder"><p>「内容增长」的案例正文待补。<br>把内容放进 <code>src/projects/01-*.html</code> 即可自动出现在这里。</p></div>
+      </div>
+    </section>
 
-  <section class="ppanels">
-    <article class="ppanel" id="panel-01" role="tabpanel" data-n="01" aria-labelledby="tab-01">
-<div class="pplaceholder"><p>「内容增长」的案例正文待补。<br>结构已就位，把内容放进 <code>src/projects/01-*.html</code> 即可自动出现在这里。</p></div>
-    </article>
-
-    <article class="ppanel" id="panel-02" role="tabpanel" data-n="02" aria-labelledby="tab-02">
+    <section class="ppanel" id="panel-02" role="tabpanel" data-n="02" aria-labelledby="tab-02">
+      <div class="pcard">
 <!-- 1. Header Banner -->
     <header class="relative bg-brand-forest text-white py-12 px-6 sm:px-12 flex flex-col items-center justify-center text-center overflow-hidden">
       <!-- 装饰几何星芒 SVG -->
@@ -412,24 +385,532 @@
         </a>
       </div>
     </footer>
-    </article>
 
-    <article class="ppanel" id="panel-03" role="tabpanel" data-n="03" aria-labelledby="tab-03">
-<div class="pplaceholder"><p>「销售赋能」的案例正文待补。<br>结构已就位，把内容放进 <code>src/projects/03-*.html</code> 即可自动出现在这里。</p></div>
-    </article>
+  
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (typeof Chart === 'undefined') {
+          console.warn('Chart.js is not loaded.');
+          return;
+        }
 
-    <article class="ppanel" id="panel-04" role="tabpanel" data-n="04" aria-labelledby="tab-04">
-<div class="pplaceholder"><p>「视频创作」的案例正文待补。<br>结构已就位，把内容放进 <code>src/projects/04-*.html</code> 即可自动出现在这里。</p></div>
-    </article>
+        // 浅色磨砂卡片悬停提示框配置
+        const frostedTooltip = {
+          backgroundColor: 'rgba(255, 255, 255, 0.96)',
+          titleColor: '#111827',
+          bodyColor: '#374151',
+          borderColor: '#E5E7EB',
+          borderWidth: 1,
+          padding: 12,
+          cornerRadius: 12,
+          usePointStyle: true,
+          boxWidth: 8,
+          boxHeight: 8,
+          titleFont: { family: '"Plus Jakarta Sans", "Noto Sans SC", sans-serif', size: 12, weight: '700' },
+          bodyFont: { family: '"Plus Jakarta Sans", "Noto Sans SC", sans-serif', size: 12, weight: '500' }
+        };
 
-    <article class="ppanel is-on" id="panel-05" role="tabpanel" data-n="05" aria-labelledby="tab-05">
-<div class="pplaceholder"><p>「教育长视频」的案例正文待补。<br>结构已就位，把内容放进 <code>src/projects/05-*.html</code> 即可自动出现在这里。</p></div>
-    </article>
+        // 辅助绘制带清晰白色描边的折线图百分比标签
+        function drawStrokedText(ctx, text, x, y, fillColor) {
+          ctx.save();
+          ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = '#ffffff';
+          ctx.strokeText(text, x, y);
+          ctx.fillStyle = fillColor;
+          ctx.fillText(text, x, y);
+          ctx.restore();
+        }
 
-    <article class="ppanel" id="panel-06" role="tabpanel" data-n="06" aria-labelledby="tab-06">
-<div class="pplaceholder"><p>「传统媒体」的案例正文待补。<br>结构已就位，把内容放进 <code>src/projects/06-*.html</code> 即可自动出现在这里。</p></div>
-    </article>
-  </section>
+        // ==========================================
+        // 1. 顶部全宽图表：官网专题页流量爆发折线图
+        // ==========================================
+        const trafficEl = document.getElementById('trafficChart');
+        if (trafficEl) {
+          const trafficPeakPlugin = {
+            id: 'trafficPeakPlugin',
+            afterDatasetsDraw(chart) {
+              const { ctx, chartArea } = chart;
+              const meta = chart.getDatasetMeta(0);
+              if (!meta || !meta.data) return;
+
+              const annotations = {
+                7: { note: 'Webinar 预热引流', val: '15,558', dx: -12 },
+                8: { note: 'Cyagen Talk 上线', val: '15,350', dx: 14 }
+              };
+
+              Object.keys(annotations).forEach((key) => {
+                const idx = Number(key);
+                const pt = meta.data[idx];
+                if (!pt) return;
+                const { note, val, dx } = annotations[idx];
+                const xPos = pt.x + dx;
+
+                // 垂直虚线辅助引导
+                ctx.save();
+                ctx.beginPath();
+                ctx.setLineDash([4, 4]);
+                ctx.strokeStyle = 'rgba(113, 16, 121, 0.35)';
+                ctx.lineWidth = 1.2;
+                ctx.moveTo(pt.x, chartArea.top + 8);
+                ctx.lineTo(pt.x, chartArea.bottom);
+                ctx.stroke();
+                ctx.restore();
+
+                // 节点中文说明
+                ctx.save();
+                ctx.font = '600 10px "Plus Jakarta Sans", "Noto Sans SC", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'bottom';
+                ctx.lineJoin = 'round';
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = '#ffffff';
+                ctx.strokeText(note, xPos, pt.y - 24);
+                ctx.fillStyle = '#25965D';
+                ctx.fillText(note, xPos, pt.y - 24);
+                ctx.restore();
+
+                // 峰值数字
+                drawStrokedText(ctx, val, xPos, pt.y - 9, '#711079');
+              });
+            }
+          };
+
+          new Chart(trafficEl, {
+            type: 'line',
+            data: {
+              labels: [
+                '06 Jul', '13 Jul', '20 Jul', '27 Jul',
+                '03 Aug', '10 Aug', '17 Aug', '24 Aug',
+                '31 Aug', '07 Sept', '14 Sept', '21 Sept', '28 Sept'
+              ],
+              datasets: [
+                {
+                  label: '/cro-services/neuroscience (Total)',
+                  data: [15, 22, 18, 25, 30, 28, 45, 15558, 15350, 95, 110, 85, 90],
+                  borderColor: '#25965D',
+                  borderWidth: 3,
+                  tension: 0.15,
+                  fill: true,
+                  backgroundColor: (context) => {
+                    const { ctx, chartArea } = context.chart;
+                    if (!chartArea) return 'rgba(37, 150, 93, 0.12)';
+                    const gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
+                    gradient.addColorStop(0, 'rgba(37, 150, 93, 0.22)');
+                    gradient.addColorStop(1, 'rgba(236, 253, 208, 0.02)');
+                    return gradient;
+                  },
+                  pointRadius: (ctx) => (ctx.dataIndex === 7 || ctx.dataIndex === 8 ? 5.5 : 0),
+                  pointHoverRadius: 6.5,
+                  pointBackgroundColor: '#711079',
+                  pointBorderColor: '#ffffff',
+                  pointBorderWidth: 2,
+                  pointStyle: 'circle'
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: { mode: 'index', intersect: false },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  max: 21000,
+                  ticks: {
+                    stepSize: 5000,
+                    font: { family: 'Plus Jakarta Sans', size: 11 },
+                    color: '#6B7280',
+                    callback: (v) => (v === 0 ? '0' : `${v / 1000}k`)
+                  },
+                  grid: { color: '#F1F5F9' },
+                  border: { display: false }
+                },
+                x: {
+                  ticks: {
+                    font: { family: 'Plus Jakarta Sans', size: 11 },
+                    color: '#374151',
+                    maxRotation: 0
+                  },
+                  grid: { display: false },
+                  border: { color: '#E2E8F0' }
+                }
+              },
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  ...frostedTooltip,
+                  callbacks: {
+                    title: (items) => {
+                      const idx = items[0].dataIndex;
+                      if (idx === 7) return '24 – 30 Aug (预热波峰)';
+                      if (idx === 8) return '31 Aug – 06 Sept (持续高位)';
+                      return `周起始日: ${items[0].label}`;
+                    },
+                    label: (item) => ` Total 专题页总访问: ${item.raw.toLocaleString()} 次`,
+                    afterBody: (items) => {
+                      const idx = items[0].dataIndex;
+                      if (idx === 7) {
+                        return [
+                          '• /cro-services/neuroscience: 15,558',
+                          '• /alzheimers-disease: 0',
+                          '• /parkinsons-disease: 0'
+                        ];
+                      }
+                      if (idx === 8) {
+                        return [
+                          '• /cro-services/neuroscience: 15,247',
+                          '• /parkinsons-disease: 50',
+                          '• /alzheimers-disease: 27'
+                        ];
+                      }
+                      return [];
+                    }
+                  }
+                }
+              }
+            },
+            plugins: [trafficPeakPlugin]
+          });
+        }
+
+        // ==========================================
+        // 2. 左下双轴图：SfN 展会线索量与转化率对比
+        // ==========================================
+        const leadsEl = document.getElementById('leadsChart');
+        if (leadsEl) {
+          const leadsLabelPlugin = {
+            id: 'leadsLabelPlugin',
+            afterDatasetsDraw(chart) {
+              const { ctx } = chart;
+              // 1) 活动线索总数 (无描边白字)
+              const metaTotal = chart.getDatasetMeta(0);
+              metaTotal.data.forEach((bar, i) => {
+                const val = chart.data.datasets[0].data[i];
+                ctx.save();
+                ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(val, bar.x, bar.y + (bar.base - bar.y) / 2);
+                ctx.restore();
+              });
+
+              // 2) 已转化线索数 (无描边深色字)
+              const metaConv = chart.getDatasetMeta(1);
+              metaConv.data.forEach((bar, i) => {
+                const val = chart.data.datasets[1].data[i];
+                const barHeight = Math.abs(bar.base - bar.y);
+                if (barHeight >= 16) {
+                  ctx.save();
+                  ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+                  ctx.fillStyle = '#1f2937';
+                  ctx.textAlign = 'center';
+                  ctx.textBaseline = 'middle';
+                  ctx.fillText(val, bar.x, bar.y + (bar.base - bar.y) / 2);
+                  ctx.restore();
+                }
+              });
+
+              // 3) 线索转化率折线百分比 (带白色描边)
+              const metaRate = chart.getDatasetMeta(2);
+              metaRate.data.forEach((pt, i) => {
+                const val = chart.data.datasets[2].data[i];
+                drawStrokedText(ctx, `${val}%`, pt.x, pt.y - 10, '#711079');
+              });
+            }
+          };
+
+          new Chart(leadsEl, {
+            data: {
+              labels: ['2024 SfN 展会', '2025 SfN 展会'],
+              datasets: [
+                {
+                  type: 'bar',
+                  label: '活动线索总数',
+                  data: [71, 142],
+                  backgroundColor: '#25965D',
+                  borderRadius: { bottomLeft: 6, bottomRight: 6 },
+                  borderSkipped: false,
+                  barThickness: 64,
+                  stack: 'leads',
+                  yAxisID: 'y',
+                  order: 2,
+                  pointStyle: 'circle'
+                },
+                {
+                  type: 'bar',
+                  label: '已转化线索数',
+                  data: [7, 22],
+                  backgroundColor: '#DBF8AA',
+                  borderRadius: { topLeft: 6, topRight: 6 },
+                  borderSkipped: false,
+                  barThickness: 64,
+                  stack: 'leads',
+                  yAxisID: 'y',
+                  order: 2,
+                  pointStyle: 'circle'
+                },
+                {
+                  type: 'line',
+                  label: '线索转化率',
+                  data: [9.86, 15.49],
+                  borderColor: '#711079',
+                  backgroundColor: '#711079',
+                  borderWidth: 2.5,
+                  pointRadius: 5,
+                  pointHoverRadius: 6.5,
+                  pointBackgroundColor: '#711079',
+                  pointBorderColor: '#ffffff',
+                  pointBorderWidth: 2,
+                  pointStyle: 'circle',
+                  yAxisID: 'y1',
+                  order: 1
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: { mode: 'index', intersect: false },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  max: 200,
+                  stacked: true,
+                  ticks: {
+                    stepSize: 50,
+                    font: { family: 'Plus Jakarta Sans', size: 11 },
+                    color: '#6B7280'
+                  },
+                  grid: { color: '#F1F5F9' },
+                  border: { display: false }
+                },
+                y1: {
+                  beginAtZero: true,
+                  min: 0,
+                  max: 17.5,
+                  position: 'right',
+                  ticks: {
+                    stepSize: 5,
+                    font: { family: 'Plus Jakarta Sans', size: 11 },
+                    color: '#9CA3AF',
+                    callback: (v) => (v <= 15 ? `${v}%` : '')
+                  },
+                  grid: { display: false },
+                  border: { display: false }
+                },
+                x: {
+                  stacked: true,
+                  ticks: {
+                    font: { family: '"Plus Jakarta Sans", "Noto Sans SC", sans-serif', size: 12, weight: '600' },
+                    color: '#111827'
+                  },
+                  grid: { display: false },
+                  border: { color: '#E2E8F0' }
+                }
+              },
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  ...frostedTooltip,
+                  callbacks: {
+                    label: (item) => {
+                      if (item.dataset.label === '线索转化率') {
+                        return ` 线索转化率: ${item.raw}%`;
+                      }
+                      return ` ${item.dataset.label}: ${item.raw} 条`;
+                    }
+                  }
+                }
+              }
+            },
+            plugins: [leadsLabelPlugin]
+          });
+        }
+
+        // ==========================================
+        // 3. 右下双轴图：阶段性 MQL / SQL 数量与转化率对比
+        // ==========================================
+        const mqlSqlEl = document.getElementById('mqlSqlChart');
+        if (mqlSqlEl) {
+          const mqlSqlLabelPlugin = {
+            id: 'mqlSqlLabelPlugin',
+            afterDatasetsDraw(chart) {
+              const { ctx } = chart;
+              // 1) MQL 柱内数字 (无描边深色字)
+              const metaMql = chart.getDatasetMeta(0);
+              metaMql.data.forEach((bar, i) => {
+                const val = chart.data.datasets[0].data[i];
+                ctx.save();
+                ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+                ctx.fillStyle = '#1f2937';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'top';
+                ctx.fillText(val, bar.x, bar.y + 6);
+                ctx.restore();
+              });
+
+              // 2) SQL 柱内数字 (无描边白字)
+              const metaSql = chart.getDatasetMeta(1);
+              metaSql.data.forEach((bar, i) => {
+                const val = chart.data.datasets[1].data[i];
+                ctx.save();
+                ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'top';
+                ctx.fillText(val, bar.x, bar.y + 6);
+                ctx.restore();
+              });
+
+              // 3) SQL 转化率折线百分比 (带白色描边)
+              const metaRate = chart.getDatasetMeta(2);
+              metaRate.data.forEach((pt, i) => {
+                const val = chart.data.datasets[2].data[i];
+                drawStrokedText(ctx, `${val}%`, pt.x, pt.y - 10, '#711079');
+              });
+            }
+          };
+
+          new Chart(mqlSqlEl, {
+            data: {
+              labels: ['2024年', '2025 5–8月', '2025 9–12月'],
+              datasets: [
+                {
+                  type: 'bar',
+                  label: 'MQL',
+                  data: [46, 11, 27],
+                  backgroundColor: '#ECA0F6',
+                  borderRadius: 6,
+                  borderSkipped: false,
+                  barThickness: 36,
+                  yAxisID: 'y',
+                  order: 2,
+                  pointStyle: 'circle'
+                },
+                {
+                  type: 'bar',
+                  label: 'SQL',
+                  data: [12, 10, 16],
+                  backgroundColor: '#25965D',
+                  borderRadius: 6,
+                  borderSkipped: false,
+                  barThickness: 36,
+                  yAxisID: 'y',
+                  order: 2,
+                  pointStyle: 'circle'
+                },
+                {
+                  type: 'line',
+                  label: 'SQL 转化率',
+                  data: [26.09, 90.91, 59.26],
+                  borderColor: '#711079',
+                  backgroundColor: '#711079',
+                  borderWidth: 2.5,
+                  pointRadius: 5,
+                  pointHoverRadius: 6.5,
+                  pointBackgroundColor: '#711079',
+                  pointBorderColor: '#ffffff',
+                  pointBorderWidth: 2,
+                  pointStyle: 'circle',
+                  yAxisID: 'y1',
+                  order: 1
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: { mode: 'index', intersect: false },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  max: 55,
+                  ticks: {
+                    stepSize: 10,
+                    font: { family: 'Plus Jakarta Sans', size: 11 },
+                    color: '#6B7280'
+                  },
+                  grid: { color: '#F1F5F9' },
+                  border: { display: false }
+                },
+                y1: {
+                  beginAtZero: true,
+                  min: 0,
+                  max: 105,
+                  position: 'right',
+                  ticks: {
+                    stepSize: 20,
+                    font: { family: 'Plus Jakarta Sans', size: 11 },
+                    color: '#9CA3AF',
+                    callback: (v) => (v <= 100 ? `${v}%` : '')
+                  },
+                  grid: { display: false },
+                  border: { display: false }
+                },
+                x: {
+                  ticks: {
+                    font: { family: '"Plus Jakarta Sans", "Noto Sans SC", sans-serif', size: 12, weight: '600' },
+                    color: '#111827'
+                  },
+                  grid: { display: false },
+                  border: { color: '#E2E8F0' }
+                }
+              },
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  ...frostedTooltip,
+                  callbacks: {
+                    label: (item) => {
+                      if (item.dataset.label === 'SQL 转化率') {
+                        return ` SQL 转化率: ${item.raw}%`;
+                      }
+                      return ` ${item.dataset.label}: ${item.raw} 条`;
+                    }
+                  }
+                }
+              }
+            },
+            plugins: [mqlSqlLabelPlugin]
+          });
+        }
+      } catch (err) {
+        console.error('Chart initialization error:', err);
+      }
+    });
+  </script>
+      </div>
+    </section>
+
+    <section class="ppanel" id="panel-03" role="tabpanel" data-n="03" aria-labelledby="tab-03">
+      <div class="pcard">
+<div class="pplaceholder"><p>「销售赋能」的案例正文待补。<br>把内容放进 <code>src/projects/03-*.html</code> 即可自动出现在这里。</p></div>
+      </div>
+    </section>
+
+    <section class="ppanel" id="panel-04" role="tabpanel" data-n="04" aria-labelledby="tab-04">
+      <div class="pcard">
+<div class="pplaceholder"><p>「视频创作」的案例正文待补。<br>把内容放进 <code>src/projects/04-*.html</code> 即可自动出现在这里。</p></div>
+      </div>
+    </section>
+
+    <section class="ppanel is-on" id="panel-05" role="tabpanel" data-n="05" aria-labelledby="tab-05">
+      <div class="pcard">
+<div class="pplaceholder"><p>「教育长视频」的案例正文待补。<br>把内容放进 <code>src/projects/05-*.html</code> 即可自动出现在这里。</p></div>
+      </div>
+    </section>
+
+    <section class="ppanel" id="panel-06" role="tabpanel" data-n="06" aria-labelledby="tab-06">
+      <div class="pcard">
+<div class="pplaceholder"><p>「传统媒体」的案例正文待补。<br>把内容放进 <code>src/projects/06-*.html</code> 即可自动出现在这里。</p></div>
+      </div>
+    </section>
 </main>
 
 

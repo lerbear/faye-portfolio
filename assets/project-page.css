@@ -1,0 +1,168 @@
+/* =============================================================
+   /Project 外壳样式（与作品墙 /work 同一套视觉语言）
+   配色令牌、hero 标题、快捷链接、chip 标签、内容大卡片均对齐 work/styles.css
+   ============================================================= */
+
+:root {
+  --ink:            #111827;
+  --ink-2:          #4B5563;
+  --ink-3:          #6B7280;
+  --surface:        #ffffff;
+  --canvas:         #f3f5f4;
+  --line:           rgba(17, 24, 39, .10);
+  --line-soft:      rgba(17, 24, 39, .06);
+  --brand:          #25965D;
+  --brand-deep:     #1b6e44;
+  --brand-soft:     #ECFDD0;
+  --brand-lime:     #DBF8AA;
+  --accent:         #711079;
+  --r-md:           10px;
+  --r-lg:           14px;
+  --shadow-card:    0 1px 2px rgba(15, 16, 21, .06), 0 8px 24px rgba(15, 16, 21, .08);
+  --shadow-pop:     0 24px 70px rgba(15, 16, 21, .22);
+  --font: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont,
+          "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: "Newsreader", Georgia, "Noto Sans SC", "PingFang SC", serif;
+}
+
+* { box-sizing: border-box; }
+
+body.ppage {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--brand-lime); color: var(--brand); }
+
+/* ── 骨架：与 /work 的 .main 一致 ── */
+.pwrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px 40px 72px;
+}
+
+/* ── hero ── */
+.phero { padding: 40px 0 22px; }
+
+.phero__title {
+  margin: 0 0 20px;
+  font-family: var(--font-serif);
+  font-size: clamp(38px, 6vw, 56px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: .95;
+  letter-spacing: -.03em;
+  color: var(--brand);
+}
+
+.phero__links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 26px;
+  margin-top: 0;
+  flex-wrap: wrap;
+}
+.phero__links a {
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: .1em;
+  color: rgba(17, 24, 39, .72);
+  text-decoration: none;
+  position: relative;
+  transition: color .25s ease, letter-spacing .3s ease;
+}
+.phero__links a::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: -5px; height: 1px;
+  background: transparent;
+  transition: background .25s ease;
+}
+.phero__links a:hover { color: var(--brand-deep); letter-spacing: .16em; }
+.phero__links a:hover::after { background: var(--brand); }
+
+/* ── 书签栏：沿用 /work 的 chip 标签样式，只是内容为 01–06 ── */
+.ptabs {
+  display: flex;
+  gap: 4px;
+  margin: 22px 0 18px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  scrollbar-width: none;
+}
+.ptabs::-webkit-scrollbar { display: none; }
+
+.ptab {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: baseline;
+  gap: .38em;
+  padding: 9px 14px 12px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--brand);
+  background: none;
+  border: 0;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ptab:hover { color: var(--brand-deep); background: var(--brand-soft); }
+.ptab.is-on {
+  color: var(--brand-deep);
+  font-weight: 600;
+  background: var(--brand-lime);
+}
+.ptab.is-on::after {
+  content: "";
+  position: absolute; left: 10px; right: 10px; bottom: -1px;
+  height: 3px; border-radius: 3px;
+  background: rgba(37, 150, 93, .5);
+}
+.ptab__num { font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+/* 选中（或 hover）时把项目名从数字后面展开 */
+.ptab__name {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-width .35s cubic-bezier(.2, .7, .3, 1), opacity .25s ease;
+}
+.ptab:hover .ptab__name,
+.ptab.is-on .ptab__name { max-width: 10em; opacity: 1; }
+
+/* ── 内容：整段正文装进一张大圆角白卡（对齐 case study 的观感） ── */
+.ppanel { display: none; }
+.ppanel.is-on { display: block; }
+
+.pcard {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+  padding: clamp(18px, 3vw, 34px);
+  overflow: hidden;
+}
+.pcard > main { margin: 0; max-width: none; box-shadow: none; border: 0; background: transparent; padding: 0; }
+
+.pplaceholder {
+  padding: 70px 24px;
+  text-align: center;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.9;
+  border: 1px dashed #cbd5e1;
+  border-radius: var(--r-md);
+}
+
+@media (max-width: 720px) {
+  .pwrap { padding: 26px 18px 56px; }
+  .phero { padding: 26px 0 14px; }
+  .phero__links { gap: 16px; }
+  .phero__links a { font-size: 12.5px; letter-spacing: .08em; }
+  .ptab { padding: 8px 11px 10px; font-size: 14px; }
+  .ptab__num { font-size: 18px; }
+}
