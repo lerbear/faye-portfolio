@@ -109,8 +109,8 @@ function slugify(s) {
 }
 
 /* 「内容」筛选的展示顺序：未列出的（如“其他”）排在最后，同级再按数量 */
-const CTYPE_ORDER = ['interview', 'shorts', 'product-showcase', 'whiteboard-animation',
-  'tutorial', 'brand-video', 'webinar', 'facility-sop'];
+const CTYPE_ORDER = ['shorts', 'product-showcase', 'whiteboard-animation',
+  'tutorial', 'brand-video', 'webinar', 'facility-sop', 'interview'];
 const CTYPE_RANK = {};
 CTYPE_ORDER.forEach((k, i) => { CTYPE_RANK[k] = i; });
 
