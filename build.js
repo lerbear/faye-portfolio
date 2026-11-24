@@ -657,12 +657,11 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
   /* 列表：收缩到内容宽度再整体居中（文字仍左对齐，同自我介绍的处理） */
   .proj__list { list-style: none; margin: 0 auto; padding: 0; width: max-content; max-width: 100%;
                 display: grid; grid-template-columns: repeat(3, max-content); gap: 56px 48px; }
-/* 序号在左，标题正文在右 */
+/* 序号在左，标题正文在右；hover 只做纯文字反馈（轻微右移 + 标题变绿），不要卡片 */
 .proj__item { display: flex; align-items: flex-start; gap: 18px; text-decoration: none; color: inherit;
-border-radius: 18px; padding: 14px 16px; margin: -14px -16px;
-transition: transform .3s cubic-bezier(.2,.7,.3,1), background-color .3s ease, box-shadow .3s ease; }
-.proj__item:hover { transform: translateY(-5px); background: rgba(255,255,255,.5);
-box-shadow: 0 14px 34px rgba(20,48,31,.14); }
+border-radius: 10px; padding: 6px 10px; margin: -6px -10px;
+transition: transform .3s cubic-bezier(.2,.7,.3,1), color .25s ease; }
+.proj__item:hover { transform: translateX(8px); }
 .proj__item:hover .proj__head { color: #1b6e44; }
   .proj__num { width: 34px; height: auto; flex: none; margin-top: 4px; }
   .proj__body { min-width: 0; }
