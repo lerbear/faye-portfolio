@@ -1,0 +1,151 @@
+/* =============================================================
+   全站共享基础样式（/work 与 /Project 共用）
+   只放「同一控件」的定义：设计令牌、页面容器、hero（标题 + 快捷链接）、chip 标签栏。
+   改这里 → 两个页面同时生效；各页专属的东西仍留在自己的样式表里。
+   ============================================================= */
+
+:root {
+  /* —— 颜色 —— */
+  --ink:            #111827;
+  --ink-2:          #4B5563;
+  --ink-3:          #6B7280;
+  --surface:        #ffffff;
+  --surface-2:      #f9fafb;
+  --canvas:         #f3f5f4;
+  --line:           rgba(17, 24, 39, .10);
+  --line-soft:      rgba(17, 24, 39, .06);
+  --brand:          #25965D;
+  --brand-deep:     #1b6e44;
+  --brand-soft:     #ECFDD0;
+  --brand-lime:     #DBF8AA;
+  --accent:         #711079;
+
+  /* —— 圆角 / 阴影 / 间距 —— */
+  --r-card:         8px;
+  --r-md:           10px;
+  --r-lg:           14px;
+  --r-pill:         999px;
+  --gap:            24px;
+  --gap-tight:      12px;
+  --shadow-card:    0 1px 2px rgba(15, 16, 21, .06), 0 8px 24px rgba(15, 16, 21, .08);
+  --shadow-pop:     0 24px 70px rgba(15, 16, 21, .22);
+
+  /* —— 字体 —— */
+  --font: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont,
+          "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: "Newsreader", Georgia, "Noto Sans SC", "PingFang SC", serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--brand-lime); color: var(--brand); }
+
+/* ── 页面容器：两页同一组数值 ── */
+.main, .pwrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px 40px 72px;
+}
+
+@media (max-width: 1024px) {
+  .main, .pwrap { padding: 26px 24px 64px; }
+}
+
+@media (max-width: 720px) {
+  .main, .pwrap { padding: 26px 18px 56px; }
+}
+
+/* ── hero：标题 + 快捷链接 ── */
+.hero, .phero { padding: 40px 0 22px; }
+
+.hero__title, .phero__title {
+  margin: 0 0 20px;
+  font-family: var(--font-serif);
+  font-size: clamp(38px, 6vw, 56px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: .95;
+  letter-spacing: -.03em;
+  color: var(--brand);
+}
+
+.hero__links, .phero__links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+.hero__links a, .phero__links a {
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: .1em;
+  color: rgba(17, 24, 39, .72);
+  text-decoration: none;
+  position: relative;
+  transition: color .25s ease, letter-spacing .3s ease;
+}
+.hero__links a::after, .phero__links a::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: -5px; height: 1px;
+  background: transparent;
+  transition: background .25s ease;
+}
+.hero__links a:hover, .phero__links a:hover { color: var(--brand-deep); letter-spacing: .16em; }
+.hero__links a:hover::after, .phero__links a:hover::after { background: var(--brand); }
+
+/* ── chip 标签栏（书的签 = work 的平台标签） ── */
+.tabs, .ptabs {
+  display: flex;
+  gap: 4px;
+  margin: 22px 0 16px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar, .ptabs::-webkit-scrollbar { display: none; }
+
+.tab, .ptab {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 9px 14px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--brand);
+  background: none;
+  border: 0;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tab:hover, .ptab:hover { color: var(--brand-deep); background: var(--brand-soft); }
+.tab.is-active, .ptab.is-on {
+  color: var(--brand-deep);
+  font-weight: 600;
+  background: var(--brand-lime);
+}
+.tab.is-active::after, .ptab.is-on::after {
+  content: "";
+  position: absolute; left: 10px; right: 10px; bottom: -1px;
+  height: 3px; border-radius: 3px;
+  background: rgba(37, 150, 93, .5);
+}
+
+@media (max-width: 720px) {
+  .hero, .phero { padding: 26px 0 14px; }
+  .hero__title, .phero__title { font-size: 44px; }
+  .hero__links, .phero__links { gap: 16px; margin-top: 0; }
+  .hero__links a, .phero__links a { font-size: 12.5px; letter-spacing: .08em; }
+
+  /* 负外边距让标签栏贴到视口边缘，内边距兜住 chip（两页同款） */
+  .tabs, .ptabs { margin: 16px -18px 12px; padding: 0 18px; }
+}

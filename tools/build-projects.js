@@ -102,6 +102,7 @@ function page(activeSlug) {
 <title>${active.name} · Project · 蔡芳瑜</title>
 <meta name="description" content="项目案例：${PROJECTS.map((p) => p.name).join(' / ')}">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site-base.css">
 <link rel="stylesheet" href="/assets/project.css">
 <link rel="stylesheet" href="/assets/project-page.css">
 <script src="/assets/vendor/chart.umd.min.js"></script>

@@ -4,93 +4,22 @@
 圆角 / 间距沿用原 Canva 复刻令牌，未改动
 ============================================================= */
 
-:root {
-  /* —— 颜色（对齐 case study 页） —— */
-  --ink:            #111827;
-  --ink-2:          #4B5563;
-  --ink-3:          #6B7280;
-  --surface:        #ffffff;
-  --surface-2:      #f9fafb;
-  --canvas:         #f3f5f4;
-  --line:           rgba(17, 24, 39, .10);
-  --line-soft:      rgba(17, 24, 39, .06);
-  --brand:          #25965D;
-  --brand-deep:     #1b6e44;
-  --brand-soft:     #ECFDD0;
-  --brand-lime:     #DBF8AA;
-  --accent:         #711079;
-
-  /* —— 圆角（Canva 实测：卡片 min(radius-md,10px)，控件胶囊形） —— */
-  --r-card:         8px;
-  --r-md:           10px;
-  --r-lg:           14px;
-  --r-pill:         999px;
-
-  /* —— 间距：桌面 24 / 平板 20 / 移动 16（Canva 实测移动端 16） —— */
-  --gap:            24px;
-  --gap-tight:      12px;
-
-  --shadow-card:    0 1px 2px rgba(15, 16, 21, .06), 0 8px 24px rgba(15, 16, 21, .08);
-  --shadow-pop:     0 24px 70px rgba(15, 16, 21, .22);
-
-  --font: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont,
-          "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
-  /* 仅大标题「作品墙」使用衬线，其余保持无衬线 */
-  --font-serif: "Newsreader", Georgia, "Noto Sans SC", "PingFang SC", serif;
-}
-
-* { box-sizing: border-box; }
+/* 设计令牌 / 页面容器 / hero / chip 标签栏已统一到 assets/site-base.css（两页共用） */
 
 html, body { height: 100%; }
-
-body {
-  margin: 0;
-  font-family: var(--font);
-  color: var(--ink);
-  background: var(--canvas);
-  -webkit-font-smoothing: antialiased;
-}
 
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 input  { font: inherit; color: inherit; }
 
 /* ============================================================
    骨架
-   ============================================================ */
+============================================================ */
 
 .app { display: block; min-height: 100vh; }
 
-/* 与 /Project 同宽同高：内容区居中限宽，且上下留白用同一组数值（详情浮层 #detail 在 .app 之外，不受影响） */
-.main {
-  flex: 1;
-  min-width: 0;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 40px 40px 72px;
-}
-
 /* ============================================================
    页头
-   ============================================================ */
-
-.hero { padding: 40px 0 22px; }
-
-/* 快捷链接现在放在标题下方、左对齐 */
-.hero__title { margin-bottom: 0; }
-
-/* 选中态：文字底色浅绿 + 文字深绿（对齐 case study 页） */
-::selection { background: var(--brand-lime); color: var(--brand); }
-
-.hero__title {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(38px, 6vw, 56px);
-  font-weight: 400;
-  font-style: italic;
-  line-height: .95;
-  letter-spacing: -.03em;
-  color: var(--brand);
-}
+============================================================ */
 
 .hero__sub {
   margin: 6px 0 0;
@@ -99,42 +28,6 @@ input  { font: inherit; color: inherit; }
 }
 
 .hero__count { display: none; font-size: 14px; color: var(--ink-3); white-space: nowrap; }
-
-/* —— 标签页（窄屏横向滑动，不换行） —— */
-.tabs {
-display: flex;
-gap: 4px;
-margin: 22px 0 16px;
-border-bottom: 1px solid var(--line);
-overflow-x: auto;
-flex-wrap: nowrap;
--webkit-overflow-scrolling: touch;
-scrollbar-width: none;
-}
-.tabs::-webkit-scrollbar { display: none; }
-
-.tab {
-position: relative;
-flex: 0 0 auto;
-white-space: nowrap;
-padding: 9px 14px 12px;
-font-size: 14px;
-color: var(--brand);
-border-radius: var(--r-md) var(--r-md) 0 0;
-}
-.tab:hover { color: var(--brand-deep); background: var(--brand-soft); }
-/* 选中态：更绿的青柠底 + 胶囊同款深绿字，保留书签（标签）形状 */
-.tab.is-active {
-  color: var(--brand-deep);
-  font-weight: 600;
-  background: var(--brand-lime);
-}
-.tab.is-active::after {
-  content: "";
-  position: absolute; left: 10px; right: 10px; bottom: -1px;
-  height: 3px; border-radius: 3px;
-  background: rgba(37, 150, 93, .5);
-}
 
 /* —— 搜索框 —— */
 .searchbar {
@@ -814,7 +707,6 @@ cursor: pointer;
 
 @media (max-width: 1024px) {
   :root { --gap: 20px; }
-  .main { padding: 26px 24px 64px; }
   .detail__body { grid-template-columns: minmax(0, 1fr) 280px; }
 }
 
@@ -828,20 +720,8 @@ cursor: pointer;
 
   .app { flex-direction: column; }
 
-  .main { padding: 26px 18px 56px; }
-
-  .hero { padding: 26px 0 14px; }
-  .hero__title { font-size: 44px; }
   .hero__sub { font-size: 13px; }
   .hero__count { display: none; }
-
-  .tabs {
-    margin: 16px -18px 12px;
-    padding: 0 18px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .tabs::-webkit-scrollbar { display: none; }
 
   .searchbar { height: 44px; }
 
@@ -958,40 +838,6 @@ cursor: pointer;
   cursor: pointer;
 }
 .detail__offline button:hover { background: rgba(255, 255, 255, .24); }
-
-/* ── 标题右侧的快捷链接（普通文档流，滚动即消失） ── */
-.hero__links {
-display: flex;
-align-items: center;
-justify-content: flex-start;   /* 左对齐 */
-gap: 26px;
-margin-top: 20px;
-padding-bottom: 0;
-}
-.hero__links a {
-  font-family: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont,
-               "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
-  font-size: 15px;
-  line-height: 1.2;
-  letter-spacing: .1em;
-  color: rgba(17, 24, 39, .72);
-  text-decoration: none;
-  position: relative;
-  transition: color .25s ease, letter-spacing .3s ease;
-}
-.hero__links a::after {
-  content: "";
-  position: absolute; left: 0; right: 0; bottom: -5px; height: 1px;
-  background: transparent;
-  transition: background .25s ease;
-}
-.hero__links a:hover { color: #1b6e44; letter-spacing: .16em; }
-.hero__links a:hover::after { background: #25965D; }
-
-@media (max-width: 720px) {
-.hero__links { gap: 16px; margin-top: 14px; }
-.hero__links a { font-size: 12.5px; letter-spacing: .08em; }
-}
 
 /* ============================================================
    回到顶部（球球按钮 + 向上尖角）

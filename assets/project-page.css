@@ -1,131 +1,14 @@
 /* =============================================================
-   /Project 外壳样式（与作品墙 /work 同一套视觉语言）
-   配色令牌、hero 标题、快捷链接、chip 标签、内容大卡片均对齐 work/styles.css
+   /Project 页专属样式（外壳共享部分在 assets/site-base.css）
+   这里只留：面板切换、书签展开的项目名、占位卡
    ============================================================= */
 
-:root {
-  --ink:            #111827;
-  --ink-2:          #4B5563;
-  --ink-3:          #6B7280;
-  --surface:        #ffffff;
-  --canvas:         #f3f5f4;
-  --line:           rgba(17, 24, 39, .10);
-  --line-soft:      rgba(17, 24, 39, .06);
-  --brand:          #25965D;
-  --brand-deep:     #1b6e44;
-  --brand-soft:     #ECFDD0;
-  --brand-lime:     #DBF8AA;
-  --accent:         #711079;
-  --r-md:           10px;
-  --r-lg:           14px;
-  --shadow-card:    0 1px 2px rgba(15, 16, 21, .06), 0 8px 24px rgba(15, 16, 21, .08);
-  --shadow-pop:     0 24px 70px rgba(15, 16, 21, .22);
-  --font: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont,
-          "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-serif: "Newsreader", Georgia, "Noto Sans SC", "PingFang SC", serif;
-}
+/* ── 内容面板 ── */
+.ppanel { display: none; }
+.ppanel.is-on { display: block; }
 
-* { box-sizing: border-box; }
-
-body.ppage {
-  margin: 0;
-  background: var(--canvas);
-  color: var(--ink);
-  font-family: var(--font);
-  -webkit-font-smoothing: antialiased;
-}
-
-::selection { background: var(--brand-lime); color: var(--brand); }
-
-/* ── 骨架：与 /work 的 .main 完全一致（两页共用同一组数值） ── */
-.pwrap {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 40px 40px 72px;
-}
-
-/* ── hero ── */
-.phero { padding: 40px 0 22px; }
-
-.phero__title {
-  margin: 0 0 20px;
-  font-family: var(--font-serif);
-  font-size: clamp(38px, 6vw, 56px);
-  font-weight: 400;
-  font-style: italic;
-  line-height: .95;
-  letter-spacing: -.03em;
-  color: var(--brand);
-}
-
-.phero__links {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 26px;
-  margin-top: 0;
-  flex-wrap: wrap;
-}
-.phero__links a {
-  font-size: 15px;
-  line-height: 1.2;
-  letter-spacing: .1em;
-  color: rgba(17, 24, 39, .72);
-  text-decoration: none;
-  position: relative;
-  transition: color .25s ease, letter-spacing .3s ease;
-}
-.phero__links a::after {
-  content: "";
-  position: absolute; left: 0; right: 0; bottom: -5px; height: 1px;
-  background: transparent;
-  transition: background .25s ease;
-}
-.phero__links a:hover { color: var(--brand-deep); letter-spacing: .16em; }
-.phero__links a:hover::after { background: var(--brand); }
-
-/* ── 书签栏：沿用 /work 的 chip 标签样式，只是内容为 01–06 ── */
-.ptabs {
-  display: flex;
-  gap: 4px;
-  margin: 22px 0 16px;
-  border-bottom: 1px solid var(--line);
-  overflow-x: auto;
-  flex-wrap: nowrap;
-  scrollbar-width: none;
-}
-.ptabs::-webkit-scrollbar { display: none; }
-
-/* 未展开时必须和 /work 的 .tab 长得一模一样：普通 inline 文本、同样的内边距/圆角/选中态 */
-.ptab {
-  position: relative;
-  flex: 0 0 auto;
-  display: inline-block;
-  padding: 9px 14px 12px;
-  font-family: inherit;
-  font-size: 14px;
-  line-height: normal;
-  color: var(--brand);
-  background: none;
-  border: 0;
-  border-radius: var(--r-md) var(--r-md) 0 0;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.ptab:hover { color: var(--brand-deep); background: var(--brand-soft); }
-.ptab.is-on {
-  color: var(--brand-deep);
-  font-weight: 600;
-  background: var(--brand-lime);
-}
-.ptab.is-on::after {
-  content: "";
-  position: absolute; left: 10px; right: 10px; bottom: -1px;
-  height: 3px; border-radius: 3px;
-  background: rgba(37, 150, 93, .5);
-}
+/* 编号与项目名：未展开时就是普通 chip（见 base）；选中/hover 时只把名字展开 */
 .ptab__num { font-size: 1em; font-weight: inherit; }
-/* 选中（或 hover）时在编号后面展开项目名（只推宽度，不动其它排版） */
 .ptab__name {
   display: inline-block;
   max-width: 0;
@@ -138,10 +21,7 @@ body.ppage {
 .ptab:hover .ptab__name,
 .ptab.is-on .ptab__name { max-width: 10em; opacity: 1; }
 
-/* ── 内容：直接铺在页面背景上，圆角/白底/阴影来自案例源文件自带的 <main>（不再加外框） ── */
-.ppanel { display: none; }
-.ppanel.is-on { display: block; }
-
+/* 案例待补占位 */
 .pplaceholder {
   padding: 70px 24px;
   text-align: center;
@@ -151,18 +31,4 @@ body.ppage {
   background: #fff;
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-card);
-}
-
-@media (max-width: 1024px) {
-  .pwrap { padding: 26px 24px 64px; }
-}
-
-@media (max-width: 720px) {
-  .pwrap { padding: 26px 18px 56px; }
-  .phero { padding: 26px 0 14px; }
-  .phero__title { font-size: 44px; }
-  .phero__links { gap: 16px; margin-top: 14px; }
-  .phero__links a { font-size: 12.5px; letter-spacing: .08em; }
-  /* 与 /work 的 .tabs 同款：负外边距贴到视口边缘，内边距兜住 chip */
-  .ptabs { margin: 16px -18px 12px; padding: 0 18px; }
 }
