@@ -266,6 +266,7 @@ function aboutBody() {
   + '      <section class="ovl__sec">\n        <h2>技能与语言</h2>\n        <ul>\n' + skills + '\n        </ul>\n      </section>\n'
   + '    </div>\n'
   + '  </div>\n'
+  + '  </div>\n'
   + '</div>';
 }
 
@@ -540,6 +541,13 @@ const INDEX = `<!DOCTYPE html>
 <meta property="og:title" content="${SITE.title}">
 <meta property="og:description" content="${SITE.description}">
 <meta property="og:type" content="website">
+<!-- 分享图：与作品墙共用素材站的拼贴封面（绝对地址，避免相对路径抓不到） -->
+<meta property="og:image" content="https://cdn.assets.new.tg/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="936">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${SITE.title}">
+<meta name="twitter:image" content="https://cdn.assets.new.tg/assets/og-cover.jpg">
 <meta name="theme-color" content="${SITE.bgColor}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -569,11 +577,12 @@ const INDEX = `<!DOCTYPE html>
          display: flex; justify-content: space-between; align-items: center;
          padding: 28px 48px;
          transition: background .3s ease, box-shadow .3s ease, padding .3s ease; }
-  /* 往下滑以后：只加透明玻璃底，高度/内边距不变（避免字看起来变小） */
-  .nav.is-scrolled { background: rgba(255,255,255,.74);
-                     -webkit-backdrop-filter: blur(20px) saturate(1.5);
-                     backdrop-filter: blur(20px) saturate(1.5);
-                     box-shadow: 0 6px 24px rgba(15, 16, 21, .10); }
+/* 往下滑以后：只加透明玻璃底，高度/内边距不变（避免字看起来变小） */
+/* 底色做淡（.46），靠更强的虚化出玻璃感，不会显得是一块实心白板 */
+.nav.is-scrolled { background: rgba(255,255,255,.46);
+-webkit-backdrop-filter: blur(26px) saturate(1.6);
+backdrop-filter: blur(26px) saturate(1.6);
+box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
   .nav__logo { font-size: 19px; font-weight: 700; letter-spacing: .01em;
                color: #111827; text-decoration: none;
                transition: color .25s ease; }

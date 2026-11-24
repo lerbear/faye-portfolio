@@ -6,17 +6,17 @@
 <meta name="color-scheme" content="light">
 <!-- 支持 /work/<slug> 直达：所有相对路径统一按站点根解析 -->
 
-<title>作品展示墙 · Fangyu(Faye) Cai</title>
-<!-- 分享卡片（OG）：缩略图 assets/og-cover.jpg（1200×936，JPG 通用） -->
+<title>蔡芳喻 · 作品墙</title>
+<!-- 分享卡片（OG）：图走素材站绝对地址；写相对路径会被 /work/* 兜底规则吃掉返回 HTML，平台抓不到图 -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="作品展示墙 · Fangyu(Faye) Cai">
-<meta property="og:description" content="Cyagen 多平台作品墙 · 视频 / 公众号 / 抖音 作品精选">
-<meta property="og:image" content="/work/assets/og-cover.jpg">
+<meta property="og:title" content="蔡芳喻 · 作品墙">
+<meta property="og:description" content="蔡芳喻作品墙 · 视频 / 公众号 / 抖音 作品精选">
+<meta property="og:image" content="https://cdn.assets.new.tg/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="936">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="作品展示墙 · Fangyu(Faye) Cai">
-<meta name="twitter:image" content="/work/assets/og-cover.jpg">
+<meta name="twitter:title" content="蔡芳喻 · 作品墙">
+<meta name="twitter:image" content="https://cdn.assets.new.tg/assets/og-cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -154,6 +154,25 @@
 
 <script src="layout.js"></script>
 <script src="app.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ── 回到顶部：往上翻时出现；往下翻/到顶部后停留 2 秒再消失 ── -->
+<button class="totop" id="toTop" type="button" aria-label="回到顶部" aria-hidden="true">
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+    <path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
 
 
 
@@ -324,6 +343,7 @@ body.about-open { overflow: hidden; }
         </ul>
       </section>
     </div>
+  </div>
   </div>
 </div>
 <script>

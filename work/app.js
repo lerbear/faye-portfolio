@@ -9,6 +9,40 @@
 
 const Layout = window.CanvaLayout;
 
+/* ── 权重：高权重排最前（组内按上传日期【倒序】，最新在前），未标注的保持数据原顺序，低权重洗牌后压底 ── */
+const WEIGHTS = {
+  'cyagen-gene-editing-brand-film': 'high',
+  'psk-2025-korea-biotech-exhibition': 'high',
+  'world-lupus-day-nkg-models': 'high',
+  'lupus-sle-research-whiteboard': 'high',
+  'ko-mice-bogo-academic-grant': 'high',
+  '16k-ko-cko-sperm-repository': 'high',
+  'trailblazer-grant-1m-campaign': 'high',
+  'glaucoma-drug-discovery-webinar': 'high',
+  'hugo-tau-3r-4r-ad-pathology': 'high',
+  'diabetes-metabolic-mouse-models': 'high',
+  'nod-scid-immunodeficiency-history': 'low',
+  'ai-aav-capsid-design': 'low',
+  'rddc-ai-rare-disease-diagnosis': 'low',
+  'car-t-translational-research-nkg': 'low',
+  'humanized-tau-model-alzheimers': 'low',
+  'validating-hugo-tau-ad-ftd': 'low',
+  'wet-amd-gene-therapy-story': 'low',
+  'wet-amd-ophthalmology-brand-film': 'low'
+};
+function orderVideos(list) {
+  const d = (v) => String(v.uploadDate || '');
+  const high = list.filter((v) => WEIGHTS[v.slug] === 'high')
+                   .sort((a, b) => d(b).localeCompare(d(a)));   // 最新发布在前
+  const rest = list.filter((v) => !WEIGHTS[v.slug]);
+  const low = list.filter((v) => WEIGHTS[v.slug] === 'low');
+  for (let i = low.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [low[i], low[j]] = [low[j], low[i]];
+  }
+  return high.concat(rest).concat(low);
+}
+
 /* ------------------------------------------------------------
    素材基址
    · 本机调试（localhost / 127.0.0.1）：相对路径，本地服务器「本地优先 + 云端兜底」
@@ -74,49 +108,77 @@ function slugify(s) {
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'general';
 }
 
+/* 「内容」筛选的展示顺序：未列出的（如“其他”）排在最后，同级再按数量 */
+const CTYPE_ORDER = ['interview', 'shorts', 'product-showcase', 'whiteboard-animation',
+  'tutorial', 'brand-video', 'webinar', 'facility-sop'];
+const CTYPE_RANK = {};
+CTYPE_ORDER.forEach((k, i) => { CTYPE_RANK[k] = i; });
+
 /* ============================================================
    工具
    ============================================================ */
 
 function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
 
-/* 缩略图候选链：自托管图（本地 cover / 后续 R2）优先，YouTube 多尺寸兜底，最后占位。
-   每个候选 10s 超时防"挂起不返回"。调试：?thumb=local 只走自托管，?thumb=off 强制占位 */
+/* 缩略图：只走自托管素材（线上 = cdn.assets.new.tg，本地 = 服务器兜底）。
+   不再回退 i.ytimg.com——国内访问不到，还会把访客 IP 暴露给 YouTube。
+   调试：?thumb=off 强制占位 */
 const thumbMode = new URLSearchParams(location.search).get('thumb') || 'auto';
 const THUMB_TIMEOUT = 10000;
 
-function attachThumb(img, id, vertical, preferred) {
-  const chain = [];
-  if (thumbMode !== 'off' && preferred && thumbMode !== 'youtube') chain.push(preferred);
-  if (thumbMode !== 'off' && thumbMode !== 'local' && id) {
-    const names = vertical ? ['hqdefault', 'mqdefault'] : ['maxresdefault', 'hqdefault', 'mqdefault'];
-    for (const n of names) chain.push(`https://i.ytimg.com/vi/${id}/${n}.jpg`);
-  }
-
-  if (!chain.length) { img.classList.add('is-broken'); return; }
-
-  let i = 0;
-  let timer = null;
+function attachThumb(img, preferred) {
+  if (thumbMode === 'off' || !preferred) { img.classList.add('is-broken'); return; }
   let settled = false;
-  const clearTimer = () => { if (timer) { clearTimeout(timer); timer = null; } };
-  const arm = () => { clearTimer(); timer = setTimeout(() => { timer = null; next(); }, THUMB_TIMEOUT); };
-  function next() {
+  const timer = setTimeout(() => { done(true); }, THUMB_TIMEOUT);
+  function done(broken) {
     if (settled) return;
-    i += 1;
-    if (i >= chain.length) {
-      settled = true;
-      clearTimer();
-      img.classList.add('is-broken');
-      return;
-    }
-    arm();
-    img.src = chain[i];
+    settled = true;
+    clearTimeout(timer);
+    if (broken) img.classList.add('is-broken');
   }
+  img.addEventListener('error', () => done(true));
+  img.addEventListener('load', () => done(false));
+  img.src = preferred;
+}
 
-  img.addEventListener('error', next);
-  img.addEventListener('load', () => { settled = true; clearTimer(); });
-  arm();
-  img.src = chain[0];
+/* 卡片封面的懒加载自己实现（IntersectionObserver + 滚动兜底）：
+   原生 loading="lazy" 在本页出现过「首屏以下始终不触发、切 tab 才恢复」的问题，不再依赖它。 */
+const THUMB_ROOT_MARGIN = '1200px';
+let thumbObserver = null;
+
+function loadCardThumb(img, src, immediate) {
+  if (immediate || !src || typeof IntersectionObserver === 'undefined') {
+    attachThumb(img, src);
+    return;
+  }
+  img.dataset.thumbSrc = src;
+  img.removeAttribute('loading');
+  if (!thumbObserver) {
+    thumbObserver = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        thumbObserver.unobserve(el);
+        attachThumb(el, el.dataset.thumbSrc);
+        delete el.dataset.thumbSrc;
+      });
+    }, { rootMargin: THUMB_ROOT_MARGIN + ' 0px', threshold: 0 });
+  }
+  thumbObserver.observe(img);
+}
+
+/* 兜底：滚动时把已进视口附近、却还没被 Observer 触发的封面直接加载 */
+function flushVisibleThumbs() {
+  const imgs = document.querySelectorAll('.card__img[data-thumb-src]');
+  if (!imgs.length) return;
+  const vh = window.innerHeight || 800;
+  imgs.forEach((img) => {
+    const r = img.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > vh + 600) return;
+    if (thumbObserver) thumbObserver.unobserve(img);
+    attachThumb(img, img.dataset.thumbSrc);
+    delete img.dataset.thumbSrc;
+  });
 }
 
 function formatViews(n) {
@@ -168,12 +230,15 @@ function shotCount(v) {
 }
 
 function buildStoryboard(v) {
-  // 非视频作品：有额外预览帧（如抖音合集）则展示（原预览图 + 新增帧），否则不显示分镜
+  // 非视频作品：封面板 + 额外帧 + 高光帧，依次展示（否则不显示分镜）
   if (v.channel && v.channel !== 'youtube') {
     const list = [];
     if (v.thumb) list.push({ t: 0, img: v.thumb, aspect: v.aspect, label: '预览' });
     if (Array.isArray(v.extraFrames)) {
       v.extraFrames.forEach((img, i) => list.push({ t: i + 1, img, aspect: v.aspect, label: '预览' }));
+    }
+    if (Array.isArray(v.highlights)) {
+      v.highlights.forEach((h, i) => list.push({ t: h.t == null ? i + 1 : h.t, img: h.img, aspect: v.aspect, label: '高光', hero: !!h.hero }));
     }
     return list;
   }
@@ -241,14 +306,15 @@ function facetDefs() {
         { value: 'long', label: '长视频', count: byType.long || 0 },
         { value: 'short', label: '短视频', count: byType.short || 0 },
         { value: 'post', label: '社媒图', count: byType.post || 0 },
-        { value: 'article', label: '文章', count: byType.article || 0 },
+        { value: 'article', label: '图文', count: byType.article || 0 },
       ],
     },
     {
       key: 'ctype', label: '内容',
       options: [
         { value: 'all', label: '全部', count: state.videos.length },
-        ...Object.entries(byTopic).sort((a, b) => b[1].count - a[1].count)
+        ...Object.entries(byTopic)
+          .sort((a, b) => ((CTYPE_RANK[a[0]] ?? 99) - (CTYPE_RANK[b[0]] ?? 99)) || b[1].count - a[1].count)
           .map(([key, x]) => ({ value: key, label: x.label, count: x.count })),
       ],
     },
@@ -455,24 +521,30 @@ function renderGallery() {
   el.gallery.innerHTML = '';
   const frag = document.createDocumentFragment();
   let cursor = 0;
+  const vh = window.innerHeight || 800;
+  let topAcc = 0;   // 行顶部累计高度：首屏附近的行直接加载，更靠下的交给懒加载
 
   for (const row of rows) {
     const rowEl = document.createElement('div');
     // 行高被上限夹住时这一行填不满容器，居中比左对齐好看
     rowEl.className = row.filled ? 'row' : 'row is-partial';
     rowEl.style.height = `${row.height}px`;
+    const eager = topAcc < vh * 1.5;
 
     row.ratios.forEach((ratio, i) => {
       const item = items[cursor++];
-      rowEl.appendChild(buildCard(item.v, row.widths[i], row.height));
+      rowEl.appendChild(buildCard(item.v, row.widths[i], row.height, eager));
     });
 
     frag.appendChild(rowEl);
+    topAcc += row.height + params.gap;
   }
   el.gallery.appendChild(frag);
+  // 布局稳定后补一次兜底加载（防 Observer 未触发）
+  setTimeout(flushVisibleThumbs, 250);
 }
 
-function buildCard(v, width, height) {
+function buildCard(v, width, height, eager) {
   const card = document.createElement('a');
   card.className = 'card';
   card.href = v.slug ? `/work/${v.slug}` : `/video/${v.id}`;
@@ -499,9 +571,8 @@ function buildCard(v, width, height) {
   const img = document.createElement('img');
   img.className = 'card__img';
   img.alt = '';
-  img.loading = 'lazy';
   img.decoding = 'async';
-  attachThumb(img, v.id, vertical, v.thumb);
+  loadCardThumb(img, v.thumb, !!eager);
   media.appendChild(img);
 
   // 悬停预览层：封面始终不动，精选帧叠在上面淡入淡出
@@ -605,15 +676,31 @@ function youtubeWatchUrl(v, t = 0) {
   } catch { return v.url; }
 }
 
+/* 清空舞台与播放器状态：打开新作品 / 关闭详情都走这里。
+   目的：任何时刻只存在一个 YouTube 播放器，避免出现「上一个还在后台播、新的又起一个」的双音频。 */
+function resetStage() {
+  if (ytPlayer) { try { ytPlayer.destroy(); } catch {} ytPlayer = null; }
+  el.stage.innerHTML = '';
+  stageFrame = null;
+  currentVideoId = null;
+  stageReady = false;
+  pendingSeek = null;
+  stagePlaying = false;
+  clearTimeout(offlineTimer); offlineTimer = null;
+  clearTimeout(reconnectTimer); reconnectTimer = null;
+  stopProgressWatch();
+  stageOffline = false;
+  offlineUI = false;
+  reconnectAttempts = 0;
+  ytInitToken++;   // 让还卡在 loadYT 里的旧回调失效，防止并发建出第二个播放器
+  document.querySelector('.detail__offline')?.remove();
+}
+
 function openDetail(v) {
+  resetStage();
   state.active = v;
   state.shots = buildStoryboard(v);
   state.activeShot = null;   // 进入不选中任何帧；点击后才高亮
-  // 清掉上一条作品可能残留的离线 UI / 提示条（非视频详情页不应带 YouTube 提示）
-  document.querySelector('.detail__offline')?.remove();
-  offlineUI = false;
-  stageOffline = false;
-  stopProgressWatch();
 
   el.dTitle.textContent = v.title;
 
@@ -648,7 +735,7 @@ function openDetail(v) {
   } else {
     el.dCta.textContent = '访问原链接';
     el.dCta.href = v.url || '#';
-    el.dCta.title = v.url ? '' : '原链接待补';
+    el.dCta.title = v.url ? '' : '暂无原链接';
     el.dCta.style.display = '';
   }
 
@@ -685,24 +772,12 @@ function openDetail(v) {
 
 function closeDetail() {
   if (el.detail.hidden) return;
-  if (ytPlayer) { try { ytPlayer.destroy(); } catch {} ytPlayer = null; }
+  resetStage();
   el.detail.hidden = true;
   document.body.style.overflow = '';
   state.active = null;
   state.shots = [];
   state.activeShot = null;
-  el.stage.innerHTML = '';
-  stageFrame = null;
-  currentVideoId = null;
-  stageReady = false;
-  pendingSeek = null;
-  stagePlaying = false;
-  clearTimeout(offlineTimer); offlineTimer = null;
-  clearTimeout(reconnectTimer); reconnectTimer = null;
-  stopProgressWatch();
-  stageOffline = false;
-  offlineUI = false;
-  reconnectAttempts = 0;
   // 放大态不持久化：关闭即恢复缩小
   el.detail.classList.remove('detail--zoomed', 'detail--playing', 'detail--vertical');
   el.stripTrack.innerHTML = '';
@@ -749,27 +824,29 @@ function renderFilmstrip() {
 
   // 这一条视频的分镜画幅 = 该视频的画幅；16:9 的框宽，9:16 的框窄，但高度一律相同
   const ar = v.aspect === '9:16' ? 9 / 16 : 16 / 9;
+  // 图文/网页型作品没有真实时间轴，帧上的时间码直接不显示
+  const isVideo = !v.channel || v.channel === 'youtube';
 
-state.shots.forEach((shot, i) => {
-const btn = document.createElement('a');
-btn.className = 'shot' + (i === state.activeShot ? ' is-active' : '');
-btn.dataset.index = String(i);
-btn.setAttribute('aria-label', `第 ${i + 1} 段，${shortTimecode(shot.t)}`);
-btn.href = frameUrl(v, shot.t);   // 帧链接：/work/<slug>?t=秒（首帧不带 t）
+  state.shots.forEach((shot, i) => {
+    const btn = document.createElement('a');
+    btn.className = 'shot' + (i === state.activeShot ? ' is-active' : '');
+    btn.dataset.index = String(i);
+    btn.setAttribute('aria-label', `第 ${i + 1} 段，${shortTimecode(shot.t)}`);
+    btn.href = frameUrl(v, shot.t);   // 帧链接：/work/<slug>?t=秒（首帧不带 t）
 
-// 干净的图 + 悬停/选中时才浮出的时间码（对齐 Canva）
-btn.innerHTML = `
+    // 干净的图 + 悬停/选中时才浮出的时间码（对齐 Canva）
+    btn.innerHTML = `
 <span class="shot__frame" style="aspect-ratio:${ar}">
 <img class="shot__thumb" alt="" loading="lazy" decoding="async">
-<span class="shot__time">${shortTimecode(shot.t)}</span>
+<span class="shot__time"${isVideo ? '' : ' style="display:none"'}>${shortTimecode(shot.t)}</span>
 </span>`;
 
-const img = btn.querySelector('.shot__thumb');
-attachThumb(img, v.id, v.aspect === '9:16', shot.img || '');
+    const img = btn.querySelector('.shot__thumb');
+    attachThumb(img, shot.img || '');
 
-btn.addEventListener('click', (e) => { e.preventDefault(); selectShot(i, true); btn.blur(); });
-el.stripTrack.appendChild(btn);
-});
+    btn.addEventListener('click', (e) => { e.preventDefault(); selectShot(i, true); btn.blur(); });
+    el.stripTrack.appendChild(btn);
+  });
 
   el.stripView.scrollLeft = 0;
   updateStripNav();
@@ -785,11 +862,14 @@ function selectShot(i, scrollIntoView) {
     s.classList.toggle('is-active', Number(s.dataset.index) === i);
   });
 
-  // 图片型作品（无 embed/pdf）：点击帧 = 切换主图，可左右对比
+  // 图片/网页型作品：点封面帧回网页，点其余帧看大图；pdf 保持不动
   const v0 = state.active;
-  if (v0 && v0.channel && v0.channel !== 'youtube' && !v0.pdf && !v0.embed) {
-    const img = el.stage.querySelector('.stage__ph img');
-    if (img && shot.img) img.src = shot.img;
+  if (v0 && v0.channel && v0.channel !== 'youtube') {
+    if (i === 0 && v0.embed) {
+      renderNonVideoStage(v0, 'embed');
+    } else if (!v0.pdf) {
+      renderNonVideoStage(v0, 'image', shot.img);
+    }
     if (scrollIntoView) {
       const node = el.stripTrack.querySelector(`.shot[data-index="${i}"]`);
       if (node) node.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
@@ -804,7 +884,12 @@ function selectShot(i, scrollIntoView) {
   try {
     const t = Math.round(shot.t);
     const base = location.pathname;
-    history.replaceState({}, '', base + (t > 0 ? '?t=' + t : ''));
+    const sp = new URLSearchParams();
+    if (t > 0) sp.set('t', String(t));
+    if (DEBUG_YT) sp.set('debug', 'yt');   // 别把调试开关弄丢
+    if (YT_ORIGIN !== location.origin) sp.set('ytorigin', YT_ORIGIN);
+    const qs = sp.toString();
+    history.replaceState({}, '', base + (qs ? '?' + qs : ''));
   } catch {}
 
   const v = state.active;
@@ -875,6 +960,25 @@ let ytApiPromise = null;    // iframe_api 加载 promise（只加载一次）
 let stageReady = false;
 let pendingSeek = null;
 let stagePlaying = false;
+let ytInitToken = 0;     // 初始化令牌：防止并发建出两个播放器
+
+/* 调试模式（仅在网址带 ?debug=yt 时生效，访客不受影响）：
+   不套离线兑底，并把 YouTube 播放器的事件直接打在页面上，方便截图定位到底卡在哪一步。 */
+const DEBUG_YT = new URLSearchParams(location.search).get('debug') === 'yt';
+/* 本地调试专用：允许临时指定播放器的 origin（默认当前域名）。
+   怀疑“127.0.0.1 被 YouTube 拒播”时，可用 ?ytorigin=<真实域名> 试。 */
+const YT_ORIGIN = new URLSearchParams(location.search).get('ytorigin') || location.origin;
+function ytDebug(msg) {
+  if (!DEBUG_YT) return;
+  let bar = document.getElementById('ytDebug');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'ytDebug';
+    bar.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9999;background:rgba(0,0,0,.85);color:#7CFC9A;font:12px/1.6 monospace;padding:8px 10px;max-width:92vw;white-space:pre-wrap;border-radius:6px';
+    document.body.appendChild(bar);
+  }
+  bar.textContent += '\n' + msg;
+}
 
 /* YouTube 不可用（断网/被墙）→ 停在关键帧 + 提示条 + 自动重连 */
 let stageOffline = false;
@@ -913,7 +1017,8 @@ function watchProgressAfterSeek() {
     if (t1 > t0 + 0.4 || f1 > f0 + 0.001) { stopProgressWatch(); return; }   // 有推进：正常
     if (Date.now() - start > 10000) {
       stopProgressWatch();
-      if (!sawPlay && !stageOffline) goStageOffline(false);
+      ytDebug('seek 后 10s 无进度（sawPlay=' + sawPlay + '）');
+      if (!sawPlay && !stageOffline && !DEBUG_YT) goStageOffline(false);
     }
   }, 800);
 }
@@ -926,6 +1031,27 @@ function ytCurTime() {
 }
 function ytLoadedFrac() {
   try { return ytPlayer && ytPlayer.getVideoLoadedFraction ? ytPlayer.getVideoLoadedFraction() : -1; } catch { return -1; }
+}
+
+/* 非视频作品的舞台：mode='embed' 显示原网页 / pdf（默认），mode='image' 显示某一张帧大图 */
+function renderNonVideoStage(v, mode, imgSrc) {
+  const player = el.stage.querySelector('.stage__player');
+  const ph = player && player.querySelector('.stage__ph');
+  if (!player || !ph) return;
+  el.detail.classList.remove('detail--vertical');
+  el.detail.classList.add('detail--embed');
+  player.className = 'stage__player';
+  if (mode === 'image') {
+    ph.innerHTML = imgSrc ? `<img src="${escapeHtml(imgSrc)}" alt="">` : '暂无预览';
+  } else if (v.pdf) {
+    ph.innerHTML = `<iframe src="${escapeHtml(v.pdf)}" title="文章 PDF" loading="lazy"></iframe>`;
+  } else if (v.embed) {
+    ph.innerHTML = `<iframe src="${escapeHtml(v.embed)}" title="原文页面" loading="lazy" allowfullscreen></iframe>`;
+  } else {
+    ph.innerHTML = v.thumb ? `<img src="${escapeHtml(v.thumb)}" alt="">` : '暂无预览';
+  }
+  ph.hidden = false;
+  if (stageFrame) stageFrame.hidden = true;
 }
 
 function renderStage(forcedT) {
@@ -959,33 +1085,29 @@ function renderStage(forcedT) {
     return;
   }
 
-  // 非视频作品：有官方 embed（如 LinkedIn）用 iframe 嵌入；否则展示预览图占位
+  // 非视频作品：默认显示原网页 / pdf；帧条上的封面帧也可切回这里
   if (v.channel && v.channel !== 'youtube') {
-    el.detail.classList.remove('detail--vertical');
-    el.detail.classList.add('detail--embed');
-    player.className = 'stage__player';
-    if (v.pdf) {
-      ph.innerHTML = `<iframe src="${escapeHtml(v.pdf)}" title="文章 PDF" loading="lazy"></iframe>`;
-    } else if (v.embed) {
-      ph.innerHTML = `<iframe src="${escapeHtml(v.embed)}" title="LinkedIn 帖子" loading="lazy" allowfullscreen></iframe>`;
-    } else {
-      ph.innerHTML = v.thumb ? `<img src="${escapeHtml(v.thumb)}" alt="">` : '暂无预览';
-    }
-    ph.hidden = false;
-    if (stageFrame) stageFrame.hidden = true;
+    renderNonVideoStage(v, 'embed');
     return;
   }
   el.detail.classList.remove('detail--embed');
 
   ph.hidden = true;
-  if (offlineUI || ytAvailable === false) { enterOffline(); return; }   // 切换作品也走离线
+  if (!DEBUG_YT && (offlineUI || ytAvailable === false)) { enterOffline(); return; }   // 切换作品也走离线（调试模式下不介入）
 
   if (!ytPlayer) {
-    kickProbe();   // 网络探测（只判连通，不判视频）
+    const v = state.active;
+    const t0 = t;
+    const token = ++ytInitToken;   // 旧回调若已失效就不许再建播放器
+    ytDebug('开始加载 iframe_api… id=' + v.id + ' | origin=' + YT_ORIGIN);
     loadYT().then((ok) => {
-      if (!state.active) return;
-      if (!ok) { goStageOffline(true); return; }   // API 加载失败 = 网络问题
-      initYTPlayer(v, t);
+      if (token !== ytInitToken || !state.active || state.active !== v) return;
+      ytDebug('loadYT ok=' + ok + ' | iframe数=' + el.stage.querySelectorAll('iframe').length);
+      if (!ok) {
+        if (DEBUG_YT) { ytDebug('API 未加载成功 → 调试模式下不做离线降级，舞台保持现状'); return; }
+        goStageOffline(true); return;   // API 加载失败 = 网络问题
+      }
+      initYTPlayer(v, t0);
     });
     return;
   }
@@ -1026,16 +1148,22 @@ function loadYT(timeout = 4000) {
 function initYTPlayer(v, t) {
   const player = el.stage.querySelector('.stage__player');
   if (!player) return;
+  // 兜底：若已有残留播放器/iframe，先清掉，保证同时只有一个
+  if (ytPlayer) { try { ytPlayer.destroy(); } catch {} ytPlayer = null; }
+  player.querySelectorAll(':scope > div').forEach((n) => {
+    if (!n.classList.contains('stage__ph') && !n.classList.contains('stage__shots')) n.remove();
+  });
   const holder = document.createElement('div');
   player.appendChild(holder);
   ytPlayer = new YT.Player(holder, {
     videoId: v.id,
-    playerVars: { rel: 0, enablejsapi: 1, origin: location.origin },
+    playerVars: { rel: 0, enablejsapi: 1, origin: YT_ORIGIN },
     events: {
       onReady: () => {
         stageReady = true;
         stageFrame = ytPlayer && ytPlayer.getIframe ? ytPlayer.getIframe() : null;
         currentVideoId = v.id;
+        ytDebug('onReady | iframe数=' + el.stage.querySelectorAll('iframe').length);
         clearTimeout(offlineTimer); offlineTimer = null;
         // 默认相信能播（第一顺位）；不加元数据探针，避免误判
         if (pendingSeek != null) { const s = pendingSeek; pendingSeek = null; seekStage(s); }
@@ -1044,9 +1172,14 @@ function initYTPlayer(v, t) {
       onStateChange: (e) => {
         stagePlaying = e.data === 1;
         el.detail.classList.toggle('detail--playing', stagePlaying);
+        ytDebug('state=' + e.data);
         if (e.data === 1 || e.data === 2) markStageOnline();
       },
-      onError: () => { goStageOffline(false); },   // 100/101/150：视频级错误，不重连
+      onError: (e) => {
+        ytDebug('onError data=' + JSON.stringify(e && e.data));
+        if (DEBUG_YT) return;   // 调试模式：只报告，不盖离线画面
+        goStageOffline(false);   // 100/101/150：视频级错误，不重连
+      },
     },
   });
 }
@@ -1058,34 +1191,8 @@ function initYTPlayer(v, t) {
    ③ 用户点关键帧后进度不动 → 降级离线。
    降级后停在选中帧（未选则停封面），不轮播；ytAvailable 缓存网络结论。 */
 
-/* 探测网络连通（仅此一层；不再判“视频能否播”，交给 YT 事件与用户操作）。
-   返回 'net'（明确连不上）/ null（超时未确定）。 */
-function probeYouTube(timeout = 2500) {
-  if (ytAvailable !== null) return Promise.resolve(ytAvailable ? 'ok' : 'net');
-  const ctrl = new AbortController();
-  let timedOut = false;
-  const timer = setTimeout(() => { timedOut = true; ctrl.abort(); }, timeout);
-  return fetch('https://www.youtube.com/generate_204', { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal })
-    .then(() => { ytAvailable = true; return 'ok'; })
-    .catch(() => {
-      if (timedOut) return null;
-      ytAvailable = false;
-      return 'net';
-    })
-    .finally(() => clearTimeout(timer));
-}
-
-function kickProbe() {
-  probeYouTube().then((r) => {
-    if (!state.active) return;
-    if (r === 'ok') {
-      clearTimeout(offlineTimer); offlineTimer = null;   // 网络通：信任，交给播放器
-    } else if (r === 'net') {
-      goStageOffline(true);    // 明确断网：离线 + 自动重连
-    }
-    // null（超时）：交给 YT 事件
-  });
-}
+/* 不再做 generate_204 网络探测：它会误报（能播嵌入视频的网络也可能访问不了 www.youtube.com）。
+   是否不可用只信真实信号：① iframe_api 脚本加载失败；② 播放器 onError；③ 点帧后进度卡死。 */
 
 function markStageOnline() {
   clearTimeout(offlineTimer);
@@ -1109,6 +1216,8 @@ function enterOffline(netProblem = true) {
   const first = !stageOffline;
   stageOffline = true;
   stageReady = false;
+  // 隐藏播放器前先暂停：避免它躲在离线画面后面继续放声音
+  try { if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch {}
   buildStageOfflineUI();
   showOfflineFrame();
   if (first && netProblem) scheduleReconnect();
@@ -1189,7 +1298,6 @@ function retryStage() {
   reconnectTimer = null;
   reconnectAttempts = 0;
   ytAvailable = null;
-  kickProbe();
   // 进入“尝试中”：保留提示条与画面，不黑不闪
   stageOffline = false;
   if (stageFrame) stageFrame.hidden = true;
@@ -1275,6 +1383,13 @@ function bind() {
     applyFilter();
     syncUrl();
   });
+
+  // 封面懒加载兜底：滚动时把进入视口附近的封面直接加载（180ms 节流）
+  let thumbScrollTimer = null;
+  window.addEventListener('scroll', () => {
+    if (thumbScrollTimer) return;
+    thumbScrollTimer = setTimeout(() => { thumbScrollTimer = null; flushVisibleThumbs(); }, 180);
+  }, { passive: true });
 
   // 窄屏 tab 支持：滚轮横向滚动 + 鼠标拖拽（超出宽度时生效）
   el.tabs.addEventListener('wheel', (e) => {
@@ -1413,8 +1528,8 @@ function scrollStrip(dir) {
       if (Array.isArray(v.highlights)) v.highlights.forEach((h) => { h.img = assetUrl(h.img); });
       if (Array.isArray(v.extraFrames)) v.extraFrames = v.extraFrames.map(assetUrl);
     }
-    // 私有作品不进列表（也不能通过 /work/<slug> 直达）
-    state.videos = all.filter((v) => v.status !== 'private');
+    // 私有作品不进列表（也不能通过 /work/<slug> 直达）；再按权重排序
+    state.videos = orderVideos(all.filter((v) => v.status !== 'private'));
   } catch (err) {
     el.gallery.innerHTML = `<p class="empty">数据加载失败：${escapeHtml(err.message)}</p>`;
     return;
@@ -1430,4 +1545,55 @@ function scrollStrip(dir) {
   // 直达链接：/work/<slug> → 自动打开对应作品
   const routed = routeFromPath();
   if (routed) openDetail(routed);
+
+  /* 回到顶部：往上翻（往回朝顶部）时出现；往下翻、到顶部、详情层或 About 打开时消失。
+     消失不立即生效——满足消失条件后再停留 2 秒（期间又重新往上翻则取消隐藏）。 */
+  (function () {
+    const btn = document.getElementById('toTop');
+    if (!btn) return;
+    let lastY = window.scrollY || 0;
+    let hideTimer = null;
+
+    function setOn(v) {
+      btn.classList.toggle('is-on', v);
+      btn.setAttribute('aria-hidden', v ? 'false' : 'true');
+    }
+
+    function update() {
+      const y = window.scrollY || 0;
+      const towardTop = y < lastY - 2;   // 页面在往顶部走（手指下滑）
+      lastY = y;
+      const farEnough = y > Math.max(360, window.innerHeight * 0.6);
+      const covered = !el.detail.hidden || document.body.classList.contains('about-open');
+      const on = towardTop && farEnough && !covered;
+
+      if (on) {
+        if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+        setOn(true);
+      } else if (!farEnough) {
+        // 已经回到顶部：立刻收起，不留那 2 秒
+        if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+        setOn(false);
+      } else if (btn.classList.contains('is-on')) {
+        // 每次「不满足出现条件」的事件都刷新倒计时：停手 2 秒后才消失，中途再上滑就取消
+        if (hideTimer) clearTimeout(hideTimer);
+        hideTimer = setTimeout(function () {
+          hideTimer = null;
+          setOn(false);
+        }, 2000);
+      }
+    }
+
+    // 直接同步更新：不套 requestAnimationFrame，避免页面不可见时 rAF 停摆导致按钮状态卡住
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+
+    btn.addEventListener('click', () => {
+      // 点了就立刻收起来（消失条件里的「停 2 秒」只作用于滚动触发，不拖住点击反馈）
+      if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+      setOn(false);
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      catch (e) { window.scrollTo(0, 0); }
+    });
+  })();
 })();

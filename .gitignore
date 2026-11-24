@@ -2,3 +2,7 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.log
+
+# 本地预览 / 部署暂存
+.wrangler/
+deploy/

@@ -1,0 +1,75 @@
+/* 生成 Cloudflare Pages 部署目录。
+ *
+ * 只搬线上真正需要的文件：
+ *   - index.html / _redirects / assets / components
+ *   - work/{index.html, styles.css, layout.js, app.js, data/videos.json}
+ *
+ * 不搬（理由）：
+ *   - work/assets、work/YouTube_Frames_Cut_All：封面板、分镜、logo、pdf、预览图
+ *     在线上一律走素材站 cdn.assets.new.tg（见 work/app.js 的 ASSET_BASE），
+ *     本地这份只是调试用，37MB / 1800+ 文件，传上去纯属浪费。
+ *   - tools / src / serve.js / build.js / .git / .wrangler：开发期文件。
+ *
+ * 用法：node tools/make-deploy.js
+ */
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+const OUT = path.join(ROOT, 'deploy');
+
+const FILES = [
+  'index.html',
+  '_redirects',
+  path.join('work', 'index.html'),
+  path.join('work', 'styles.css'),
+  path.join('work', 'layout.js'),
+  path.join('work', 'app.js'),
+  // OG 分享图：放在站点里，/work/assets/og-cover.jpg 才是真图片（否则被 /work/* 兜底成 HTML）
+  path.join('work', 'assets', 'og-cover.jpg')
+];
+
+const DIRS = [
+  'assets',
+  'components',
+  path.join('work', 'data'),
+  'functions'
+];
+
+function rmrf(p) {
+  fs.rmSync(p, { recursive: true, force: true });
+}
+
+function copyFile(from, to) {
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fs.copyFileSync(from, to);
+}
+
+function copyDir(from, to) {
+  fs.mkdirSync(to, { recursive: true });
+  for (const name of fs.readdirSync(from)) {
+    const s = path.join(from, name);
+    const d = path.join(to, name);
+    if (fs.statSync(s).isDirectory()) copyDir(s, d);
+    else copyFile(s, d);
+  }
+}
+
+rmrf(OUT);
+fs.mkdirSync(OUT, { recursive: true });
+
+for (const f of FILES) copyFile(path.join(ROOT, f), path.join(OUT, f));
+for (const d of DIRS) copyDir(path.join(ROOT, d), path.join(OUT, d));
+
+// 统计
+let n = 0;
+let bytes = 0;
+(function walk(p) {
+  for (const name of fs.readdirSync(p)) {
+    const s = path.join(p, name);
+    if (fs.statSync(s).isDirectory()) walk(s);
+    else { n++; bytes += fs.statSync(s).size; }
+  }
+})(OUT);
+
+console.log(`✔ deploy/  ${n} 个文件，${(bytes / 1024 / 1024).toFixed(1)} MB`);

@@ -986,6 +986,43 @@ padding-bottom: 0;
 .hero__links a:hover::after { background: #25965D; }
 
 @media (max-width: 720px) {
-  .hero__links { gap: 16px; margin-top: 14px; }
-  .hero__links a { font-size: 12.5px; letter-spacing: .08em; }
+.hero__links { gap: 16px; margin-top: 14px; }
+.hero__links a { font-size: 12.5px; letter-spacing: .08em; }
+}
+
+/* ============================================================
+   回到顶部（球球按钮 + 向上尖角）
+   出现条件由 app.js 控制：往上翻（朝顶部）&& 已离开顶部 && 详情/About 未开；消失前停留 2 秒
+   ============================================================ */
+.totop {
+position: fixed;
+right: max(20px, env(safe-area-inset-right));
+bottom: max(24px, env(safe-area-inset-bottom));
+z-index: 150;
+width: 46px;
+height: 46px;
+display: grid;
+place-items: center;
+border-radius: 50%;
+background: rgba(17, 24, 39, .78);
+color: #fff;
+box-shadow: var(--shadow-pop);
+backdrop-filter: blur(6px);
+-webkit-backdrop-filter: blur(6px);
+opacity: 0;
+transform: translateY(14px) scale(.92);
+pointer-events: none;
+transition: opacity .22s ease, transform .22s ease, background .18s ease;
+}
+.totop.is-on { opacity: 1; transform: none; pointer-events: auto; }
+@media (hover: hover) and (pointer: fine) {
+.totop:hover { background: var(--brand-deep); }
+}
+@media (max-width: 720px) {
+.totop {
+  width: 48px;
+  height: 48px;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+}
 }
