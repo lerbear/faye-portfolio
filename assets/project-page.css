@@ -33,13 +33,12 @@
   box-shadow: var(--shadow-card);
 }
 
-/* 窄屏：让案例正文的白色卡片左右贴到屏幕边缘（容器 18px 内边距被抵消），
-   文字自身的内边距仍由案例 HTML 自己控制；上间距 12px、页面底部 40px。 */
+/* 窄屏：文章上下间距归零（激进但可行：卡片直接从标签栏下方长出来，页面到底即结束） */
 @media (max-width: 720px) {
-  .pwrap { padding-bottom: 40px; }
+  .pwrap { padding-bottom: 0; }
   /* hero 自带的 14px 下内边距会叠在标签栏外边距上，这里归零 */
   .phero { padding-bottom: 0; }
-  .ptabs { margin-bottom: 12px; }
+  .ptabs { margin-bottom: 0; }
 
   .ppanel.is-on > main {
     margin-left: -18px;
