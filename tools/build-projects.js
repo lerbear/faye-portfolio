@@ -18,11 +18,12 @@ const PROJECTS = [
   { n: '06', slug: '06-traditional-media', name: '传统媒体', file: null },
 ];
 
-/* 从源 HTML 里抽出 <main> 正文；去掉 Tailwind CDN/config；Chart.js 用本地文件。
+/* 从源 HTML 里抽出整个 <main>（连壳一起：它自带 bg-white rounded-3xl shadow-xl）；
+   去掉 Tailwind CDN/config；Chart.js 用本地文件。
    注意：</main> 之后还有图表初始化脚本（源文件把它们放在 main 外），必须一起带上。 */
 function fragment(file) {
   const html = fs.readFileSync(path.join(ROOT, 'src', 'projects', file), 'utf8');
-  const m = html.match(/<main[^>]*>([\s\S]*?)<\/main>/);
+  const m = html.match(/(<main[^>]*>[\s\S]*?<\/main>)/);
   if (!m) throw new Error('找不到 <main>：' + file);
   let body = m[1];
   body = body.replace(/<script[^>]*src="https:\/\/cdn\.tailwindcss\.com[^"]*"[^>]*><\/script>/g, '');
@@ -54,9 +55,7 @@ function panels(activeN) {
       : `<div class="pplaceholder"><p>「${p.name}」的案例正文待补。<br>把内容放进 <code>src/projects/${p.n}-*.html</code> 即可自动出现在这里。</p></div>`;
     const on = p.n === activeN ? ' is-on' : '';
     return `    <section class="ppanel${on}" id="panel-${p.n}" role="tabpanel" data-n="${p.n}" aria-labelledby="tab-${p.n}">
-      <div class="pcard">
 ${inner}
-      </div>
     </section>`;
   }).join('\n\n');
 }

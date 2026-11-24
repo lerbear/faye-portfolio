@@ -60,9 +60,12 @@ input  { font: inherit; color: inherit; }
 
 .app { display: block; min-height: 100vh; }
 
+/* 与 /Project 同宽：内容区居中限宽（详情浮层 #detail 在 .app 之外，不受影响） */
 .main {
   flex: 1;
   min-width: 0;
+  max-width: 1180px;
+  margin: 0 auto;
   padding: 0 40px 72px;
 }
 
@@ -81,7 +84,7 @@ input  { font: inherit; color: inherit; }
 .hero__title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 44px;
+  font-size: clamp(38px, 6vw, 56px);
   font-weight: 400;
   font-style: italic;
   line-height: .95;

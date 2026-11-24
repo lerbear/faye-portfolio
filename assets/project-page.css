@@ -124,7 +124,7 @@ body.ppage {
   height: 3px; border-radius: 3px;
   background: rgba(37, 150, 93, .5);
 }
-.ptab__num { font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+.ptab__num { font-size: 1em; font-weight: inherit; }
 /* 选中（或 hover）时把项目名从数字后面展开 */
 .ptab__name {
   max-width: 0;
@@ -135,18 +135,9 @@ body.ppage {
 .ptab:hover .ptab__name,
 .ptab.is-on .ptab__name { max-width: 10em; opacity: 1; }
 
-/* ── 内容：整段正文装进一张大圆角白卡（对齐 case study 的观感） ── */
+/* ── 内容：直接铺在页面背景上，圆角/白底/阴影来自案例源文件自带的 <main>（不再加外框） ── */
 .ppanel { display: none; }
 .ppanel.is-on { display: block; }
-
-.pcard {
-  background: var(--surface);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-card);
-  padding: clamp(18px, 3vw, 34px);
-  overflow: hidden;
-}
-.pcard > main { margin: 0; max-width: none; box-shadow: none; border: 0; background: transparent; padding: 0; }
 
 .pplaceholder {
   padding: 70px 24px;
@@ -154,8 +145,9 @@ body.ppage {
   color: var(--ink-2);
   font-size: 15px;
   line-height: 1.9;
-  border: 1px dashed #cbd5e1;
-  border-radius: var(--r-md);
+  background: #fff;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
 }
 
 @media (max-width: 720px) {
