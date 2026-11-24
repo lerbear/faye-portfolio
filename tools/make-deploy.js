@@ -33,7 +33,8 @@ const DIRS = [
   'assets',
   'components',
   path.join('work', 'data'),
-  'functions'
+  'functions',
+  'project'
 ];
 
 function rmrf(p) {

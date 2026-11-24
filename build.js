@@ -42,7 +42,7 @@ const ICO_USER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 // 锚点只在首页有效；在其他页面里要指回首页的对应位置（供两处复用）
 function navFor(onIndex) {
   return [
-    { label: '/Project', href: onIndex ? '#projects' : '/#projects' },
+    { label: '/Project', href: '/project/' },   // 独立项目页（书签 tab）
     { label: '/Work', href: '/work/' },        // 真实页面（作品墙）
     { label: '/About', href: '#about', overlay: true }   // 浮层，不跳转
   ];
@@ -142,9 +142,9 @@ function aboutCSS() {
   position: fixed; inset: 0; z-index: 25;
   display: flex; flex-direction: column; overflow: hidden;
   background: linear-gradient(135deg,
-              rgba(255,255,255,.94) 0%,
-              rgba(255,255,255,.78) 30%,
-              rgba(255,255,255,.38) 62%,
+              rgba(255,255,255,.75) 0%,
+              rgba(255,255,255,.68) 30%,
+              rgba(255,255,255,.34) 62%,
               rgba(255,255,255,.06) 100%);
 }
 .ovl[hidden] { display: none; }
@@ -333,6 +333,10 @@ function syncWorkAbout() {
   if (!s.includes('</body>')) { console.warn('⚠ work 页没有 </body>'); return; }
   fs.writeFileSync(P, s.replace('</body>', aboutSnippet() + '\n</body>'));
   console.log('✔ work：注入 About 覆盖层');
+
+  // 同一份片段落盘，给 /Project 页面构建时复用（源头仍只有 build.js 这一处）
+  fs.writeFileSync(path.join(ROOT, 'components', '_about-snippet.html'), aboutSnippet());
+  console.log('✔ components/_about-snippet.html（About 片段，供 /Project 复用）');
 }
 
 
@@ -514,14 +518,21 @@ function buildProjectSection() {
 
   const out = ['<div class="proj">'];
   if (title) out.push('  <img class="proj__title" src="' + externalize(title.src) + '" alt="' + esc(title.alt) + '">');
+
+  const PROJECT_SLUGS = ['01-content-growth', '02-omnichannel-growth', '03-sales-enablement',
+    '04-video-production', '05-lilie-education', '06-traditional-media'];
+
   out.push('  <ol class="proj__list">');
-  items.forEach(it => {
-    out.push('    <li class="proj__item">');
+  items.forEach((it, i) => {
+    const slug = PROJECT_SLUGS[i] || '';
+    out.push('    <li>');
+    out.push('      <a class="proj__item" href="' + (slug ? '/project/' + slug + '/' : '#projects') + '">');
     if (it.num) out.push('      <img class="proj__num" src="' + externalize(it.num.src) + '" alt="">');
     out.push('      <div class="proj__body">');
     out.push('        <h3 class="proj__head">' + esc(it.head) + '</h3>');
     it.lines.forEach(l => out.push('        <p class="proj__line">' + esc(l) + '</p>'));
     out.push('      </div>');
+    out.push('      </a>');
     out.push('    </li>');
   });
   out.push('  </ol>');
@@ -616,12 +627,11 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
   .hero__intro p { font-size: clamp(14px, 1.25vw, 19px); color: #4B5563; margin-bottom: 14px; }
   .hero__intro .tags { font-size: clamp(13px, 1.1vw, 17px); color: #6B7280; margin-top: 18px; }
 
-  /* ============ 项目区（往下滑到达，深色梅紫底） ============ */
-  /* 项目区：绿色底（可随意换） */
-  /* 项目区底色：直接用设计自己的背景图（换色只需换这一张） */
-  /* 项目区与 Work 区共用同一套底色/背景 */
-  .projects, .work { background: #bfe3cf url(__PROJBG__) center / cover no-repeat;
-              color: #14301f; padding: 96px 48px 120px; }
+/* ============ 项目区 + Work 区：共用一张连续背景 ============ */
+/* 两段各自 background-size:cover 时，同一张图在两段里缩放/对位不同，拼接处会露出一道“拼贴缝”。
+   现在把背景提到外层容器，两段只留透明底，接缝消失。换色/换图仍只需改这一张。 */
+.bgstack { background: #bfe3cf url(__PROJBG__) center top / cover no-repeat; }
+.projects, .work { background: transparent; color: #14301f; padding: 96px 48px 120px; }
   .work__inner { max-width: 820px; margin: 0 auto; text-align: center; }
   /* 方案 A：绿底透上来，文件夹居中（不加卡片） */
   /* 注意：不要盖透明点击层——会挡住 iframe 里文件夹自身的 hover 展开 */
@@ -649,8 +659,13 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
   /* 列表：收缩到内容宽度再整体居中（文字仍左对齐，同自我介绍的处理） */
   .proj__list { list-style: none; margin: 0 auto; padding: 0; width: max-content; max-width: 100%;
                 display: grid; grid-template-columns: repeat(3, max-content); gap: 56px 48px; }
-  /* 序号在左，标题正文在右 */
-  .proj__item { display: flex; align-items: flex-start; gap: 18px; }
+/* 序号在左，标题正文在右 */
+.proj__item { display: flex; align-items: flex-start; gap: 18px; text-decoration: none; color: inherit;
+border-radius: 18px; padding: 14px 16px; margin: -14px -16px;
+transition: transform .3s cubic-bezier(.2,.7,.3,1), background-color .3s ease, box-shadow .3s ease; }
+.proj__item:hover { transform: translateY(-5px); background: rgba(255,255,255,.5);
+box-shadow: 0 14px 34px rgba(20,48,31,.14); }
+.proj__item:hover .proj__head { color: #1b6e44; }
   .proj__num { width: 34px; height: auto; flex: none; margin-top: 4px; }
   .proj__body { min-width: 0; }
   .proj__head { font-size: clamp(17px, 1.5vw, 24px); font-weight: 700; letter-spacing: -.01em;
@@ -714,20 +729,22 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
     </aside>
   </section>
 
-  <!-- 项目区：往下滑到达；导航的「项目」锚到这里 -->
+<!-- 项目区：往下滑到达；导航的「项目」锚到这里 -->
+<div class="bgstack">
 <section id="projects" class="projects">
 __PROJECT__
 </section>
 
 <!-- /Work：文件夹页（自包含，iframe 内嵌） -->
 <section id="work" class="work">
-  <div class="work__inner">
-    <div class="work__frame">
-      <iframe src="components/_folder-frame.html" title="Work" loading="lazy" scrolling="no"></iframe>
-    </div>
-    <a class="work__hint" href="work/" target="_blank" rel="noopener">点击查看我的所有作品 ↗</a>
-  </div>
+<div class="work__inner">
+<div class="work__frame">
+<iframe src="components/_folder-frame.html" title="Work" loading="lazy" scrolling="no"></iframe>
+</div>
+<a class="work__hint" href="work/" target="_blank" rel="noopener">点击查看我的所有作品 ↗</a>
+</div>
 </section>
+</div>
 </main>
 
 <script>

@@ -1,0 +1,22 @@
+{
+  "name": "canva-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "蔡芳瑜作品集站点：首页 + 作品墙(/work) + 项目案例(/project)",
+  "scripts": {
+    "css": "npx @tailwindcss/cli -i src/project.css -o assets/project.css --minify",
+    "fonts": "node tools/fetch-fonts.js",
+    "projects": "node tools/build-projects.js",
+    "build": "npm run css && node build.js && npm run projects",
+    "stage": "node tools/make-deploy.js",
+    "preview": "node serve.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

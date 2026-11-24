@@ -83,12 +83,11 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
   .hero__intro p { font-size: clamp(14px, 1.25vw, 19px); color: #4B5563; margin-bottom: 14px; }
   .hero__intro .tags { font-size: clamp(13px, 1.1vw, 17px); color: #6B7280; margin-top: 18px; }
 
-  /* ============ 项目区（往下滑到达，深色梅紫底） ============ */
-  /* 项目区：绿色底（可随意换） */
-  /* 项目区底色：直接用设计自己的背景图（换色只需换这一张） */
-  /* 项目区与 Work 区共用同一套底色/背景 */
-  .projects, .work { background: #bfe3cf url(assets/ac703eed83099014.jpg) center / cover no-repeat;
-              color: #14301f; padding: 96px 48px 120px; }
+/* ============ 项目区 + Work 区：共用一张连续背景 ============ */
+/* 两段各自 background-size:cover 时，同一张图在两段里缩放/对位不同，拼接处会露出一道“拼贴缝”。
+   现在把背景提到外层容器，两段只留透明底，接缝消失。换色/换图仍只需改这一张。 */
+.bgstack { background: #bfe3cf url(assets/ac703eed83099014.jpg) center top / cover no-repeat; }
+.projects, .work { background: transparent; color: #14301f; padding: 96px 48px 120px; }
   .work__inner { max-width: 820px; margin: 0 auto; text-align: center; }
   /* 方案 A：绿底透上来，文件夹居中（不加卡片） */
   /* 注意：不要盖透明点击层——会挡住 iframe 里文件夹自身的 hover 展开 */
@@ -116,8 +115,13 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
   /* 列表：收缩到内容宽度再整体居中（文字仍左对齐，同自我介绍的处理） */
   .proj__list { list-style: none; margin: 0 auto; padding: 0; width: max-content; max-width: 100%;
                 display: grid; grid-template-columns: repeat(3, max-content); gap: 56px 48px; }
-  /* 序号在左，标题正文在右 */
-  .proj__item { display: flex; align-items: flex-start; gap: 18px; }
+/* 序号在左，标题正文在右 */
+.proj__item { display: flex; align-items: flex-start; gap: 18px; text-decoration: none; color: inherit;
+border-radius: 18px; padding: 14px 16px; margin: -14px -16px;
+transition: transform .3s cubic-bezier(.2,.7,.3,1), background-color .3s ease, box-shadow .3s ease; }
+.proj__item:hover { transform: translateY(-5px); background: rgba(255,255,255,.5);
+box-shadow: 0 14px 34px rgba(20,48,31,.14); }
+.proj__item:hover .proj__head { color: #1b6e44; }
   .proj__num { width: 34px; height: auto; flex: none; margin-top: 4px; }
   .proj__body { min-width: 0; }
   .proj__head { font-size: clamp(17px, 1.5vw, 24px); font-weight: 700; letter-spacing: -.01em;
@@ -185,12 +189,14 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
     </aside>
   </section>
 
-  <!-- 项目区：往下滑到达；导航的「项目」锚到这里 -->
+<!-- 项目区：往下滑到达；导航的「项目」锚到这里 -->
+<div class="bgstack">
 <section id="projects" class="projects">
 <div class="proj">
   <img class="proj__title" src="assets/953172da7fb9cdbf.png" alt="">
   <ol class="proj__list">
-    <li class="proj__item">
+    <li>
+      <a class="proj__item" href="/project/01-content-growth/">
       <img class="proj__num" src="assets/fda9bc52e5464656.webp" alt="">
       <div class="proj__body">
         <h3 class="proj__head">赛业-内容增长</h3>
@@ -198,8 +204,10 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
         <p class="proj__line">关键词布局</p>
         <p class="proj__line">流量质量优化</p>
       </div>
+      </a>
     </li>
-    <li class="proj__item">
+    <li>
+      <a class="proj__item" href="/project/02-omnichannel-growth/">
       <img class="proj__num" src="assets/48709d93b17e3c37.webp" alt="">
       <div class="proj__body">
         <h3 class="proj__head">赛业-整合营销</h3>
@@ -207,8 +215,10 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
         <p class="proj__line">跨渠道推广</p>
         <p class="proj__line">线索增长</p>
       </div>
+      </a>
     </li>
-    <li class="proj__item">
+    <li>
+      <a class="proj__item" href="/project/03-sales-enablement/">
       <img class="proj__num" src="assets/4c4d3b527b709f86.webp" alt="">
       <div class="proj__body">
         <h3 class="proj__head">赛业-销售赋能</h3>
@@ -216,8 +226,10 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
         <p class="proj__line">RDDC 操作教学</p>
         <p class="proj__line">客户信任建立</p>
       </div>
+      </a>
     </li>
-    <li class="proj__item">
+    <li>
+      <a class="proj__item" href="/project/04-video-production/">
       <img class="proj__num" src="assets/6e0c38940a40119e.webp" alt="">
       <div class="proj__body">
         <h3 class="proj__head">赛业-视频创作</h3>
@@ -225,8 +237,10 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
         <p class="proj__line">企业影像与访谈</p>
         <p class="proj__line">营销短片</p>
       </div>
+      </a>
     </li>
-    <li class="proj__item">
+    <li>
+      <a class="proj__item" href="/project/05-lilie-education/">
       <img class="proj__num" src="assets/2d1bc56a1744fb88.webp" alt="">
       <div class="proj__body">
         <h3 class="proj__head">Lilie-教育长视频</h3>
@@ -234,8 +248,10 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
         <p class="proj__line">双语字幕</p>
         <p class="proj__line">官网内容发布</p>
       </div>
+      </a>
     </li>
-    <li class="proj__item">
+    <li>
+      <a class="proj__item" href="/project/06-traditional-media/">
       <img class="proj__num" src="assets/d21386b5bf4e0c1a.webp" alt="">
       <div class="proj__body">
         <h3 class="proj__head">传统媒体</h3>
@@ -243,6 +259,7 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
         <p class="proj__line">数据视频</p>
         <p class="proj__line">大数据调研写作</p>
       </div>
+      </a>
     </li>
   </ol>
   <img class="proj__star" src="assets/69c913381c8cd7a9.webp" alt="">
@@ -251,13 +268,14 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
 
 <!-- /Work：文件夹页（自包含，iframe 内嵌） -->
 <section id="work" class="work">
-  <div class="work__inner">
-    <div class="work__frame">
-      <iframe src="components/_folder-frame.html" title="Work" loading="lazy" scrolling="no"></iframe>
-    </div>
-    <a class="work__hint" href="work/" target="_blank" rel="noopener">点击查看我的所有作品 ↗</a>
-  </div>
+<div class="work__inner">
+<div class="work__frame">
+<iframe src="components/_folder-frame.html" title="Work" loading="lazy" scrolling="no"></iframe>
+</div>
+<a class="work__hint" href="work/" target="_blank" rel="noopener">点击查看我的所有作品 ↗</a>
+</div>
 </section>
+</div>
 </main>
 
 <script>
@@ -265,7 +283,7 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
     'use strict';
 
 
-var NAV = [{"label":"/Project","href":"#projects"},{"label":"/Work","href":"/work/"},{"label":"/About","href":"#about","overlay":true}];
+var NAV = [{"label":"/Project","href":"/project/"},{"label":"/Work","href":"/work/"},{"label":"/About","href":"#about","overlay":true}];
 var navBox = document.getElementById('navLinks');
 NAV.forEach(function (item) {
   if (item.close) {
@@ -332,9 +350,9 @@ NAV.forEach(function (item) {
   position: fixed; inset: 0; z-index: 25;
   display: flex; flex-direction: column; overflow: hidden;
   background: linear-gradient(135deg,
-              rgba(255,255,255,.94) 0%,
-              rgba(255,255,255,.78) 30%,
-              rgba(255,255,255,.38) 62%,
+              rgba(255,255,255,.75) 0%,
+              rgba(255,255,255,.68) 30%,
+              rgba(255,255,255,.34) 62%,
               rgba(255,255,255,.06) 100%);
 }
 .ovl[hidden] { display: none; }

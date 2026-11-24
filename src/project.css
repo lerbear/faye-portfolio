@@ -1,0 +1,33 @@
+/* 项目页（/Project 与 /project/<n>）专用样式入口
+   Tailwind v4：CSS-first 配置。类名来自 src/projects/*.html */
+@import "tailwindcss";
+
+@theme {
+  /* 与案例页原 tailwind.config 完全一致 */
+  --color-brand-forest: #25965D;
+  --color-brand-forestDark: #1b6e44;
+  --color-brand-limeLight: #ECFDD0;
+  --color-brand-limeAccent: #DBF8AA;
+  --color-brand-plum: #711079;
+  --color-brand-plumDark: #55085c;
+  --color-brand-lilac: #ECA0F6;
+  --color-brand-dark: #111827;
+  --color-brand-graySub: #4B5563;
+
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", "Inter", system-ui, sans-serif;
+  --font-display: "Newsreader", Georgia, serif;
+}
+
+/* 案例页里对衬线标题的既有写法，保留同名工具类 */
+.font-canva-serif { font-family: var(--font-display); }
+
+body {
+  background-color: #f3f5f4;
+  color: #1f2937;
+}
+
+@media print {
+  body { background: transparent !important; }
+  .no-print { display: none !important; }
+  .print-shadow-none { box-shadow: none !important; border: none !important; }
+}

@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>整合营销 · Project · 蔡芳瑜</title>
+<meta name="description" content="赛业生物项目案例：内容增长 / 整合营销 / 销售赋能 / 视频创作 / 教育长视频 / 传统媒体">
+
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/project.css">
+<style>
+/* ===== /Project 外壳 ===== */
+.ppage{background:#f3f5f4;color:#111827;font-family:"Plus Jakarta Sans","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.ptop{display:flex;align-items:center;justify-content:space-between;padding:20px 40px;border-bottom:1px solid rgba(17,24,39,.07)}
+.ptop__logo{font-size:19px;font-weight:700;text-decoration:none;color:#111827}.ptop__logo em{font-style:italic;font-weight:400;color:#25965D}
+.ptop__links{display:flex;gap:22px;font-size:13px;letter-spacing:.06em}.ptop__links a{color:rgba(17,24,39,.7);text-decoration:none}
+.ptop__links a:hover{color:#1b6e44}
+.phero{padding:88px 40px 26px}
+.phero__title{font-size:clamp(46px,7vw,86px);line-height:1;font-weight:600;letter-spacing:-.03em;color:#14301f;margin:0 0 26px}
+.phero__links{display:flex;gap:22px;font-size:14px}.phero__links a{color:#14301f;text-decoration:none;opacity:.75}.phero__links a:hover{opacity:1}
+.ptabs{display:flex;align-items:baseline;gap:6px;padding:14px 40px 0;border-top:1px solid rgba(20,48,31,.08);flex-wrap:wrap}
+.ptab{display:inline-flex;align-items:baseline;gap:.45em;background:none;border:0;cursor:pointer;padding:14px 18px 18px;font:inherit;color:#14301f;position:relative}
+.ptab__num{font-size:clamp(28px,4.4vw,44px);font-weight:600;line-height:1;letter-spacing:-.02em}
+.ptab__name{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;font-size:15px;color:#1b6e44;transition:max-width .38s ease,opacity .28s ease}
+.ptab:hover .ptab__name,.ptab.is-on .ptab__name{max-width:9em;opacity:1}
+.ptab.is-on::after{content:"";position:absolute;left:14px;right:14px;bottom:8px;height:2px;background:#25965D;border-radius:2px}
+.ppanels{padding:34px 40px 90px;max-width:1100px;margin:0 auto}
+.ppanel{display:none}.ppanel.is-on{display:block}
+.ppanel > main{margin:0 auto}
+.pplaceholder{padding:70px 24px;text-align:center;color:#4B5563;background:#fff;border:1px dashed #cbd5e1;border-radius:20px;font-size:15px;line-height:1.9}
+@media (max-width:720px){.ptop{padding:16px 18px}.ptop__links{gap:14px;font-size:12px}.phero{padding:56px 20px 18px}.ptabs{padding:10px 12px 0;gap:2px}.ptab{padding:10px 12px 14px}.ppanels{padding:24px 14px 70px}}
+</style>
+</head>
+<body class="ppage">
+
+<header class="ptop">
+  <a class="ptop__logo" href="/">Faye <em>Cai</em></a>
+  <nav class="ptop__links" aria-label="导航">
+    <a href="/">/home</a><a href="/project/">/project</a><a href="/work/">/work</a><a href="#about" data-open-about role="button">/about</a>
+  </nav>
+</header>
+
+<main>
+  <section class="phero">
+    <h1 class="phero__title">/Project</h1>
+    <nav class="phero__links" aria-label="快捷导航">
+      <a href="/">/home</a>
+      <a href="/work/">/work</a>
+      <a href="#about" data-open-about role="button">/about</a>
+    </nav>
+  </section>
+
+  <nav class="ptabs" role="tablist" aria-label="项目书签">
+    <button class="ptab" id="tab-01" role="tab" aria-selected="false" aria-controls="panel-01" data-n="01" data-slug="01-content-growth" type="button">
+      <span class="ptab__num">01</span><span class="ptab__name">内容增长</span>
+    </button>
+    <button class="ptab is-on" id="tab-02" role="tab" aria-selected="true" aria-controls="panel-02" data-n="02" data-slug="02-omnichannel-growth" type="button">
+      <span class="ptab__num">02</span><span class="ptab__name">整合营销</span>
+    </button>
+    <button class="ptab" id="tab-03" role="tab" aria-selected="false" aria-controls="panel-03" data-n="03" data-slug="03-sales-enablement" type="button">
+      <span class="ptab__num">03</span><span class="ptab__name">销售赋能</span>
+    </button>
+    <button class="ptab" id="tab-04" role="tab" aria-selected="false" aria-controls="panel-04" data-n="04" data-slug="04-video-production" type="button">
+      <span class="ptab__num">04</span><span class="ptab__name">视频创作</span>
+    </button>
+    <button class="ptab" id="tab-05" role="tab" aria-selected="false" aria-controls="panel-05" data-n="05" data-slug="05-lilie-education" type="button">
+      <span class="ptab__num">05</span><span class="ptab__name">教育长视频</span>
+    </button>
+    <button class="ptab" id="tab-06" role="tab" aria-selected="false" aria-controls="panel-06" data-n="06" data-slug="06-traditional-media" type="button">
+      <span class="ptab__num">06</span><span class="ptab__name">传统媒体</span>
+    </button>
+  </nav>
+
+  <section class="ppanels">
+    <article class="ppanel" id="panel-01" role="tabpanel" data-n="01" aria-labelledby="tab-01">
+<div class="pplaceholder"><p>「内容增长」的案例正文待补。<br>结构已就位，把内容放进 <code>src/projects/01-*.html</code> 即可自动出现在这里。</p></div>
+    </article>
+
+    <article class="ppanel is-on" id="panel-02" role="tabpanel" data-n="02" aria-labelledby="tab-02">
+<!-- 1. Header Banner -->
+    <header class="relative bg-brand-forest text-white py-12 px-6 sm:px-12 flex flex-col items-center justify-center text-center overflow-hidden">
+      <!-- 装饰几何星芒 SVG -->
+      <div class="absolute -bottom-6 left-6 sm:left-14 w-14 h-14 sm:w-20 sm:h-20 text-[#012b1b] opacity-70 pointer-events-none select-none">
+        <svg fill="currentColor" viewBox="0 0 500 500">
+          <path d="M500,239.7H303.6l182.3-73l-7.6-19.2l-185.4,74.2L434.1,80.5l-14.6-14.6L280.6,204.8l77.3-180.5L339,16.1 l-78.7,183.5V0h-20.6v196.4l-73-182.3l-19.2,7.6l74.2,185.4L80.5,65.9L65.9,80.5l138.9,138.9L24.3,142.1L16.1,161l183.5,78.7H0v20.6 h196.4l-182.3,73l7.6,19.2l185.4-74.2L65.9,419.5l14.6,14.6l138.9-138.9l-77.3,180.5l18.9,8.2l78.7-183.5V500h20.6V303.6l73,182.3 l19.2-7.6l-74.2-185.4l141.2,141.2l14.6-14.6L295.2,280.6l180.5,77.3l8.2-18.9l-183.5-78.7H500V239.7z"></path>
+        </svg>
+      </div>
+      <div class="absolute -bottom-4 right-8 sm:right-16 w-12 h-12 sm:w-16 sm:h-16 text-[#e5ffb8] opacity-80 pointer-events-none select-none">
+        <svg fill="currentColor" viewBox="0 0 527 500">
+          <path d="M346.7,250C451.4,215.1,526.9,116.4,526.9,0c0,0-118,0-263.5,0S0,0,0,0c0,116.4,75.5,215.1,180.2,250 C75.5,284.9,0,383.6,0,500c0,0,118,0,263.5,0s263.5,0,263.5,0C526.9,383.6,451.4,284.9,346.7,250z"></path>
+        </svg>
+      </div>
+
+      <span class="text-xs uppercase tracking-widest text-brand-limeAccent/90 font-semibold mb-2 z-10">
+        B2B Biotech Global Campaign · 2025.08 – 2025.12
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-normal font-canva-serif tracking-tight text-brand-limeLight drop-shadow-sm mb-3 z-10 leading-tight">
+        From Webinar to <span class="italic font-normal">Omnichannel Growth</span>
+      </h1>
+      <p class="text-sm sm:text-base text-white/95 max-w-2xl mb-6 z-10 font-normal">
+        阿尔茨海默病（AD）小鼠模型海外整合营销：用视频拆解与视觉转译撬动全渠道转化
+      </p>
+
+      <!-- 角色标签 -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-brand-limeLight px-5 py-2 rounded-full shadow-sm z-10">
+        <span class="text-xs sm:text-sm font-semibold text-brand-forest tracking-wide">
+          Role: 视频内容制作 · 长短切片拆解 · 投流素材优化 · 社媒视觉设计 (Faye Cai)
+        </span>
+      </div>
+    </header>
+
+    <!-- 正文内容区 -->
+    <div class="p-6 sm:p-12 space-y-10">
+
+      <!-- 核心战绩速览条 (4 Cards) -->
+      <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-brand-limeLight/60 border border-brand-limeAccent rounded-xl p-4 text-center">
+          <div class="text-2xl sm:text-3xl font-bold text-brand-forest">141万+</div>
+          <div class="text-xs text-slate-600 mt-1 font-medium">YouTube 系列广告曝光</div>
+        </div>
+        <div class="bg-brand-limeLight/60 border border-brand-limeAccent rounded-xl p-4 text-center">
+          <div class="text-2xl sm:text-3xl font-bold text-brand-plum">$0.03</div>
+          <div class="text-xs text-slate-600 mt-1 font-medium">YouTube 平均单次点击 (CPC)</div>
+        </div>
+        <div class="bg-brand-limeLight/60 border border-brand-limeAccent rounded-xl p-4 text-center">
+          <div class="text-2xl sm:text-3xl font-bold text-brand-forest">1.55万</div>
+          <div class="text-xs text-slate-600 mt-1 font-medium">官网神经专题页单周流量</div>
+        </div>
+        <div class="bg-brand-limeLight/60 border border-brand-limeAccent rounded-xl p-4 text-center">
+          <div class="text-2xl sm:text-3xl font-bold text-brand-plum">+100%</div>
+          <div class="text-xs text-slate-600 mt-1 font-medium">SfN 展会线索同比翻倍 (142条)</div>
+        </div>
+      </section>
+
+      <!-- 01. Context & My Entry Point -->
+      <section class="space-y-3">
+        <h2 class="text-2xl sm:text-3xl font-canva-serif text-brand-plum font-normal">
+          01. Context &amp; My Entry Point <span class="text-lg sm:text-xl font-sans text-slate-500 font-normal">/ 项目背景与我的切入点</span>
+        </h2>
+        <p class="text-sm sm:text-base leading-relaxed text-slate-700">
+          2025 年下半年，赛业生物（Cyagen）国际市场部围绕阿尔茨海默病（hTau）小鼠模型与神经 CRO 服务展开海外推广，核心目标是从过往偏重高校（EDU）的科研受众，进一步向制药企业客户（COM）破圈，并为 11 月的美国神经科学年会（SfN 2025）提前蓄水。
+        </p>
+        <div class="bg-amber-50/70 border-l-4 border-brand-forest p-4 rounded-r-lg text-sm sm:text-base text-slate-700 leading-relaxed">
+          <strong class="text-slate-900">我解决的内容痛点：</strong> 过去海外部门办完一场学术 Webinar 往往就结束了，高价值科研内容缺乏二次传播；同时基因模型机制晦涩，单纯发文字帖难以在信息流中留住人。我的核心任务是<strong>建立一套“视频+视觉”资产库，通过梯度剪辑与动态可视化降低理解门槛，配合 LinkedIn、YouTube、官网和 EDM 的节奏做持续触达</strong>。
+        </div>
+      </section>
+
+      <!-- 02. Video Atomization -->
+      <section class="space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+          <h2 class="text-2xl sm:text-3xl font-canva-serif text-brand-plum font-normal">
+            02. Video Atomization <span class="text-lg sm:text-xl font-sans text-slate-500 font-normal">/ “一鱼多吃”的视频母体拆解</span>
+          </h2>
+          <span class="text-xs text-slate-400">点击右侧链接可直达 /work 单品页</span>
+        </div>
+        <p class="text-sm sm:text-base leading-relaxed text-slate-700">
+          科研人员很难在初次接触时就花一小时看完整场讲座。我将 8 月底上线的 52 分钟学术报告作为“母素材”，根据不同平台用户的注意力时长与转化场景，拆解出四个不同颗粒度的视频形态：
+        </p>
+
+        <div class="rounded-lg border border-slate-200 overflow-hidden shadow-sm bg-white">
+          <!-- Table Header -->
+          <div class="grid grid-cols-1 md:grid-cols-12 bg-brand-limeAccent text-slate-900 border-b border-slate-200 font-bold text-sm">
+            <div class="px-4 py-3 md:col-span-3 md:border-r border-slate-200 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-brand-forest shrink-0"></span>
+              <span>视频形态与时长</span>
+            </div>
+            <div class="px-4 py-3 md:col-span-6 md:border-r border-slate-200">
+              <span>内容策略与分发场景</span>
+            </div>
+            <div class="px-4 py-3 md:col-span-3">
+              <span>成片资产直达</span>
+            </div>
+          </div>
+
+          <!-- Row 1 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 border-b border-slate-200 text-sm text-slate-700 hover:bg-slate-50/60 transition items-center">
+            <div class="p-4 md:col-span-3 md:border-r border-slate-200 font-semibold text-slate-800">
+              完整版讲座母体 (51:59)
+            </div>
+            <div class="p-4 md:col-span-6 md:border-r border-slate-200 text-slate-600 leading-relaxed">
+              8.31 上线 <em>Cyagen Talk</em> 完整版，沉淀深度专业背书，作为后续所有切片与官网专题页的底层知识库。
+            </div>
+            <div class="p-4 md:col-span-3">
+              <a href="/work/cyagen-talk-full" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-forest bg-brand-limeLight hover:bg-brand-limeAccent px-3 py-1.5 rounded-full transition">
+                <span>观看完整成片</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 border-b border-slate-200 text-sm text-slate-700 bg-slate-50/30 hover:bg-slate-50/60 transition items-center">
+            <div class="p-4 md:col-span-3 md:border-r border-slate-200 font-semibold text-slate-800">
+              中长精华切片 (11:47 / 9:39)
+            </div>
+            <div class="p-4 md:col-span-6 md:border-r border-slate-200 text-slate-600 leading-relaxed">
+              提炼核心实验验证数据与靶点机制，配合 9.16 第二轮邮件（EDM）与 LinkedIn 推送，唤醒没时间看全片的意向客户。
+            </div>
+            <div class="p-4 md:col-span-3 flex flex-wrap gap-1.5">
+              <a href="/work/cyagen-talk-highlight-11m" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-forest bg-brand-limeLight hover:bg-brand-limeAccent px-2.5 py-1 rounded-full transition">
+                <span>11m 版 →</span>
+              </a>
+              <a href="/work/cyagen-talk-highlight-9m" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-forest bg-brand-limeLight hover:bg-brand-limeAccent px-2.5 py-1 rounded-full transition">
+                <span>9m 版 →</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 border-b border-slate-200 text-sm text-slate-700 hover:bg-slate-50/60 transition items-center">
+            <div class="p-4 md:col-span-3 md:border-r border-slate-200 font-semibold text-slate-800">
+              痛点钩子短片 (2:37)
+            </div>
+            <div class="p-4 md:col-span-6 md:border-r border-slate-200 text-slate-600 leading-relaxed">
+              直击科研痛点命名（<em>"Is Your Mouse Model Telling You Only HALF the Story?"</em>），快节奏剪辑，专攻社媒信息流抓眼球。
+            </div>
+            <div class="p-4 md:col-span-3">
+              <a href="/work/cyagen-talk-short-hook" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-forest bg-brand-limeLight hover:bg-brand-limeAccent px-3 py-1.5 rounded-full transition">
+                <span>观看短片切片</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Row 4 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 text-sm text-slate-700 bg-slate-50/30 hover:bg-slate-50/60 transition items-center">
+            <div class="p-4 md:col-span-3 md:border-r border-slate-200 font-semibold text-slate-800">
+              AD 机制白板动画 (科普)
+            </div>
+            <div class="p-4 md:col-span-6 md:border-r border-slate-200 text-slate-600 leading-relaxed">
+              11.17 配合 SfN 展会期发布，用直观的动态图形替代晦涩的基因模型原理讲解，降低非细分领域受众的理解门槛。
+            </div>
+            <div class="p-4 md:col-span-3">
+              <a href="/work/ad-whiteboard-animation" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-plum bg-purple-100 hover:bg-purple-200 px-3 py-1.5 rounded-full transition">
+                <span>观看白板动画</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. Ads & Agile Visuals -->
+      <section class="space-y-3">
+        <h2 class="text-2xl sm:text-3xl font-canva-serif text-brand-plum font-normal">
+          03. Ads &amp; Agile Visuals <span class="text-lg sm:text-xl font-sans text-slate-500 font-normal">/ 用创作者思维优化投流与热点响应</span>
+        </h2>
+        <p class="text-sm sm:text-base leading-relaxed text-slate-700">
+          在执行过程中，我不仅关注成片美感，更关注物料在真实投放与留资场景下的转化效率：
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+          <!-- 卡片 1 -->
+          <div class="border border-slate-200 rounded-xl p-5 flex flex-col justify-between bg-white hover:border-brand-forest/50 transition">
+            <div class="space-y-2">
+              <span class="inline-block text-xs font-bold text-brand-forest bg-brand-limeLight px-2.5 py-0.5 rounded">YouTube 广告投流</span>
+              <h3 class="font-bold text-slate-900 text-base">痛点标题与前 5 秒钩子</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                9.15–11.03 投放系列广告。放弃干巴巴的学术论文式标题，改用提问式科研痛点吸引点击，跑出 <strong>141 万展示、2.22 万互动</strong>，将平均点击成本（CPC）压至 <strong>$0.03</strong>。
+              </p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-slate-100">
+              <a href="/work/cyagen-yt-ad-cut" class="text-xs font-semibold text-brand-forest hover:underline">查看主推广告素材 →</a>
+            </div>
+          </div>
+
+          <!-- 卡片 2 -->
+          <div class="border border-slate-200 rounded-xl p-5 flex flex-col justify-between bg-white hover:border-brand-forest/50 transition">
+            <div class="space-y-2">
+              <span class="inline-block text-xs font-bold text-brand-plum bg-purple-100 px-2.5 py-0.5 rounded">SfN 展会转化物料</span>
+              <h3 class="font-bold text-slate-900 text-base">专家背书海报与现场实拍</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                配合 LinkedIn 展会广告（5 万展示，CPC $0.54）制作参会专家与核心模型预告图引导预约；展会首日现场团队与 Poster 讲解实拍帖自然点击率（CTR）达 <strong>25.76%</strong>。
+              </p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-slate-100">
+              <a href="/work/sfn-2025-visuals" class="text-xs font-semibold text-brand-plum hover:underline">查看展会系列视觉 →</a>
+            </div>
+          </div>
+
+          <!-- 卡片 3 -->
+          <div class="border border-slate-200 rounded-xl p-5 flex flex-col justify-between bg-white hover:border-brand-forest/50 transition">
+            <div class="space-y-2">
+              <span class="inline-block text-xs font-bold text-brand-forest bg-brand-limeLight px-2.5 py-0.5 rounded">24h 热点视觉响应</span>
+              <h3 class="font-bold text-slate-900 text-base">“模糊版海报”留资钩子</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                11.29 诺和诺德 AD 药物试验受挫新闻发布后，迅速配合团队产出行业观点图，并设计<strong>“模糊版科研海报引导下载完整版”</strong>视觉钩子，单条贴文自然 CTR 达 <strong>5.22%</strong>。
+              </p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-slate-100">
+              <a href="/work/novo-news-poster-hook" class="text-xs font-semibold text-brand-forest hover:underline">查看热点社媒图 →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. Business Impact -->
+      <section class="space-y-6">
+        <div class="space-y-1.5">
+          <h2 class="text-2xl sm:text-3xl font-canva-serif text-brand-plum font-normal">
+            04. Business Impact <span class="text-lg sm:text-xl font-sans text-slate-500 font-normal">/ 内容矩阵带动的真实业务增量</span>
+          </h2>
+          <p class="text-sm sm:text-base leading-relaxed text-slate-700">
+            多渠道视频与视觉资产集中上线后，不仅拉动了官网神经科学专题页的自然搜索与访问波峰，更在 11 月 SfN 展会现场及下半年销售管线中实现了线索量与转化率的双重跃升：
+          </p>
+        </div>
+
+        <!-- 顶部全宽图表：官网专题页流量爆发折线图 -->
+        <div class="pt-1 space-y-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 tracking-tight">
+                官网神经科学专题页周自然流量爆发趋势 (7月 – 9月)
+              </h3>
+              <span class="inline-block mt-1 text-xs font-medium text-brand-forest bg-brand-limeLight px-2.5 py-0.5 rounded-full">
+                Google Search Console / Analytics
+              </span>
+            </div>
+            <div class="flex items-center gap-4 text-xs text-slate-700">
+              <span class="flex items-center gap-1.5 font-medium">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#25965D] inline-block"></span>
+                /cro-services/neuroscience (Total 专题页)
+              </span>
+            </div>
+          </div>
+
+          <div class="w-full h-56 my-1 relative">
+            <canvas id="trafficChart"></canvas>
+          </div>
+          <p class="text-xs italic text-center w-full text-slate-500 pt-1">
+            8 月 17 日前页面自然访问接近 0；随 8 月底 Webinar 预热与 Cyagen Talk 视频上线，单周流量连续两周冲上 15,558 与 15,350 高位（悬停波峰可查看各子路径明细）。
+          </p>
+        </div>
+
+        <!-- 底部双栏组合图表 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-slate-100 items-start">
+          
+          <!-- 左图：SfN 展会线索量与转化率对比 -->
+          <div class="flex flex-col w-full">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 tracking-tight mb-2">
+              SfN 展会线索量与转化率对比 (2024 vs 2025)
+            </h3>
+            <div class="flex flex-wrap items-center gap-4 mb-3 text-xs text-slate-700">
+              <span class="flex items-center gap-1.5 font-medium">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#25965D] inline-block"></span>活动线索总数
+              </span>
+              <span class="flex items-center gap-1.5 font-medium">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#DBF8AA] border border-slate-300 inline-block"></span>已转化线索数
+              </span>
+              <span class="flex items-center gap-1.5 font-medium">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#711079] inline-block"></span>线索转化率
+              </span>
+            </div>
+            <div class="w-full h-56 my-1 relative">
+              <canvas id="leadsChart"></canvas>
+            </div>
+            <p class="text-xs italic text-center w-full text-slate-500 pt-3">
+              活动线索总数从 71 条增至 142 条（+100%），已转化线索由 7 条跃升至 22 条，转化率提升至 15.49%。
+            </p>
+          </div>
+
+          <!-- 右图：阶段性 MQL / SQL 数量与转化率对比 -->
+          <div class="flex flex-col w-full">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 tracking-tight mb-2">
+              阶段性 MQL / SQL 数量与转化率对比
+            </h3>
+            <div class="flex flex-wrap items-center gap-4 mb-3 text-xs text-slate-700">
+              <span class="flex items-center gap-1.5 font-medium">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#ECA0F6] inline-block"></span>MQL
+              </span>
+              <span class="flex items-center gap-1.5 font-medium">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#25965D] inline-block"></span>SQL
+              </span>
+              <span class="flex items-center gap-1.5 font-medium">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#711079] inline-block"></span>SQL 转化率
+              </span>
+            </div>
+            <div class="w-full h-56 my-1 relative">
+              <canvas id="mqlSqlChart"></canvas>
+            </div>
+            <p class="text-xs italic text-center w-full text-slate-500 pt-3">
+              2025 下半年全渠道内容上线后，SQL 转化效率显著高于 2024 年基准（26.09%），累计沉淀 10 个企业客户 SQL。
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 05. Takeaways -->
+      <section class="space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-canva-serif text-brand-plum font-normal">
+          05. Takeaways <span class="text-lg sm:text-xl font-sans text-slate-500 font-normal">/ 我的项目复盘</span>
+        </h2>
+        <p class="text-sm sm:text-base leading-relaxed text-slate-700">
+          这次全周期战役让我深刻体会到，B2B 科研出海的视频与设计绝不是孤立的“美化工作”——当创作者理解了前后端的流量漏斗（从 YouTube 泛曝光拉新，到 LinkedIn 精准触达，再到展会现场留资），每一条切片的时长选择、每一个封面的痛点提问、每一张海报的留资引导，都能直接转化为可量化的业务增长。
+        </p>
+      </section>
+
+    </div>
+
+    <!-- Footer Banner -->
+    <footer class="relative bg-brand-forest text-white py-10 px-6 sm:px-12 flex flex-col items-center justify-center text-center overflow-hidden">
+      <p class="text-xl sm:text-2xl font-canva-serif text-brand-limeLight max-w-xl leading-snug mb-5 z-10">
+        Explore more <span class="italic font-normal">video cuts</span> &amp; <span class="italic font-normal">visual assets</span> in the archive.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3 z-10">
+        <a href="/work" class="bg-brand-limeLight hover:bg-white text-brand-forest font-bold text-xs sm:text-sm px-5 py-2 rounded-full shadow-sm transition">
+          浏览全部媒体作品库 (/work) →
+        </a>
+        <a href="/projects" class="bg-brand-forestDark/80 hover:bg-brand-forestDark text-brand-limeLight border border-brand-limeAccent/40 font-semibold text-xs sm:text-sm px-5 py-2 rounded-full transition">
+          返回项目列表 (/projects)
+        </a>
+      </div>
+    </footer>
+    </article>
+
+    <article class="ppanel" id="panel-03" role="tabpanel" data-n="03" aria-labelledby="tab-03">
+<div class="pplaceholder"><p>「销售赋能」的案例正文待补。<br>结构已就位，把内容放进 <code>src/projects/03-*.html</code> 即可自动出现在这里。</p></div>
+    </article>
+
+    <article class="ppanel" id="panel-04" role="tabpanel" data-n="04" aria-labelledby="tab-04">
+<div class="pplaceholder"><p>「视频创作」的案例正文待补。<br>结构已就位，把内容放进 <code>src/projects/04-*.html</code> 即可自动出现在这里。</p></div>
+    </article>
+
+    <article class="ppanel" id="panel-05" role="tabpanel" data-n="05" aria-labelledby="tab-05">
+<div class="pplaceholder"><p>「教育长视频」的案例正文待补。<br>结构已就位，把内容放进 <code>src/projects/05-*.html</code> 即可自动出现在这里。</p></div>
+    </article>
+
+    <article class="ppanel" id="panel-06" role="tabpanel" data-n="06" aria-labelledby="tab-06">
+<div class="pplaceholder"><p>「传统媒体」的案例正文待补。<br>结构已就位，把内容放进 <code>src/projects/06-*.html</code> 即可自动出现在这里。</p></div>
+    </article>
+  </section>
+</main>
+
+
+<!-- ===== About 覆盖层（浮在当前页上，不跳转） ===== -->
+<style>
+/* ===== About 覆盖层 ===== */
+/* 全覆盖：铺满整个视口，四周不留空隙；自带顶栏 */
+.ovl {
+  position: fixed; inset: 0; z-index: 25;
+  display: flex; flex-direction: column; overflow: hidden;
+  background: linear-gradient(135deg,
+              rgba(255,255,255,.75) 0%,
+              rgba(255,255,255,.68) 30%,
+              rgba(255,255,255,.34) 62%,
+              rgba(255,255,255,.06) 100%);
+}
+.ovl[hidden] { display: none; }
+.ovl::before {           /* 斜向反光带，增加玻璃感 */
+  content: ""; position: absolute; inset: -12% -22%; pointer-events: none;
+  background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,.5) 50%, transparent 58%);
+}
+/* 顶栏：左品牌名 + 右 ✕ */
+.ovl__bar {
+  flex: none; position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 40px;
+  background: rgba(255,255,255,.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
+  border-bottom: 1px solid rgba(20, 48, 31, .07);
+}
+.ovl__brand { font-size: 19px; font-weight: 700; letter-spacing: .01em; color: #111827; }
+.ovl__brand em { font-style: italic; font-weight: 400; color: #25965D; }
+.ovl__x {
+  font-size: 16px; line-height: 1; color: #111827; background: none; border: 0;
+  cursor: pointer; padding: 6px 10px; border-radius: 999px;
+  transition: background .2s ease, color .2s ease;
+}
+.ovl__x:hover { background: rgba(37,150,93,.14); color: #1b6e44; }
+.ovl__scroll {
+  flex: 1; overflow-y: auto; overscroll-behavior: contain;
+  padding: 34px 24px 90px;
+}
+.ovl__panel {
+  position: relative; max-width: 880px; margin: 0 auto;
+}
+.ovl__card {
+  background: rgba(255,255,255,.5);
+  -webkit-backdrop-filter: blur(26px) saturate(1.4);
+  backdrop-filter: blur(26px) saturate(1.4);
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 28px;
+  padding: 54px 56px 60px;
+  box-shadow: 0 30px 80px rgba(16, 60, 38, .16);
+}
+/* 头像是异形相框（不是正圆）：形状由内联 SVG 的 clipPath 决定 */
+.ovl__avatar {
+  display: block; width: 132px; height: 132px;
+  margin: 0 auto 22px;
+  filter: drop-shadow(0 12px 26px rgba(16, 60, 38, .20));
+}
+.ovl__card h1 {
+  font-size: clamp(26px, 3vw, 36px); font-weight: 700; letter-spacing: -.02em;
+  color: #111827; text-align: center; margin: 0;
+}
+.ovl__card h1 span { display: block; font-size: .5em; font-weight: 500;
+  letter-spacing: .14em; color: #6B7280; margin-top: 6px; }
+.ovl__tagline { text-align: center; color: #1b6e44; font-size: clamp(14px,1.4vw,17px);
+  margin: 14px 0 0; letter-spacing: .04em; }
+.ovl__sec { margin-top: 40px; }
+.ovl__sec > h2 {
+  font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(20,48,31,.55); margin: 0 0 14px; padding-bottom: 8px;
+  border-bottom: 1px solid rgba(20,48,31,.10); font-weight: 600;
+}
+.ovl__sec ul { list-style: none; margin: 0; padding: 0; }
+.ovl__sec li { margin-bottom: 6px; color: #4B5563; font-size: 14.5px; line-height: 1.7; }
+.ovl__sec li b { color: #111827; font-weight: 600; }
+.ovl__exp { margin-bottom: 20px; }
+.ovl__exp:last-child { margin-bottom: 0; }
+.ovl__exp-head { display: flex; justify-content: space-between; align-items: baseline;
+  gap: 14px; flex-wrap: wrap; }
+.ovl__exp-head b { color: #111827; font-weight: 600; }
+.ovl__exp-head time { color: #1b6e44; font-size: 13px; white-space: nowrap; }
+.ovl__exp-role { color: #4B5563; margin: 4px 0 8px; font-size: 14.5px; }
+.ovl__dots { position: relative; padding-left: 16px; margin-bottom: 7px; color: #4B5563;
+  font-size: 14.5px; line-height: 1.65; }
+.ovl__dots::before { content: "•"; position: absolute; left: 0; color: #25965D; }
+
+body.about-open { overflow: hidden; }
+@media (max-width: 720px) {
+  .ovl__bar { padding: 16px 18px; }
+  .ovl__scroll { padding: 20px 14px 70px; }
+  .ovl__card { padding: 34px 22px 40px; border-radius: 22px; }
+  .ovl__exp-head { flex-direction: column; gap: 2px; }
+}
+</style>
+<div class="ovl" id="ovlAbout" role="dialog" aria-modal="true" aria-label="关于我" hidden>
+  <header class="ovl__bar">
+    <span class="ovl__brand">Faye <em>Cai</em></span>
+    <button class="ovl__x" type="button" data-close aria-label="关闭">✕</button>
+  </header>
+  <div class="ovl__scroll">
+  <div class="ovl__panel">
+    <div class="ovl__card">
+      <svg class="ovl__avatar" viewBox="0 0 471.79 471.79" role="img" aria-label="蔡芳瑜">
+        <defs><clipPath id="aboutAvatarClip" clipPathUnits="userSpaceOnUse"><path d="M463.47,309.70C463.47,368.91 418.61,416.92 363.27,416.92C341.45,416.92 321.25,409.44 304.80,396.77C285.19,437.16 245.74,464.75 200.26,464.75C135.23,464.75 82.53,408.35 82.53,338.78C82.53,334.84 82.70,330.94 83.03,327.10C35.87,318.40 -0.00,274.41 -0.00,221.47C-0.00,162.26 44.86,114.26 100.20,114.26C100.20,55.05 145.06,7.05 200.40,7.05C229.29,7.05 255.32,20.14 273.60,41.06C294.65,19.97 322.94,7.05 354.06,7.05C419.08,7.05 471.79,63.45 471.79,133.02C471.79,171.75 455.45,206.39 429.75,229.50C450.43,249.14 463.47,277.79 463.47,309.70Z"/></clipPath></defs>
+        <image href="/assets/about-avatar.webp" x="0" y="0" width="471.79" height="471.79" preserveAspectRatio="xMidYMid slice" clip-path="url(#aboutAvatarClip)"/>
+      </svg>
+      <h1>蔡芳瑜 <span>FAYE CAI</span></h1>
+      <p class="ovl__tagline">B2B 内容营销与海外视频增长</p>
+      <section class="ovl__sec">
+        <h2>教育背景</h2>
+        <ul>
+          <li><b>华南农业大学</b>　2020.09 – 2024.06</li>
+          <li>广播电视编导学士 &amp; 法学双学位</li>
+          <li>绩点：4.07 / 5.00（Class Rank: 7 / 86）</li>
+          <li>相关课程：媒介传播学 / 新媒体运营 / 电视广告制作 / 电视摄像 / 电视采访 / 法理学 / 商法 / 民法 / 国际经济法 / 合同法 / 司法文书写作</li>
+        </ul>
+      </section>
+      <section class="ovl__sec">
+        <h2>工作与实习经历</h2>
+        <div class="ovl__exp">
+          <div class="ovl__exp-head"><b>赛业生物科技 (Cyagen Biosciences)</b><time>广州 · 2024.07 – 2025.11</time></div>
+          <p class="ovl__exp-role">国际市场部视频运营专员</p>
+          <ul>
+            <li class="ovl__dots">海外视频全链路制作：独立策划并制作面向全球市场的 B2B 生命科学视频，涵盖科普白板动画、产品操作教程、视频播客及活动宣发与 ZOOM / YouTube 直播统筹。</li>
+            <li class="ovl__dots">YouTube 增长与数据追踪：执行频道日常 SEO 优化，配置 UTM 追踪链接以监测渠道流量，支持商业线索获取。</li>
+            <li class="ovl__dots">精准线索获取与受众转化：统筹多场全球 Webinar，吸引来自 Genentech（基因泰克）、莫斯科国立大学等顶尖机构的决策人员观看；通过视觉节奏优化，使 46 分钟的网络研讨会实现 51.6% 的平均完播度，有效建立学术信任并沉淀高价值线索。</li>
+            <li class="ovl__dots">跨团队营销与 CRM 协作：结合不同国家/地区社媒平台特性（LinkedIn / 韩国展会等），围绕业务目标制作展会视频及社媒视觉材料；负责视频渠道的 CRM 线索录入，实现视觉内容与整体营销策略的高效协同。</li>
+          </ul>
+        </div>
+        <div class="ovl__exp">
+          <div class="ovl__exp-head"><b>Lilie IELTS</b><time>远程兼职 · 2025.12 – 至今</time></div>
+          <p class="ovl__exp-role">海外市场助理</p>
+          <ul>
+            <li class="ovl__dots">视频与双语字幕精校：负责长视频教育内容剪辑、画面视觉排版及双语字幕制作。</li>
+            <li class="ovl__dots">网页内容维护：基于 WordPress 进行课程网页的内容更新。</li>
+          </ul>
+        </div>
+        <div class="ovl__exp">
+          <div class="ovl__exp-head"><b>广东广播电视台 · 教育频道</b><time>广州 · 2023.12 – 2024.03</time></div>
+          <p class="ovl__exp-role">新媒体实习生</p>
+          <ul>
+            <li class="ovl__dots">参与《2024 粤港澳台青年元宵晚会》新媒体宣发短视频的脚本策划、现场拍摄与后期剪辑，以及平台运营（抖音、视频号）。</li>
+          </ul>
+        </div>
+        <div class="ovl__exp">
+          <div class="ovl__exp-head"><b>南方都市报 · 南都大数据研究院</b><time>广州 · 2023.11 – 2023.12</time></div>
+          <p class="ovl__exp-role">数据新闻视频实习生</p>
+          <ul>
+            <li class="ovl__dots">负责新闻选题的资料搜索与核查，以及数据可视化短视频制作。</li>
+          </ul>
+        </div>
+      </section>
+      <section class="ovl__sec">
+        <h2>技能与语言</h2>
+        <ul>
+          <li><b>音视频制作</b>　Premiere Pro / After Effects / Capcut / DaVinci Resolve</li>
+          <li><b>设计与网页</b>　Figma / Canva / AI / ID（InDesign）/ WordPress</li>
+          <li><b>营销与数据</b>　YouTube SEO / UTM 追踪配置 / 线索录入 / CRM 操作</li>
+          <li><b>语言能力</b>　普通话（母语）· 客家话（母语）· 英语（流利，CET-6）· 日语（基础）</li>
+          <li><b>个人兴趣</b>　绘画</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var ovl = document.getElementById('ovlAbout');
+  if (!ovl) return;
+  function open() {
+    ovl.hidden = false;
+    document.body.classList.add('about-open');
+    var x = ovl.querySelector('[data-close]');
+    if (x) x.focus && x.focus();
+  }
+  function close() {
+    ovl.hidden = true;
+    document.body.classList.remove('about-open');
+  }
+
+  // 开启入口：导航里的 /About，以及各页手写的 [data-open-about]
+  document.querySelectorAll('[data-open-about]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); open(); });
+  });
+
+  // 关闭：自己的 ✕、Esc、点击卡片以外的区域
+  ovl.querySelectorAll('[data-close]').forEach(function (b) {
+    b.addEventListener('click', function (e) { e.preventDefault(); close(); });
+  });
+  ovl.addEventListener('click', function (e) {
+    if (!e.target.closest('.ovl__card')) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !ovl.hidden) close();
+  });
+
+  // 支持直接带 #about 打开（例如从 /about 重定向回首页时）
+  if (window.location.hash === '#about') open();
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.ptab'));
+  var panels = {};
+  tabs.forEach(function (t) { panels[t.dataset.n] = document.querySelector('.ppanel[data-n="' + t.dataset.n + '"]'); });
+
+  function select(n, silent) {
+    tabs.forEach(function (t) {
+      var on = t.dataset.n === n;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Object.keys(panels).forEach(function (k) { panels[k].classList.toggle('is-on', k === n); });
+    if (silent) return;
+    var slug = (document.querySelector('.ptab[data-n="' + n + '"]') || {}).dataset.slug;
+    if (slug) { try { history.replaceState({}, '', '/project/' + slug + '/'); } catch (e) {} }
+  }
+
+  tabs.forEach(function (t) { t.addEventListener('click', function () { select(t.dataset.n); }); });
+
+  // 直达链接：/project/<slug>/ 打开时选中对应书签
+  var m = location.pathname.match(/\/project\/([a-z0-9-]+)\//i);
+  var n = null;
+  if (m) { var t = tabs.filter(function (x) { return x.dataset.slug === m[1]; })[0]; if (t) n = t.dataset.n; }
+  if (!n) { var q = new URLSearchParams(location.search).get('n'); if (q) n = q; }
+  select(n || tabs[0].dataset.n, true);
+})();</script>
+</body>
+</html>
