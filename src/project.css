@@ -21,6 +21,16 @@
 /* 案例页里对衬线标题的既有写法，保留同名工具类 */
 .font-canva-serif { font-family: var(--font-display); }
 
+/* 案例里的宽图表（如流量趋势）：容器内横向滑动、画布不低于 600px、固定 260 高，
+   避免窄屏被无限压缩。仅作用于带 .chart-scroll 的那张图。 */
+.chart-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.chart-scroll::-webkit-scrollbar { display: none; }
+.chart-inner { min-width: 600px; height: 260px; }
+
 body {
   background-color: #f3f5f4;
   color: #1f2937;

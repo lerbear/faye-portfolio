@@ -305,8 +305,10 @@
             </div>
           </div>
 
-          <div class="w-full h-56 my-1 relative">
-            <canvas id="trafficChart"></canvas>
+          <div class="chart-scroll w-full my-1">
+            <div class="chart-inner relative">
+              <canvas id="trafficChart"></canvas>
+            </div>
           </div>
           <p class="text-xs italic text-center w-full text-slate-500 pt-1">
             8 月 17 日前页面自然访问接近 0；随 8 月底 Webinar 预热与 Cyagen Talk 视频上线，单周流量连续两周冲上 15,558 与 15,350 高位（悬停波峰可查看各子路径明细）。
@@ -489,7 +491,7 @@
             }
           };
 
-          new Chart(trafficEl, {
+          const trafficChart = new Chart(trafficEl, {
             type: 'line',
             data: {
               labels: [
@@ -584,6 +586,22 @@
               }
             },
             plugins: [trafficPeakPlugin]
+          });
+
+          // 宽屏（尤其手机）：图表区可左右滑动，并把初始焦点对准「有数据的那段」
+          const trafficScroll = trafficEl && trafficEl.closest('.chart-scroll');
+          let trafficFocusTimer = null;
+          const focusTraffic = () => {
+            if (!trafficScroll || !trafficChart) return;
+            const px = trafficChart.scales.x.getPixelForValue(7);   // 「预热波峰」那个点
+            const target = px - trafficScroll.clientWidth / 2;
+            trafficScroll.scrollTo({ left: Math.max(0, target), behavior: 'auto' });
+          };
+          // 等 Chart.js 画完再定位；窗口尺寸变化时重新对焦（仅限会触发滚动的窄宽度）
+          setTimeout(focusTraffic, 60);
+          window.addEventListener('resize', () => {
+            clearTimeout(trafficFocusTimer);
+            trafficFocusTimer = setTimeout(() => { if (trafficScroll.clientWidth < 600) focusTraffic(); }, 160);
           });
         }
 
