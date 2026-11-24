@@ -43,7 +43,7 @@ function tabs(activeSlug) {
     const on = p.slug === activeSlug ? ' is-on' : '';
     const sel = p.slug === activeSlug ? 'true' : 'false';
     return `      <button class="ptab${on}" id="tab-${p.n}" role="tab" aria-selected="${sel}" aria-controls="panel-${p.n}" data-n="${p.n}" data-slug="${p.slug}" type="button">
-        <span class="ptab__num">${p.n}</span><span class="ptab__name">${p.name}</span>
+        <span class="ptab__num">${p.n}</span><span class="ptab__name">　${p.name}</span>
       </button>`;
   }).join('\n');
 }
