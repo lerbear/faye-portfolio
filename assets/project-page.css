@@ -163,4 +163,6 @@ body.ppage {
   .phero__title { font-size: 44px; }
   .phero__links { gap: 16px; margin-top: 14px; }
   .phero__links a { font-size: 12.5px; letter-spacing: .08em; }
+  /* 与 /work 的 .tabs 同款：负外边距贴到视口边缘，内边距兜住 chip */
+  .ptabs { margin: 16px -18px 12px; padding: 0 18px; }
 }

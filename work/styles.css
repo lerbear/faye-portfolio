@@ -836,8 +836,8 @@ cursor: pointer;
   .hero__count { display: none; }
 
   .tabs {
-    margin: 16px -14px 12px;
-    padding: 0 14px;
+    margin: 16px -18px 12px;
+    padding: 0 18px;
     overflow-x: auto;
     scrollbar-width: none;
   }
