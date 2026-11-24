@@ -60,13 +60,13 @@ input  { font: inherit; color: inherit; }
 
 .app { display: block; min-height: 100vh; }
 
-/* 与 /Project 同宽：内容区居中限宽（详情浮层 #detail 在 .app 之外，不受影响） */
+/* 与 /Project 同宽同高：内容区居中限宽，且上下留白用同一组数值（详情浮层 #detail 在 .app 之外，不受影响） */
 .main {
   flex: 1;
   min-width: 0;
   max-width: 1180px;
   margin: 0 auto;
-  padding: 0 40px 72px;
+  padding: 40px 40px 72px;
 }
 
 /* ============================================================
@@ -814,7 +814,7 @@ cursor: pointer;
 
 @media (max-width: 1024px) {
   :root { --gap: 20px; }
-  .main { padding: 0 24px 64px; }
+  .main { padding: 26px 24px 64px; }
   .detail__body { grid-template-columns: minmax(0, 1fr) 280px; }
 }
 
@@ -828,9 +828,9 @@ cursor: pointer;
 
   .app { flex-direction: column; }
 
-  .main { padding: 0 14px 84px; }
+  .main { padding: 26px 18px 56px; }
 
-  .hero { padding: 22px 0 16px; }
+  .hero { padding: 26px 0 14px; }
   .hero__title { font-size: 44px; }
   .hero__sub { font-size: 13px; }
   .hero__count { display: none; }
