@@ -33,17 +33,17 @@
   box-shadow: var(--shadow-card);
 }
 
-/* 窄屏：文章上下间距归零（激进但可行：卡片直接从标签栏下方长出来，页面到底即结束） */
+/* 窄屏：上方留 12px，卡片顶部两角圆润（左右仍贴边），页面底部为 0 */
 @media (max-width: 720px) {
   .pwrap { padding-bottom: 0; }
   /* hero 自带的 14px 下内边距会叠在标签栏外边距上，这里归零 */
   .phero { padding-bottom: 0; }
-  .ptabs { margin-bottom: 0; }
+  .ptabs { margin-bottom: 12px; }
 
   .ppanel.is-on > main {
     margin-left: -18px;
     margin-right: -18px;
-    border-radius: 0;
+    border-radius: 18px 18px 0 0;
     box-shadow: none;
   }
 }
