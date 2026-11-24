@@ -11,6 +11,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { parse, serialize } = require('parse5');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'project');
@@ -24,19 +25,42 @@ const PROJECTS = [
   { n: '06', slug: '06-traditional-media', name: '传统媒体', file: '06-traditional-media.html' },
 ];
 
-/* 从源 HTML 里抽出整个 <main>（连壳一起：它自带 bg-white rounded-3xl shadow-xl） */
+/* 从源 HTML 里抽出文章本体：parse5 解析后取第一个 <main>（自带 bg-white rounded-3xl shadow-xl），
+ * 再补上 main 之外的内联图表脚本。相比正则截取，能避开案例里未闭合/嵌套标签造成的错位与“乱码”。 */
 function fragment(file) {
   const html = fs.readFileSync(path.join(ROOT, 'src', 'projects', file), 'utf8');
-  const m = html.match(/(<main[^>]*>[\s\S]*?<\/main>)/);
-  if (!m) throw new Error('找不到 <main>：' + file);
-  let body = m[1];
+  const ast = parse(html);
+
+  let article = null;
+  (function walk(node) {
+    if (article || !node.childNodes) return;
+    for (const c of node.childNodes) {
+      if (c.tagName === 'main') { article = c; break; }
+      walk(c);
+      if (article) break;
+    }
+  })(ast);
+  if (!article) throw new Error('找不到 <main>：' + file);
+
+  // main 之外、含 chart 的内联脚本（图表初始化）
+  const tailScripts = [];
+  (function collect(node) {
+    if (!node || !node.childNodes) return;
+    for (const c of node.childNodes) {
+      if (c === article) continue;
+      if (c.tagName === 'script') {
+        // parse5 的 serialize 只输出子节点，包一层才能保留 <script> 外壳
+        const s = serialize({ nodeName: '#document-fragment', attrs: [], childNodes: [c] });
+        if (/chart/i.test(s)) tailScripts.push(s);
+      } else collect(c);
+    }
+  })(ast);
+
+  // parse5 的 serialize(node) 只序列化子节点 → 包一层再取
+  const wrapper = { nodeName: '#document-fragment', attrs: [], childNodes: [article] };
+  let body = serialize(wrapper);
   body = body.replace(/<script[^>]*src="https:\/\/cdn\.tailwindcss\.com[^"]*"[^>]*><\/script>/g, '');
-  body = body.replace(/<script>\s*tailwind\.config[\s\S]*?<\/script>/g, '');
   body = body.replace(/https:\/\/cdn\.jsdelivr\.net\/npm\/chart\.js@[^"]+/g, '/assets/vendor/chart.umd.min.js');
-  // </main> 之后的内联脚本（图表初始化等）必须带上
-  const tail = html.slice(html.indexOf('</main>') + '</main>'.length);
-  const tailScripts = [...tail.matchAll(/<script>[\s\S]*?<\/script>/g)]
-    .map((x) => x[0]).filter((s) => s.includes('Chart') || s.includes('chart'));
   if (tailScripts.length) body += '\n' + tailScripts.join('\n');
   return body.trim();
 }
@@ -77,12 +101,13 @@ function tocOf(p) {
 
 const TOC_CSS = `
 /* ── 文章目录工具条 + 底部抽屉 ── */
-.ptoc { position: sticky; top: 0; z-index: 20; height: 46px; margin: 0 -18px;
+.ptoc { position: fixed; left: 0; right: 0; top: 0; z-index: 20; height: 46px;
   display: flex; align-items: center; padding: 0 18px;
   background: rgba(243,245,244,.78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
-  opacity: 0; transform: translateY(-8px); pointer-events: none;
+  opacity: 0; transform: translateY(-100%); pointer-events: none;
   transition: opacity .22s ease, transform .22s ease; }
+.ptoc[hidden] { display: none; }
 .ptoc.is-on { opacity: 1; transform: none; pointer-events: auto; }
 .ptoc__btn { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0;
   font-size: 13.5px; color: var(--ink); }
@@ -135,6 +160,19 @@ const PAGE_JS = `
     var done = function (html) {
       panel.innerHTML = html;
       setPanelAttrs(BY_SLUG[slug]);
+      // innerHTML 注入的 <script> 不会自动执行 → 重建节点；
+      // 另外这些初始化常包在 DOMContentLoaded 里，而页面早已加载完，需要补发事件
+      Array.prototype.forEach.call(panel.querySelectorAll('script'), function (old) {
+        var s = document.createElement('script');
+        Array.prototype.forEach.call(old.attributes, function (a) { s.setAttribute(a.name, a.value); });
+        s.textContent = old.textContent;
+        old.replaceWith(s);
+      });
+      // 等浏览器算完布局（否则画布还是 0×0，图表初始化会静默失败）
+      setTimeout(function () {
+        document.dispatchEvent(new Event('DOMContentLoaded', { bubbles: true }));
+        window.dispatchEvent(new Event('load'));
+      }, 100);
       PTOC.refresh();
       if (cb) cb();
     };

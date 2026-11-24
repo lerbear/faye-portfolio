@@ -11,12 +11,13 @@
 <link rel="stylesheet" href="/assets/project-page.css">
 <style>
 /* ── 文章目录工具条 + 底部抽屉 ── */
-.ptoc { position: sticky; top: 0; z-index: 20; height: 46px; margin: 0 -18px;
+.ptoc { position: fixed; left: 0; right: 0; top: 0; z-index: 20; height: 46px;
   display: flex; align-items: center; padding: 0 18px;
   background: rgba(243,245,244,.78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
-  opacity: 0; transform: translateY(-8px); pointer-events: none;
+  opacity: 0; transform: translateY(-100%); pointer-events: none;
   transition: opacity .22s ease, transform .22s ease; }
+.ptoc[hidden] { display: none; }
 .ptoc.is-on { opacity: 1; transform: none; pointer-events: auto; }
 .ptoc__btn { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0;
   font-size: 13.5px; color: var(--ink); }
@@ -413,12 +414,7 @@
 
             <!-- Real Webpage Iframe Viewport -->
             <div class="w-full bg-white">
-              <iframe
-                src="https://rddc.tsinghua-gd.org/tutorials"
-                title="RDDC Tutorials 官网教程专区"
-                class="w-full h-[520px] sm:h-[600px] border-0 bg-white"
-                loading="lazy"
-                allowfullscreen>
+              <iframe src="https://rddc.tsinghua-gd.org/tutorials" title="RDDC Tutorials 官网教程专区" class="w-full h-[520px] sm:h-[600px] border-0 bg-white" loading="lazy" allowfullscreen="">
               </iframe>
             </div>
           </div>
@@ -452,6 +448,7 @@
     </footer>
 
   </main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <script>
     window.addEventListener('DOMContentLoaded', () => {
       try {
@@ -982,6 +979,19 @@ body.about-open { overflow: hidden; }
     var done = function (html) {
       panel.innerHTML = html;
       setPanelAttrs(BY_SLUG[slug]);
+      // innerHTML 注入的 <script> 不会自动执行 → 重建节点；
+      // 另外这些初始化常包在 DOMContentLoaded 里，而页面早已加载完，需要补发事件
+      Array.prototype.forEach.call(panel.querySelectorAll('script'), function (old) {
+        var s = document.createElement('script');
+        Array.prototype.forEach.call(old.attributes, function (a) { s.setAttribute(a.name, a.value); });
+        s.textContent = old.textContent;
+        old.replaceWith(s);
+      });
+      // 等浏览器算完布局（否则画布还是 0×0，图表初始化会静默失败）
+      setTimeout(function () {
+        document.dispatchEvent(new Event('DOMContentLoaded', { bubbles: true }));
+        window.dispatchEvent(new Event('load'));
+      }, 100);
       PTOC.refresh();
       if (cb) cb();
     };
