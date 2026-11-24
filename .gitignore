@@ -6,3 +6,8 @@ Thumbs.db
 # 本地预览 / 部署暂存
 .wrangler/
 deploy/
+
+# 隧道日志（运行期产物）
+tools/tunnel-run.log
+tools/tunnel-run.log.err
+

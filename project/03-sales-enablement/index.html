@@ -78,12 +78,19 @@
     </nav>
   </header>
 
-
-    <section class="ppanel" id="panel-01" role="tabpanel" data-n="01" aria-labelledby="tab-01">
-<div class="pplaceholder"><p>「内容增长」的案例正文待补。<br>把内容放进 <code>src/projects/01-*.html</code> 即可自动出现在这里。</p></div>
-    </section>
-
-    <section class="ppanel" id="panel-02" role="tabpanel" data-n="02" aria-labelledby="tab-02">
+  <div class="ptoc" id="ptoc" hidden>
+    <button class="ptoc__btn" type="button" aria-label="文章目录" aria-expanded="false" aria-controls="ptocSheet">
+      <span class="ptoc__num">&sect;1</span><span class="ptoc__name"></span>
+      <svg class="ptoc__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="ptoc-mask" id="ptocMask" hidden></div>
+  <div class="ptoc-sheet" id="ptocSheet" role="dialog" aria-modal="true" aria-label="本文目录" hidden>
+    <div class="ptoc-sheet__bar"></div>
+    <p class="ptoc-sheet__title">本文目录</p>
+    <ol class="ptoc-list"></ol>
+  </div>
+  <section class="ppanel is-on" id="panel-03" role="tabpanel" data-n="03" data-slug="03-sales-enablement" aria-labelledby="tab-03">
 <main class="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden print-shadow-none transition-all" id="documentWrapper">
     
     <!-- 1. Header Banner -->
@@ -101,299 +108,330 @@
       </div>
 
       <span class="text-xs uppercase tracking-widest text-brand-limeAccent/90 font-semibold mb-2 z-10">
-        B2B Biotech Global Campaign · 2025.08 – 2025.12
+        Sales Enablement &amp; Product Onboarding · 2024.10 – 2025.06
       </span>
       <h1 class="text-3xl sm:text-5xl font-normal font-canva-serif tracking-tight text-brand-limeLight drop-shadow-sm mb-3 z-10 leading-tight">
-        From Webinar to <span class="italic font-normal">Omnichannel Growth</span>
+        Trust &amp; Onboarding, <span class="italic font-normal">After the Click</span>
       </h1>
       <p class="text-sm sm:text-base text-white/95 max-w-2xl mb-6 z-10 font-normal">
-        阿尔茨海默病（AD）小鼠模型海外整合营销：用视频拆解与视觉转译撬动全渠道转化
+        转化之后：用动物房实景 SOP 打消海外客户疑虑，用场景内嵌视频教程降低科研平台门槛
       </p>
 
       <!-- 角色标签 -->
       <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-brand-limeLight px-5 py-2 rounded-full shadow-sm z-10">
         <span class="text-xs sm:text-sm font-semibold text-brand-forest tracking-wide">
-          Role: 视频内容制作 · 长短切片拆解 · 投流素材优化 · 社媒视觉设计 (Faye Cai)
-        </span>
+          Role: 销售需求对接 · 实景内容策划 · 产品教学视频 · 场景化嵌入</span>
       </div>
     </header>
 
     <!-- 正文内容区 -->
     <div class="p-6 sm:p-12 space-y-10">
 
-      <!-- 核心战绩速览条 (4 Cards) -->
-      <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-        <div class="bg-brand-limeLight/60 border border-brand-limeAccent rounded-xl p-4 text-center">
-          <div class="text-2xl sm:text-3xl font-bold text-brand-forest">141万+</div>
-          <div class="text-xs text-slate-600 mt-1 font-medium">YouTube 系列广告曝光</div>
+      <!-- 核心亮点速览条 (2-Column Dual-Track Highlights) -->
+      <section aria-label="双轨核心亮点" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-[#ECFDD0]/65 border border-[#DBF8AA] rounded-2xl px-5 py-4 flex items-center gap-4">
+          <div class="text-2xl sm:text-3xl font-bold text-[#25965D] shrink-0">16,600</div>
+          <div class="border-l border-[#25965D]/20 pl-4">
+            <div class="text-xs sm:text-sm font-bold text-slate-900">动物房 SOP 单条最高自然播放</div>
+            <div class="text-xs text-slate-600 mt-0.5">Biweekly Deep Clean · 兼顾销售背书与公域曝光</div>
+          </div>
         </div>
-        <div class="bg-brand-limeLight/60 border border-brand-limeAccent rounded-xl p-4 text-center">
-          <div class="text-2xl sm:text-3xl font-bold text-brand-plum">$0.03</div>
-          <div class="text-xs text-slate-600 mt-1 font-medium">YouTube 平均单次点击 (CPC)</div>
-        </div>
-        <div class="bg-brand-limeLight/60 border border-brand-limeAccent rounded-xl p-4 text-center">
-          <div class="text-2xl sm:text-3xl font-bold text-brand-forest">1.55万</div>
-          <div class="text-xs text-slate-600 mt-1 font-medium">官网神经专题页单周流量</div>
-        </div>
-        <div class="bg-brand-limeLight/60 border border-brand-limeAccent rounded-xl p-4 text-center">
-          <div class="text-2xl sm:text-3xl font-bold text-brand-plum">+100%</div>
-          <div class="text-xs text-slate-600 mt-1 font-medium">SfN 展会线索同比翻倍 (142条)</div>
+        <div class="bg-[#f7ebf8]/75 border border-[#ECA0F6]/50 rounded-2xl px-5 py-4 flex items-center gap-4">
+          <div class="text-2xl sm:text-3xl font-bold text-[#711079] shrink-0">34.8%</div>
+          <div class="border-l border-[#711079]/20 pl-4">
+            <div class="text-xs sm:text-sm font-bold text-slate-900">RDDC 教程最高平均观看比例</div>
+            <div class="text-xs text-slate-600 mt-0.5">Mutation Direct 34.79% · 预测工具 CTR 5.22%</div>
+          </div>
         </div>
       </section>
+      
 
-      <!-- 01. Context & My Entry Point -->
+      <!-- 01. Context & My Judgment -->
       <section class="space-y-3">
-<h2 class="js-sec text-2xl sm:text-3xl font-canva-serif text-brand-plum font-normal" id="sec-context">01. Context &amp; My Entry Point <span class="text-lg sm:text-xl font-sans text-slate-500 font-normal">/ 项目背景与我的切入点</span></h2>
+        <h2 class="text-2xl sm:text-3xl font-canva-serif text-brand-plum font-normal js-sec" id="sec-sales-enablement-01">
+          01. Context &amp; My Judgment <span class="text-lg sm:text-xl font-sans text-slate-500 font-normal">/ 业务卡点与内容路线判断</span>
+        </h2>
         <p class="text-sm sm:text-base leading-relaxed text-slate-700">
-          2025 年下半年，赛业生物（Cyagen）国际市场部围绕阿尔茨海默病（hTau）小鼠模型与神经 CRO 服务展开海外推广，核心目标是从过往偏重高校（EDU）的科研受众，进一步向制药企业客户（COM）破圈，并为 11 月的美国神经科学年会（SfN 2025）提前蓄水。
+          这两个内容项目都源自业务一线的真实需求：一是海外销售团队反馈，部分欧美药企与高校客户在签约前对国内动物房的<strong>生物安全标准与洁净度</strong>存在顾虑——这是成单“临门一脚”的信任问题；二是赛业生物与清华珠三角研究院共建了免费 AI 科研工具平台 <strong>RDDC（罕见病数据中心，国内首个对外公开、永久免费的罕见病研究数据库）</strong>，将基因编辑与疾病模型积累延伸至生信分析服务，平台功能专业前沿，但新用户初次上手存在操作门槛。
         </p>
         <div class="bg-amber-50/70 border-l-4 border-brand-forest p-4 rounded-r-lg text-sm sm:text-base text-slate-700 leading-relaxed">
-          <strong class="text-slate-900">我解决的内容痛点：</strong> 过去海外部门办完一场学术 Webinar 往往就结束了，高价值科研内容缺乏二次传播；同时基因模型机制晦涩，单纯发文字帖难以在信息流中留住人。我的核心任务是<strong>建立一套“视频+视觉”资产库，通过梯度剪辑与动态可视化降低理解门槛，配合 LinkedIn、YouTube、官网和 EDM 的节奏做持续触达</strong>。
-        </div>
+          <strong class="text-slate-900">我解决的痛点：</strong> 内容的价值不止于在公域被看到，更在于被业务环节真正“用起来”。这两类内容均不以泛流量为单一目标，因此我确立了两条务实路线：<div><strong>① 信任侧“实景透明化”</strong>——把抽象的 AAALAC 国际认证与 SPF 级管理拆解为可验证的实景 SOP 画面，替客户打消疑虑；</div><div><strong>② 产品侧“场景内嵌演示”</strong>——把操作教学直接嵌入官网产品教程专区，提供直观清楚的演示。
+        </div></div>
       </section>
 
-      <!-- 02. Video Atomization -->
-      <section class="space-y-3">
+      <!-- 02. Dual-Track Asset Matrix -->
+      <section class="space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-<h2 class="js-sec text-2xl sm:text-3xl font-canva-serif text-brand-plum font-normal" id="sec-video">02. Video Atomization <span class="text-lg sm:text-xl font-sans text-slate-500 font-normal">/ “一鱼多吃”的视频母体拆解</span></h2>
-          <span class="text-xs text-slate-400">点击右侧链接可直达 /work 单品页</span>
-        </div>
-        <p class="text-sm sm:text-base leading-relaxed text-slate-700">
-          科研人员很难在初次接触时就花一小时看完整场讲座。我将 8 月底上线的 52 分钟学术报告作为“母素材”，根据不同平台用户的注意力时长与转化场景，拆解出四个不同颗粒度的视频形态：
-        </p>
-
-        <div class="rounded-lg border border-slate-200 overflow-hidden shadow-sm bg-white">
-          <!-- Table Header -->
-          <div class="grid grid-cols-1 md:grid-cols-12 bg-brand-limeAccent text-slate-900 border-b border-slate-200 font-bold text-sm">
-            <div class="px-4 py-3 md:col-span-3 md:border-r border-slate-200 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-brand-forest shrink-0"></span>
-              <span>视频形态与时长</span>
-            </div>
-            <div class="px-4 py-3 md:col-span-6 md:border-r border-slate-200">
-              <span>内容策略与分发场景</span>
-            </div>
-            <div class="px-4 py-3 md:col-span-3">
-              <span>成片资产直达</span>
-            </div>
-          </div>
-
-          <!-- Row 1 -->
-          <div class="grid grid-cols-1 md:grid-cols-12 border-b border-slate-200 text-sm text-slate-700 hover:bg-slate-50/60 transition items-center">
-            <div class="p-4 md:col-span-3 md:border-r border-slate-200 font-semibold text-slate-800">
-              完整版讲座母体 (51:59)
-            </div>
-            <div class="p-4 md:col-span-6 md:border-r border-slate-200 text-slate-600 leading-relaxed">
-              8.31 上线 <em>Cyagen Talk</em> 完整版，沉淀深度专业背书，作为后续所有切片与官网专题页的底层知识库。
-            </div>
-            <div class="p-4 md:col-span-3">
-              <a href="/work/cyagen-talk-full" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-forest bg-brand-limeLight hover:bg-brand-limeAccent px-3 py-1.5 rounded-full transition">
-                <span>观看完整成片</span>
-                <span>→</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Row 2 -->
-          <div class="grid grid-cols-1 md:grid-cols-12 border-b border-slate-200 text-sm text-slate-700 bg-slate-50/30 hover:bg-slate-50/60 transition items-center">
-            <div class="p-4 md:col-span-3 md:border-r border-slate-200 font-semibold text-slate-800">
-              中长精华切片 (11:47 / 9:39)
-            </div>
-            <div class="p-4 md:col-span-6 md:border-r border-slate-200 text-slate-600 leading-relaxed">
-              提炼核心实验验证数据与靶点机制，配合 9.16 第二轮邮件（EDM）与 LinkedIn 推送，唤醒没时间看全片的意向客户。
-            </div>
-            <div class="p-4 md:col-span-3 flex flex-wrap gap-1.5">
-              <a href="/work/cyagen-talk-highlight-11m" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-forest bg-brand-limeLight hover:bg-brand-limeAccent px-2.5 py-1 rounded-full transition">
-                <span>11m 版 →</span>
-              </a>
-              <a href="/work/cyagen-talk-highlight-9m" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-forest bg-brand-limeLight hover:bg-brand-limeAccent px-2.5 py-1 rounded-full transition">
-                <span>9m 版 →</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Row 3 -->
-          <div class="grid grid-cols-1 md:grid-cols-12 border-b border-slate-200 text-sm text-slate-700 hover:bg-slate-50/60 transition items-center">
-            <div class="p-4 md:col-span-3 md:border-r border-slate-200 font-semibold text-slate-800">
-              痛点钩子短片 (2:37)
-            </div>
-            <div class="p-4 md:col-span-6 md:border-r border-slate-200 text-slate-600 leading-relaxed">
-              直击科研痛点命名（<em>"Is Your Mouse Model Telling You Only HALF the Story?"</em>），快节奏剪辑，专攻社媒信息流抓眼球。
-            </div>
-            <div class="p-4 md:col-span-3">
-              <a href="/work/cyagen-talk-short-hook" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-forest bg-brand-limeLight hover:bg-brand-limeAccent px-3 py-1.5 rounded-full transition">
-                <span>观看短片切片</span>
-                <span>→</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Row 4 -->
-          <div class="grid grid-cols-1 md:grid-cols-12 text-sm text-slate-700 bg-slate-50/30 hover:bg-slate-50/60 transition items-center">
-            <div class="p-4 md:col-span-3 md:border-r border-slate-200 font-semibold text-slate-800">
-              AD 机制白板动画 (科普)
-            </div>
-            <div class="p-4 md:col-span-6 md:border-r border-slate-200 text-slate-600 leading-relaxed">
-              11.17 配合 SfN 展会期发布，用直观的动态图形替代晦涩的基因模型原理讲解，降低非细分领域受众的理解门槛。
-            </div>
-            <div class="p-4 md:col-span-3">
-              <a href="/work/ad-whiteboard-animation" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-plum bg-purple-100 hover:bg-purple-200 px-3 py-1.5 rounded-full transition">
-                <span>观看白板动画</span>
-                <span>→</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 03. Ads & Agile Visuals -->
-      <section class="space-y-3">
-<h2 class="js-sec text-2xl sm:text-3xl font-canva-serif text-brand-plum font-normal" id="sec-ads">03. Ads &amp; Agile Visuals <span class="text-lg sm:text-xl font-sans text-slate-500 font-normal">/ 用创作者思维优化投流与热点响应</span></h2>
-        <p class="text-sm sm:text-base leading-relaxed text-slate-700">
-          在执行过程中，我不仅关注成片美感，更关注物料在真实投放与留资场景下的转化效率：
-        </p>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
-          <!-- 卡片 1 -->
-          <div class="border border-slate-200 rounded-xl p-5 flex flex-col justify-between bg-white hover:border-brand-forest/50 transition">
-            <div class="space-y-2">
-              <span class="inline-block text-xs font-bold text-brand-forest bg-brand-limeLight px-2.5 py-0.5 rounded">YouTube 广告投流</span>
-              <h3 class="font-bold text-slate-900 text-base">痛点标题与前 5 秒钩子</h3>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                9.15–11.03 投放系列广告。放弃干巴巴的学术论文式标题，改用提问式科研痛点吸引点击，跑出 <strong>141 万展示、2.22 万互动</strong>，将平均点击成本（CPC）压至 <strong>$0.03</strong>。
-              </p>
-            </div>
-            <div class="pt-4 mt-4 border-t border-slate-100">
-              <a href="/work/cyagen-yt-ad-cut" class="text-xs font-semibold text-brand-forest hover:underline">查看主推广告素材 →</a>
-            </div>
-          </div>
-
-          <!-- 卡片 2 -->
-          <div class="border border-slate-200 rounded-xl p-5 flex flex-col justify-between bg-white hover:border-brand-forest/50 transition">
-            <div class="space-y-2">
-              <span class="inline-block text-xs font-bold text-brand-plum bg-purple-100 px-2.5 py-0.5 rounded">SfN 展会转化物料</span>
-              <h3 class="font-bold text-slate-900 text-base">专家背书海报与现场实拍</h3>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                配合 LinkedIn 展会广告（5 万展示，CPC $0.54）制作参会专家与核心模型预告图引导预约；展会首日现场团队与 Poster 讲解实拍帖自然点击率（CTR）达 <strong>25.76%</strong>。
-              </p>
-            </div>
-            <div class="pt-4 mt-4 border-t border-slate-100">
-              <a href="/work/sfn-2025-visuals" class="text-xs font-semibold text-brand-plum hover:underline">查看展会系列视觉 →</a>
-            </div>
-          </div>
-
-          <!-- 卡片 3 -->
-          <div class="border border-slate-200 rounded-xl p-5 flex flex-col justify-between bg-white hover:border-brand-forest/50 transition">
-            <div class="space-y-2">
-              <span class="inline-block text-xs font-bold text-brand-forest bg-brand-limeLight px-2.5 py-0.5 rounded">24h 热点视觉响应</span>
-              <h3 class="font-bold text-slate-900 text-base">“模糊版海报”留资钩子</h3>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                11.29 诺和诺德 AD 药物试验受挫新闻发布后，迅速配合团队产出行业观点图，并设计<strong>“模糊版科研海报引导下载完整版”</strong>视觉钩子，单条贴文自然 CTR 达 <strong>5.22%</strong>。
-              </p>
-            </div>
-            <div class="pt-4 mt-4 border-t border-slate-100">
-              <a href="/work/novo-news-poster-hook" class="text-xs font-semibold text-brand-forest hover:underline">查看热点社媒图 →</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 04. Business Impact -->
-      <section class="space-y-6">
-        <div class="space-y-1.5">
-<h2 class="js-sec text-2xl sm:text-3xl font-canva-serif text-brand-plum font-normal" id="sec-impact">04. Business Impact <span class="text-lg sm:text-xl font-sans text-slate-500 font-normal">/ 内容矩阵带动的真实业务增量</span></h2>
-          <p class="text-sm sm:text-base leading-relaxed text-slate-700">
-            多渠道视频与视觉资产集中上线后，不仅拉动了官网神经科学专题页的自然搜索与访问波峰，更在 11 月 SfN 展会现场及下半年销售管线中实现了线索量与转化率的双重跃升：
-          </p>
-        </div>
-
-        <!-- 顶部全宽图表：官网专题页流量爆发折线图 -->
-        <div class="pt-1 space-y-2">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 tracking-tight">
-                官网神经科学专题页周自然流量爆发趋势 (7月 – 9月)
-              </h3>
-              <span class="inline-block mt-1 text-xs font-medium text-brand-forest bg-brand-limeLight px-2.5 py-0.5 rounded-full">
-                Google Search Console / Analytics
-              </span>
-            </div>
-            <div class="flex items-center gap-4 text-xs text-slate-700">
-              <span class="flex items-center gap-1.5 font-medium">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#25965D] inline-block"></span>
-                /cro-services/neuroscience (Total 专题页)
-              </span>
-            </div>
-          </div>
-
-          <div class="chart-scroll w-full my-1">
-            <div class="chart-inner relative">
-              <canvas id="trafficChart"></canvas>
-            </div>
-          </div>
-          <p class="text-xs italic text-center w-full text-slate-500 pt-1">
-            8 月 17 日前页面自然访问接近 0；随 8 月底 Webinar 预热与 Cyagen Talk 视频上线，单周流量连续两周冲上 15,558 与 15,350 高位（悬停波峰可查看各子路径明细）。
-          </p>
-        </div>
-
-        <!-- 底部双栏组合图表 -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-slate-100 items-start">
+          <h2 class="text-2xl sm:text-3xl font-canva-serif text-brand-plum font-normal js-sec" id="sec-sales-enablement-02">
+            02. Asset Architecture <span class="text-lg sm:text-xl font-sans text-slate-500 font-normal">/ 视频成品</span></h2>
           
-          <!-- 左图：SfN 展会线索量与转化率对比 -->
-          <div class="flex flex-col w-full">
-            <h3 class="text-sm sm:text-base font-bold text-slate-900 tracking-tight mb-2">
-              SfN 展会线索量与转化率对比 (2024 vs 2025)
+        </div>
+
+        <!-- Track A: 走进动物房系列 -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-brand-forest"></span>
+              <span>A · 《动物房》系列</span>
             </h3>
-            <div class="flex flex-wrap items-center gap-4 mb-3 text-xs text-slate-700">
-              <span class="flex items-center gap-1.5 font-medium">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#25965D] inline-block"></span>活动线索总数
-              </span>
-              <span class="flex items-center gap-1.5 font-medium">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#DBF8AA] border border-slate-300 inline-block"></span>已转化线索数
-              </span>
-              <span class="flex items-center gap-1.5 font-medium">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#711079] inline-block"></span>线索转化率
-              </span>
-            </div>
-            <div class="w-full h-56 my-1 relative">
-              <canvas id="leadsChart"></canvas>
-            </div>
-            <p class="text-xs italic text-center w-full text-slate-500 pt-3">
-              活动线索总数从 71 条增至 142 条（+100%），已转化线索由 7 条跃升至 22 条，转化率提升至 15.49%。
-            </p>
+            
           </div>
 
-          <!-- 右图：阶段性 MQL / SQL 数量与转化率对比 -->
-          <div class="flex flex-col w-full">
-            <h3 class="text-sm sm:text-base font-bold text-slate-900 tracking-tight mb-2">
-              阶段性 MQL / SQL 数量与转化率对比
+          <div class="rounded-lg border border-slate-200 overflow-hidden shadow-sm bg-white">
+            <div class="grid grid-cols-1 md:grid-cols-12 bg-brand-limeAccent text-slate-900 border-b border-slate-200 font-bold text-xs sm:text-sm">
+              <div class="px-4 py-2.5 md:col-span-5 md:border-r border-slate-200">成片标题与真实数据</div>
+              <div class="px-4 py-2.5 md:col-span-5 md:border-r border-slate-200">回应的客户疑虑与业务角色</div>
+              <div class="px-4 py-2.5 md:col-span-2">作品库直达</div>
+            </div>
+
+            <!-- Facility Row 1 -->
+            <div class="grid grid-cols-1 md:grid-cols-12 border-b border-slate-200 text-xs sm:text-sm text-slate-700 hover:bg-slate-50/60 transition items-center">
+              <div class="p-3.5 md:col-span-5 md:border-r border-slate-200">
+                <div class="font-semibold text-slate-900">Biweekly Deep Clean（双周深度清洁）</div>
+                <div class="text-xs text-slate-500 mt-1">2025.03.11 · 时长 3:07 · <strong class="text-brand-forest">16,600 播放</strong></div>
+              </div>
+              <div class="p-3.5 md:col-span-5 md:border-r border-slate-200 text-slate-600 leading-relaxed">
+                展示全区域消杀与洁净维护规范，以 AAALAC 认证标准背书；系列破圈主力，兼顾公域品牌曝光。
+              </div>
+              <div class="p-3.5 md:col-span-2">
+                <a href="/work/animal-facility-biweekly-clean" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-forest bg-brand-limeLight hover:bg-brand-limeAccent px-2.5 py-1.5 rounded-full transition">
+                  <span>观看成片 →</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Facility Row 2 -->
+            <div class="grid grid-cols-1 md:grid-cols-12 border-b border-slate-200 text-xs sm:text-sm text-slate-700 bg-slate-50/30 hover:bg-slate-50/60 transition items-center">
+              <div class="p-3.5 md:col-span-5 md:border-r border-slate-200">
+                <div class="font-semibold text-slate-900">Fecal Sample Collection（粪便样本采集）</div>
+                <div class="text-xs text-slate-500 mt-1">2025.01.13 · 时长 2:25&nbsp;</div>
+              </div>
+              <div class="p-3.5 md:col-span-5 md:border-r border-slate-200 text-slate-600 leading-relaxed">
+                呈现无菌微生物组与病理检测取样细节，打消海外科研团队对样本防交叉污染的顾虑。
+              </div>
+              <div class="p-3.5 md:col-span-2">
+                <a href="/work/animal-facility-fecal-sampling" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-forest bg-brand-limeLight hover:bg-brand-limeAccent px-2.5 py-1.5 rounded-full transition">
+                  <span>观看成片 →</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Facility Row 3 -->
+            <div class="grid grid-cols-1 md:grid-cols-12 border-b border-slate-200 text-xs sm:text-sm text-slate-700 hover:bg-slate-50/60 transition items-center">
+              <div class="p-3.5 md:col-span-5 md:border-r border-slate-200">
+                <div class="font-semibold text-slate-900">PPE Gowning Steps（无菌屏障 PPE 穿戴）</div>
+                <div class="text-xs text-slate-500 mt-1">2025.01.07 · 时长 2:57&nbsp;</div>
+              </div>
+              <div class="p-3.5 md:col-span-5 md:border-r border-slate-200 text-slate-600 leading-relaxed">
+                完整记录进入 SPF 屏障设施前的人员更衣与风淋标准，直面客户最关心的生物安全准入机制。
+              </div>
+              <div class="p-3.5 md:col-span-2">
+                <a href="/work/animal-facility-ppe-gowning" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-forest bg-brand-limeLight hover:bg-brand-limeAccent px-2.5 py-1.5 rounded-full transition">
+                  <span>观看成片 →</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Facility Row 4 -->
+            <div class="grid grid-cols-1 md:grid-cols-12 border-b border-slate-200 text-xs sm:text-sm text-slate-700 bg-slate-50/30 hover:bg-slate-50/60 transition items-center">
+              <div class="p-3.5 md:col-span-5 md:border-r border-slate-200">
+                <div class="font-semibold text-slate-900">Smart Cage System（智能笼位分离管理）</div>
+                <div class="text-xs text-slate-500 mt-1">2024.10.24 · 时长 1:33&nbsp;</div>
+              </div>
+              <div class="p-3.5 md:col-span-5 md:border-r border-slate-200 text-slate-600 leading-relaxed">
+                展示数字化品系追踪与笼位独立管理系统，消除客户对复杂基因型繁育混淆的担忧。
+              </div>
+              <div class="p-3.5 md:col-span-2">
+                <a href="/work/animal-facility-smart-cage-system" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-forest bg-brand-limeLight hover:bg-brand-limeAccent px-2.5 py-1.5 rounded-full transition">
+                  <span>观看成片 →</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Facility Row 5 -->
+            <div class="grid grid-cols-1 md:grid-cols-12 border-b border-slate-200 text-xs sm:text-sm text-slate-700 hover:bg-slate-50/60 transition items-center">
+              <div class="p-3.5 md:col-span-5 md:border-r border-slate-200">
+                <div class="font-semibold text-slate-900">Sperm Thawing Process（冻存精子复苏演示）</div>
+                <div class="text-xs text-slate-500 mt-1">2025.02.25 · 时长 4:05&nbsp;</div>
+              </div>
+              <div class="p-3.5 md:col-span-5 md:border-r border-slate-200 text-slate-600 leading-relaxed">
+                配合 16,000+ KO/cKO 精子库业务线，透明化呈现冻存管复苏与 IVF 操作精度，增强交付信心。
+              </div>
+              <div class="p-3.5 md:col-span-2">
+                <a href="/work/animal-facility-sperm-thawing" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-forest bg-brand-limeLight hover:bg-brand-limeAccent px-2.5 py-1.5 rounded-full transition">
+                  <span>观看成片 →</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Facility Row 6 -->
+            <div class="grid grid-cols-1 md:grid-cols-12 text-xs sm:text-sm text-slate-700 bg-slate-50/30 hover:bg-slate-50/60 transition items-center">
+              <div class="p-3.5 md:col-span-5 md:border-r border-slate-200">
+                <div class="font-semibold text-slate-900">Mice Packaging &amp; Shipping（活体包装发货）</div>
+                <div class="text-xs text-slate-500 mt-1">2024.12.17 · 时长 3:54&nbsp;</div>
+              </div>
+              <div class="p-3.5 md:col-span-5 md:border-r border-slate-200 text-slate-600 leading-relaxed">
+                展示过滤箱封装、动物福利保障与跨境合规发运流程，补齐“出厂到实验室”的信任。
+              </div>
+              <div class="p-3.5 md:col-span-2">
+                <a href="/work/animal-facility-mice-shipping" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-forest bg-brand-limeLight hover:bg-brand-limeAccent px-2.5 py-1.5 rounded-full transition">
+                  <span>观看成片 →</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Track B: RDDC 产品教育与功能演示 -->
+        <div class="space-y-2 pt-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-brand-plum"></span>
+              <span>B · RDDC 平台功能宣传与 AI 工具教学</span>
             </h3>
-            <div class="flex flex-wrap items-center gap-4 mb-3 text-xs text-slate-700">
-              <span class="flex items-center gap-1.5 font-medium">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#ECA0F6] inline-block"></span>MQL
-              </span>
-              <span class="flex items-center gap-1.5 font-medium">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#25965D] inline-block"></span>SQL
-              </span>
-              <span class="flex items-center gap-1.5 font-medium">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#711079] inline-block"></span>SQL 转化率
-              </span>
-            </div>
-            <div class="w-full h-56 my-1 relative">
-              <canvas id="mqlSqlChart"></canvas>
-            </div>
-            <p class="text-xs italic text-center w-full text-slate-500 pt-3">
-              2025 下半年全渠道内容上线后，SQL 转化效率显著高于 2024 年基准（26.09%），累计沉淀 10 个企业客户 SQL。
-            </p>
+            
           </div>
 
+          <div class="rounded-lg border border-slate-200 overflow-hidden shadow-sm bg-white">
+            <div class="grid grid-cols-1 md:grid-cols-12 bg-purple-100/80 text-slate-900 border-b border-slate-200 font-bold text-xs sm:text-sm">
+              <div class="px-4 py-2.5 md:col-span-5 md:border-r border-slate-200">视频模块与真实数据</div>
+              <div class="px-4 py-2.5 md:col-span-5 md:border-r border-slate-200">覆盖的科研路径与教学重点</div>
+              <div class="px-4 py-2.5 md:col-span-2">作品库直达</div>
+            </div>
+
+            <!-- RDDC Row 1 -->
+            <div class="grid grid-cols-1 md:grid-cols-12 border-b border-slate-200 text-xs sm:text-sm text-slate-700 hover:bg-slate-50/60 transition items-center">
+              <div class="p-3.5 md:col-span-5 md:border-r border-slate-200">
+                <div class="font-semibold text-slate-900">RDDC 平台宣传片</div>
+                <div class="text-xs text-slate-500 mt-1">2025.04.17 · 时长 3:37&nbsp;</div>
+              </div>
+              <div class="p-3.5 md:col-span-5 md:border-r border-slate-200 text-slate-600 leading-relaxed">
+                建立“罕见病权威数据库 + 免费 AI 生信预测 + 小鼠模型衔接”整体概念，结合 AE 动效制作，引导科研用户注册探索。
+              </div>
+              <div class="p-3.5 md:col-span-2">
+                <a href="/work/rare-disease-data-center-rddc" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-plum bg-purple-100 hover:bg-purple-200 px-2.5 py-1.5 rounded-full transition">
+                  <span>观看演示 →</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- RDDC Row 2 -->
+            <div class="grid grid-cols-1 md:grid-cols-12 border-b border-slate-200 text-xs sm:text-sm text-slate-700 bg-slate-50/30 hover:bg-slate-50/60 transition items-center">
+              <div class="p-3.5 md:col-span-5 md:border-r border-slate-200">
+                <div class="font-semibold text-slate-900">Pathogenicity Predictor（AI 致病性预测）</div>
+                <div class="text-xs text-slate-500 mt-1">2025.04.18 · 时长 3:05 · <strong class="text-brand-plum">CTR 5.22%</strong> · 平均观看 32.7%</div>
+              </div>
+              <div class="p-3.5 md:col-span-5 md:border-r border-slate-200 text-slate-600 leading-relaxed">演示如何在数秒内评估基因突变致病风险，为系列点击最高单集。
+              </div>
+              <div class="p-3.5 md:col-span-2">
+                <a href="/work/rddc-ai-genetic-disease-risk" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-plum bg-purple-100 hover:bg-purple-200 px-2.5 py-1.5 rounded-full transition">
+                  <span>观看教程 →</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- RDDC Row 3 -->
+            <div class="grid grid-cols-1 md:grid-cols-12 border-b border-slate-200 text-xs sm:text-sm text-slate-700 hover:bg-slate-50/60 transition items-center">
+              <div class="p-3.5 md:col-span-5 md:border-r border-slate-200">
+                <div class="font-semibold text-slate-900">RNA Splicer AI（RNA 剪接突变预测）</div>
+                <div class="text-xs text-slate-500 mt-1">2025.05.19 · 时长 2:56&nbsp;</div>
+              </div>
+              <div class="p-3.5 md:col-span-5 md:border-r border-slate-200 text-slate-600 leading-relaxed">
+                分步演示人/鼠/大鼠基因剪接位点突变效应预测，拆解输出图谱与剪接模式判读逻辑。
+              </div>
+              <div class="p-3.5 md:col-span-2">
+                <a href="/work/rddc-rna-splicer-ai-tutorial" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-plum bg-purple-100 hover:bg-purple-200 px-2.5 py-1.5 rounded-full transition">
+                  <span>观看教程 →</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- RDDC Row 4 -->
+            <div class="grid grid-cols-1 md:grid-cols-12 border-b border-slate-200 text-xs sm:text-sm text-slate-700 bg-slate-50/30 hover:bg-slate-50/60 transition items-center">
+              <div class="p-3.5 md:col-span-5 md:border-r border-slate-200">
+                <div class="font-semibold text-slate-900">Mutation Direct（基因突变检索与解读）</div>
+                <div class="text-xs text-slate-500 mt-1">2025.05.26 · 时长 3:24 · <strong class="text-brand-plum">平均观看 34.8%</strong> · CTR 3.55%</div>
+              </div>
+              <div class="p-3.5 md:col-span-5 md:border-r border-slate-200 text-slate-600 leading-relaxed">
+                解决新用户不知如何高效筛选临床与实验突变位点的问题，演示多维度检索与注释关联路径。
+              </div>
+              <div class="p-3.5 md:col-span-2">
+                <a href="/work/rddc-mutation-direct-tutorial" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-plum bg-purple-100 hover:bg-purple-200 px-2.5 py-1.5 rounded-full transition">
+                  <span>观看教程 →</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- RDDC Row 5 -->
+            <div class="grid grid-cols-1 md:grid-cols-12 text-xs sm:text-sm text-slate-700 hover:bg-slate-50/60 transition items-center">
+              <div class="p-3.5 md:col-span-5 md:border-r border-slate-200">
+                <div class="font-semibold text-slate-900">Sequence Tools（序列比对与可视化工具）</div>
+                <div class="text-xs text-slate-500 mt-1">2025.05.20 · 时长 2:50&nbsp;</div>
+              </div>
+              <div class="p-3.5 md:col-span-5 md:border-r border-slate-200 text-slate-600 leading-relaxed">
+                演示在线序列比对、浏览与特征标注操作，补齐“数据查询 → 序列可视化 → 模型设计”闭环。
+              </div>
+              <div class="p-3.5 md:col-span-2">
+                <a href="/work/rddc-sequence-tools-tutorial" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-plum bg-purple-100 hover:bg-purple-200 px-2.5 py-1.5 rounded-full transition">
+                  <span>观看教程 →</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          
         </div>
       </section>
+
+      <!-- 03. Key Actions & Product Integration -->
+      <section class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-canva-serif text-brand-plum font-normal js-sec" id="sec-sales-enablement-03">
+          03. Key Actions <span class="text-lg sm:text-xl font-sans text-slate-500 font-normal">/ 业务场景落地</span></h2>
+
+        <div class="rounded-lg border border-slate-200 overflow-hidden shadow-sm bg-white"><div class="grid grid-cols-1 md:grid-cols-12 bg-brand-limeAccent text-slate-900 border-b border-slate-200 font-bold text-xs sm:text-sm"><div class="px-4 py-2.5 md:col-span-2 md:border-r border-slate-200">业务定位</div><div class="px-4 py-2.5 md:col-span-3 md:border-r border-slate-200">策略动作</div><div class="px-4 py-2.5 md:col-span-5 md:border-r border-slate-200">具体落地</div><div class="px-4 py-2.5 md:col-span-2">输出</div></div><div class="grid grid-cols-1 md:grid-cols-12 border-b border-slate-200 text-xs sm:text-sm text-slate-700 hover:bg-slate-50/60 transition items-center"><div class="p-3.5 md:col-span-2 md:border-r border-slate-200"><span class="text-xs text-slate-700 font-normal">需求定选题</span></div><div class="p-3.5 md:col-span-3 md:border-r border-slate-200"><div class="font-bold text-slate-900 text-sm">把“认证条款”拍成实景 SOP</div></div><div class="p-3.5 md:col-span-5 md:border-r border-slate-200 text-slate-600 leading-relaxed">主动收集海外销售常被问到的生物安全顾虑，将枯燥的质控文件拆解为 <strong>“清洁 → 防护 → 采样/复苏 → 笼位管理 → 包装发货”</strong> 实拍节点，为销售在邮件跟进时有现成的视频证据。</div><div class="p-3.5 md:col-span-2 text-xs text-slate-600 font-medium">英文配音实拍短片</div></div><div class="grid grid-cols-1 md:grid-cols-12 border-b border-slate-200 text-xs sm:text-sm text-slate-700 bg-slate-50/30 hover:bg-slate-50/60 transition items-center"><div class="p-3.5 md:col-span-2 md:border-r border-slate-200"><span class="text-xs text-slate-700 font-normal">轻量化视听教程</span></div><div class="p-3.5 md:col-span-3 md:border-r border-slate-200"><div class="font-bold text-slate-900 text-sm">RDDC 工具链使用教程</div></div><div class="p-3.5 md:col-span-5 md:border-r border-slate-200 text-slate-600 leading-relaxed">针对科研工具界面参数密集的特点，采用 <strong>“核心场景痛点引入 + 界面局部放大引导 + 动态原理示意 + 结果解读”</strong> 结构，提高用户工具初次使用率。</div><div class="p-3.5 md:col-span-2 text-xs text-slate-600 font-medium">1 个宣传片 + 4 个实操 Tutorial</div></div><div class="grid grid-cols-1 md:grid-cols-12 text-xs sm:text-sm text-slate-700 hover:bg-slate-50/60 transition items-center"><div class="p-3.5 md:col-span-2 md:border-r border-slate-200"><span class="text-xs text-slate-700 font-normal">产品内需求嵌入</span></div><div class="p-3.5 md:col-span-3 md:border-r border-slate-200"><div class="font-bold text-slate-900 text-sm">落地官网 Tutorials 专区</div></div><div class="p-3.5 md:col-span-5 md:border-r border-slate-200 text-slate-600 leading-relaxed">嵌入 RDDC 官网教程页（<code class="text-xs bg-slate-100 px-1 py-0.5 rounded text-brand-plum">rddc.tsinghua-gd.org/tutorials</code>），与工具入口紧邻，支撑用户自助完成“查询—分析—选型”。</div><div class="p-3.5 md:col-span-2 text-xs text-slate-600 font-medium">RDDC 官网 Tutorials 页面内嵌播放</div></div></div>
+
+        <!-- 官网 Tutorials 页面内嵌展示（日间版浏览器外壳） -->
+        <div class="pt-3">
+          <div class="rounded-2xl border border-slate-200 bg-white shadow-lg flex flex-col overflow-hidden">
+            <!-- Light-Mode Browser Chrome / URL Bar -->
+            <div class="bg-slate-100 border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-3 select-none">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-rose-400 inline-block"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>
+              </div>
+              <div class="flex-1 max-w-xl mx-auto bg-white rounded-lg border border-slate-200 px-3 py-1.5 flex items-center justify-between text-xs text-slate-600 font-mono shadow-xs">
+                <div class="flex items-center gap-2 truncate">
+                  <svg class="w-3.5 h-3.5 text-brand-forest shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                  <span class="truncate select-all text-slate-700 tracking-tight">https://rddc.tsinghua-gd.org/tutorials</span>
+                </div>
+                <a href="https://rddc.tsinghua-gd.org/tutorials" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-brand-forest transition p-0.5 shrink-0" title="在新窗口中打开">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+              </div>
+              <div class="hidden sm:block w-12 shrink-0"></div>
+            </div>
+
+            <!-- Real Webpage Iframe Viewport -->
+            <div class="w-full bg-white">
+              <iframe
+                src="https://rddc.tsinghua-gd.org/tutorials"
+                title="RDDC Tutorials 官网教程专区"
+                class="w-full h-[520px] sm:h-[600px] border-0 bg-white"
+                loading="lazy"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. Channel Data & Insights -->
+      
 
       <!-- 05. Takeaways -->
       <section class="space-y-2">
-<h2 class="js-sec text-2xl sm:text-3xl font-canva-serif text-brand-plum font-normal" id="sec-takeaways">05. Takeaways <span class="text-lg sm:text-xl font-sans text-slate-500 font-normal">/ 我的项目复盘</span></h2>
-        <p class="text-sm sm:text-base leading-relaxed text-slate-700">
-          这次全周期战役让我深刻体会到，B2B 科研出海的视频与设计绝不是孤立的“美化工作”——当创作者理解了前后端的流量漏斗（从 YouTube 泛曝光拉新，到 LinkedIn 精准触达，再到展会现场留资），每一条切片的时长选择、每一个封面的痛点提问、每一张海报的留资引导，都能直接转化为可量化的业务增长。
+        <h2 class="text-2xl sm:text-3xl font-canva-serif text-brand-plum font-normal js-sec" id="sec-sales-enablement-04">04. Takeaways <span class="text-lg sm:text-xl font-sans text-slate-500 font-normal">/ 复盘</span></h2>
+        <p class="text-sm sm:text-base leading-relaxed text-slate-700">高客单价的模型定制服务与高专业度的科研数据平台，往往只需要在客户产生疑虑（“动物房生物安全可靠吗？”）或操作卡壳（“这个突变预测工具怎么用？”）的那个具体瞬间。只要销售能把它定向发给犹豫中的意向客户，或科研人员通过 tutorial 在产品上能够顺畅使用，它的业务价值就达成了。
         </p>
       </section>
 
@@ -402,11 +440,10 @@
     <!-- Footer Banner -->
     <footer class="relative bg-brand-forest text-white py-10 px-6 sm:px-12 flex flex-col items-center justify-center text-center overflow-hidden">
       <p class="text-xl sm:text-2xl font-canva-serif text-brand-limeLight max-w-xl leading-snug mb-5 z-10">
-        Explore more <span class="italic font-normal">video cuts</span> &amp; <span class="italic font-normal">visual assets</span> in the archive.
+        Explore more <span class="italic font-normal">facility SOPs</span> &amp; <span class="italic font-normal">product tutorials</span> in the archive.
       </p>
       <div class="flex flex-wrap items-center justify-center gap-3 z-10">
-        <a href="/work" class="bg-brand-limeLight hover:bg-white text-brand-forest font-bold text-xs sm:text-sm px-5 py-2 rounded-full shadow-sm transition">
-          浏览全部媒体作品库 (/work) →
+        <a href="/work?topic=Facility+%26+SOP" class="bg-brand-limeLight hover:bg-white text-brand-forest font-bold text-xs sm:text-sm px-5 py-2 rounded-full shadow-sm transition">动物房 SOP 作品库 →
         </a>
         <a href="/projects" class="bg-brand-forestDark/80 hover:bg-brand-forestDark text-brand-limeLight border border-brand-limeAccent/40 font-semibold text-xs sm:text-sm px-5 py-2 rounded-full transition">
           返回项目列表 (/projects)
@@ -423,7 +460,6 @@
           return;
         }
 
-        // 浅色磨砂卡片悬停提示框配置
         const frostedTooltip = {
           backgroundColor: 'rgba(255, 255, 255, 0.96)',
           titleColor: '#111827',
@@ -439,14 +475,13 @@
           bodyFont: { family: '"Plus Jakarta Sans", "Noto Sans SC", sans-serif', size: 12, weight: '500' }
         };
 
-        // 辅助绘制带清晰白色描边的折线图百分比标签
         function drawStrokedText(ctx, text, x, y, fillColor) {
           ctx.save();
-          ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+          ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'bottom';
           ctx.lineJoin = 'round';
-          ctx.lineWidth = 4;
+          ctx.lineWidth = 3.5;
           ctx.strokeStyle = '#ffffff';
           ctx.strokeText(text, x, y);
           ctx.fillStyle = fillColor;
@@ -454,113 +489,75 @@
           ctx.restore();
         }
 
-        // ==========================================
-        // 1. 顶部全宽图表：官网专题页流量爆发折线图
-        // ==========================================
-        const trafficEl = document.getElementById('trafficChart');
-        if (trafficEl) {
-          const trafficPeakPlugin = {
-            id: 'trafficPeakPlugin',
+        // 1. 顶部全宽图表：11 支资产时间轴与播放量分布 (Log Scale)
+        const timelineEl = document.getElementById('timelineChart');
+        if (timelineEl) {
+          const timelineData = [
+            { date: '24.10.24', title: 'Mice Cage Separation & Smart System', track: 'Facility', views: 126, dur: '1:33' },
+            { date: '24.12.17', title: 'Mice Cage Packaging & Shipping', track: 'Facility', views: 111, dur: '3:54' },
+            { date: '25.01.07', title: 'PPE Gowning Steps for Sterile Access', track: 'Facility', views: 296, dur: '2:57' },
+            { date: '25.01.13', title: 'Fecal Sample Collection Process', track: 'Facility', views: 476, dur: '2:25' },
+            { date: '25.02.25', title: 'Sperm Thawing Process', track: 'Facility', views: 116, dur: '4:05' },
+            { date: '25.03.11', title: 'Biweekly Deep Clean (AAALAC)', track: 'Facility', views: 16600, dur: '3:07' },
+            { date: '25.04.17', title: 'RDDC Platform Overview', track: 'RDDC', views: 38, dur: '3:37' },
+            { date: '25.04.18', title: 'RDDC: Pathogenicity Predictor AI', track: 'RDDC', views: 204, dur: '3:05' },
+            { date: '25.05.19', title: 'RDDC: RNA Splicer AI Tutorial', track: 'RDDC', views: 145, dur: '2:56' },
+            { date: '25.05.20', title: 'RDDC: Sequence Tools Tutorial', track: 'RDDC', views: 50, dur: '2:50' },
+            { date: '25.05.26', title: 'RDDC: Mutation Direct Tutorial', track: 'RDDC', views: 90, dur: '3:24' }
+          ];
+
+          const timelineLabelPlugin = {
+            id: 'timelineLabelPlugin',
             afterDatasetsDraw(chart) {
-              const { ctx, chartArea } = chart;
+              const { ctx } = chart;
               const meta = chart.getDatasetMeta(0);
-              if (!meta || !meta.data) return;
-
-              const annotations = {
-                7: { note: 'Webinar 预热引流', val: '15,558', dx: -12 },
-                8: { note: 'Cyagen Talk 上线', val: '15,350', dx: 14 }
-              };
-
-              Object.keys(annotations).forEach((key) => {
-                const idx = Number(key);
-                const pt = meta.data[idx];
-                if (!pt) return;
-                const { note, val, dx } = annotations[idx];
-                const xPos = pt.x + dx;
-
-                // 垂直虚线辅助引导
-                ctx.save();
-                ctx.beginPath();
-                ctx.setLineDash([4, 4]);
-                ctx.strokeStyle = 'rgba(113, 16, 121, 0.35)';
-                ctx.lineWidth = 1.2;
-                ctx.moveTo(pt.x, chartArea.top + 8);
-                ctx.lineTo(pt.x, chartArea.bottom);
-                ctx.stroke();
-                ctx.restore();
-
-                // 节点中文说明
-                ctx.save();
-                ctx.font = '600 10px "Plus Jakarta Sans", "Noto Sans SC", sans-serif';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'bottom';
-                ctx.lineJoin = 'round';
-                ctx.lineWidth = 3;
-                ctx.strokeStyle = '#ffffff';
-                ctx.strokeText(note, xPos, pt.y - 24);
-                ctx.fillStyle = '#25965D';
-                ctx.fillText(note, xPos, pt.y - 24);
-                ctx.restore();
-
-                // 峰值数字
-                drawStrokedText(ctx, val, xPos, pt.y - 9, '#711079');
+              meta.data.forEach((bar, i) => {
+                const item = timelineData[i];
+                const label = item.views >= 1000 ? '16,600' : String(item.views);
+                const color = item.track === 'Facility' ? '#25965D' : '#711079';
+                drawStrokedText(ctx, label, bar.x, bar.y - 5, color);
               });
             }
           };
 
-          const trafficChart = new Chart(trafficEl, {
-            type: 'line',
+          new Chart(timelineEl, {
+            type: 'bar',
             data: {
-              labels: [
-                '06 Jul', '13 Jul', '20 Jul', '27 Jul',
-                '03 Aug', '10 Aug', '17 Aug', '24 Aug',
-                '31 Aug', '07 Sept', '14 Sept', '21 Sept', '28 Sept'
-              ],
+              labels: timelineData.map(d => d.date),
               datasets: [
                 {
-                  label: '/cro-services/neuroscience (Total)',
-                  data: [15, 22, 18, 25, 30, 28, 45, 15558, 15350, 95, 110, 85, 90],
-                  borderColor: '#25965D',
-                  borderWidth: 3,
-                  tension: 0.15,
-                  fill: true,
-                  backgroundColor: (context) => {
-                    const { ctx, chartArea } = context.chart;
-                    if (!chartArea) return 'rgba(37, 150, 93, 0.12)';
-                    const gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-                    gradient.addColorStop(0, 'rgba(37, 150, 93, 0.22)');
-                    gradient.addColorStop(1, 'rgba(236, 253, 208, 0.02)');
-                    return gradient;
-                  },
-                  pointRadius: (ctx) => (ctx.dataIndex === 7 || ctx.dataIndex === 8 ? 5.5 : 0),
-                  pointHoverRadius: 6.5,
-                  pointBackgroundColor: '#711079',
-                  pointBorderColor: '#ffffff',
-                  pointBorderWidth: 2,
-                  pointStyle: 'circle'
+                  label: '自然播放量 (Views)',
+                  data: timelineData.map(d => d.views),
+                  backgroundColor: timelineData.map(d => d.track === 'Facility' ? '#25965D' : '#711079'),
+                  borderRadius: 6,
+                  barThickness: 28
                 }
               ]
             },
             options: {
               responsive: true,
               maintainAspectRatio: false,
-              interaction: { mode: 'index', intersect: false },
               scales: {
                 y: {
-                  beginAtZero: true,
-                  max: 21000,
+                  type: 'logarithmic',
+                  min: 10,
+                  max: 40000,
                   ticks: {
-                    stepSize: 5000,
                     font: { family: 'Plus Jakarta Sans', size: 11 },
                     color: '#6B7280',
-                    callback: (v) => (v === 0 ? '0' : `${v / 1000}k`)
+                    callback: (val) => {
+                      if ([10, 100, 1000, 10000].includes(val)) {
+                        return val >= 1000 ? `${val / 1000}k` : val;
+                      }
+                      return '';
+                    }
                   },
                   grid: { color: '#F1F5F9' },
                   border: { display: false }
                 },
                 x: {
                   ticks: {
-                    font: { family: 'Plus Jakarta Sans', size: 11 },
+                    font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' },
                     color: '#374151',
                     maxRotation: 0
                   },
@@ -574,333 +571,163 @@
                   ...frostedTooltip,
                   callbacks: {
                     title: (items) => {
-                      const idx = items[0].dataIndex;
-                      if (idx === 7) return '24 – 30 Aug (预热波峰)';
-                      if (idx === 8) return '31 Aug – 06 Sept (持续高位)';
-                      return `周起始日: ${items[0].label}`;
+                      const item = timelineData[items[0].dataIndex];
+                      return `${item.date} · ${item.title}`;
                     },
-                    label: (item) => ` Total 专题页总访问: ${item.raw.toLocaleString()} 次`,
-                    afterBody: (items) => {
-                      const idx = items[0].dataIndex;
-                      if (idx === 7) {
-                        return [
-                          '• /cro-services/neuroscience: 15,558',
-                          '• /alzheimers-disease: 0',
-                          '• /parkinsons-disease: 0'
-                        ];
-                      }
-                      if (idx === 8) {
-                        return [
-                          '• /cro-services/neuroscience: 15,247',
-                          '• /parkinsons-disease: 50',
-                          '• /alzheimers-disease: 27'
-                        ];
-                      }
-                      return [];
+                    label: (item) => {
+                      const d = timelineData[item.dataIndex];
+                      const seriesName = d.track === 'Facility' ? '《走进动物房》SOP 系列' : 'RDDC 产品宣传与教程';
+                      return [
+                        ` 所属系列: ${seriesName}`,
+                        ` 自然播放: ${d.views.toLocaleString()} 次 (时长 ${d.dur})`
+                      ];
                     }
                   }
                 }
               }
             },
-            plugins: [trafficPeakPlugin]
-          });
-
-          // 宽屏（尤其手机）：图表区可左右滑动，并把初始焦点对准「有数据的那段」
-          const trafficScroll = trafficEl && trafficEl.closest('.chart-scroll');
-          let trafficFocusTimer = null;
-          const focusTraffic = () => {
-            if (!trafficScroll || !trafficChart) return;
-            const px = trafficChart.scales.x.getPixelForValue(7);   // 「预热波峰」那个点
-            const target = px - trafficScroll.clientWidth / 2;
-            trafficScroll.scrollTo({ left: Math.max(0, target), behavior: 'auto' });
-          };
-          // 等 Chart.js 画完再定位；窗口尺寸变化时重新对焦（仅限会触发滚动的窄宽度）
-          setTimeout(focusTraffic, 60);
-          window.addEventListener('resize', () => {
-            clearTimeout(trafficFocusTimer);
-            trafficFocusTimer = setTimeout(() => { if (trafficScroll.clientWidth < 600) focusTraffic(); }, 160);
+            plugins: [timelineLabelPlugin]
           });
         }
 
-        // ==========================================
-        // 2. 左下双轴图：SfN 展会线索量与转化率对比
-        // ==========================================
-        const leadsEl = document.getElementById('leadsChart');
-        if (leadsEl) {
-          const leadsLabelPlugin = {
-            id: 'leadsLabelPlugin',
+        // 2. 左下图表：动物房 6 支视频播放对比
+        const facilityEl = document.getElementById('facilityChart');
+        if (facilityEl) {
+          const facLabels = ['深度清洁 SOP', '粪便样本采集', 'PPE 无菌穿戴', '智能笼位管理', '冻存精子复苏', '活体包装发货'];
+          const facVals = [16600, 476, 296, 126, 116, 111];
+
+          const facLabelPlugin = {
+            id: 'facLabelPlugin',
             afterDatasetsDraw(chart) {
               const { ctx } = chart;
-              // 1) 活动线索总数 (无描边白字)
-              const metaTotal = chart.getDatasetMeta(0);
-              metaTotal.data.forEach((bar, i) => {
-                const val = chart.data.datasets[0].data[i];
+              const meta = chart.getDatasetMeta(0);
+              meta.data.forEach((bar, i) => {
+                const val = facVals[i].toLocaleString();
                 ctx.save();
-                ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
-                ctx.fillStyle = '#ffffff';
-                ctx.textAlign = 'center';
+                ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+                ctx.fillStyle = '#1f2937';
+                ctx.textAlign = 'left';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(val, bar.x, bar.y + (bar.base - bar.y) / 2);
+                ctx.fillText(val, bar.x + 6, bar.y);
                 ctx.restore();
-              });
-
-              // 2) 已转化线索数 (无描边深色字)
-              const metaConv = chart.getDatasetMeta(1);
-              metaConv.data.forEach((bar, i) => {
-                const val = chart.data.datasets[1].data[i];
-                const barHeight = Math.abs(bar.base - bar.y);
-                if (barHeight >= 16) {
-                  ctx.save();
-                  ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
-                  ctx.fillStyle = '#1f2937';
-                  ctx.textAlign = 'center';
-                  ctx.textBaseline = 'middle';
-                  ctx.fillText(val, bar.x, bar.y + (bar.base - bar.y) / 2);
-                  ctx.restore();
-                }
-              });
-
-              // 3) 线索转化率折线百分比 (带白色描边)
-              const metaRate = chart.getDatasetMeta(2);
-              metaRate.data.forEach((pt, i) => {
-                const val = chart.data.datasets[2].data[i];
-                drawStrokedText(ctx, `${val}%`, pt.x, pt.y - 10, '#711079');
               });
             }
           };
 
-          new Chart(leadsEl, {
+          new Chart(facilityEl, {
+            type: 'bar',
             data: {
-              labels: ['2024 SfN 展会', '2025 SfN 展会'],
+              labels: facLabels,
               datasets: [
                 {
-                  type: 'bar',
-                  label: '活动线索总数',
-                  data: [71, 142],
-                  backgroundColor: '#25965D',
-                  borderRadius: { bottomLeft: 6, bottomRight: 6 },
-                  borderSkipped: false,
-                  barThickness: 64,
-                  stack: 'leads',
-                  yAxisID: 'y',
-                  order: 2,
-                  pointStyle: 'circle'
-                },
-                {
-                  type: 'bar',
-                  label: '已转化线索数',
-                  data: [7, 22],
-                  backgroundColor: '#DBF8AA',
-                  borderRadius: { topLeft: 6, topRight: 6 },
-                  borderSkipped: false,
-                  barThickness: 64,
-                  stack: 'leads',
-                  yAxisID: 'y',
-                  order: 2,
-                  pointStyle: 'circle'
-                },
-                {
-                  type: 'line',
-                  label: '线索转化率',
-                  data: [9.86, 15.49],
-                  borderColor: '#711079',
-                  backgroundColor: '#711079',
-                  borderWidth: 2.5,
-                  pointRadius: 5,
-                  pointHoverRadius: 6.5,
-                  pointBackgroundColor: '#711079',
-                  pointBorderColor: '#ffffff',
-                  pointBorderWidth: 2,
-                  pointStyle: 'circle',
-                  yAxisID: 'y1',
-                  order: 1
+                  label: '自然播放量',
+                  data: facVals,
+                  backgroundColor: ['#25965D', '#DBF8AA', '#DBF8AA', '#DBF8AA', '#DBF8AA', '#DBF8AA'],
+                  borderColor: ['#1b6e44', '#a3e635', '#a3e635', '#a3e635', '#a3e635', '#a3e635'],
+                  borderWidth: 1,
+                  borderRadius: 6,
+                  barThickness: 20
                 }
               ]
             },
             options: {
+              indexAxis: 'y',
               responsive: true,
               maintainAspectRatio: false,
-              interaction: { mode: 'index', intersect: false },
               scales: {
+                x: {
+                  type: 'logarithmic',
+                  min: 30,
+                  max: 45000,
+                  ticks: {
+                    font: { family: 'Plus Jakarta Sans', size: 10 },
+                    color: '#6B7280',
+                    callback: (v) => ([100, 1000, 10000].includes(v) ? (v >= 1000 ? `${v/1000}k` : v) : '')
+                  },
+                  grid: { color: '#F1F5F9' },
+                  border: { display: false }
+                },
                 y: {
+                  ticks: {
+                    font: { family: '"Plus Jakarta Sans", "Noto Sans SC", sans-serif', size: 11, weight: '600' },
+                    color: '#1f2937'
+                  },
+                  grid: { display: false },
+                  border: { color: '#E2E8F0' }
+                }
+              },
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  ...frostedTooltip,
+                  callbacks: {
+                    label: (item) => ` 自然播放量: ${item.raw.toLocaleString()} 次`
+                  }
+                }
+              }
+            },
+            plugins: [facLabelPlugin]
+          });
+        }
+
+        // 3. 右下图表：RDDC 5 支教学与演示播放分布
+        const rddcEl = document.getElementById('rddcChart');
+        if (rddcEl) {
+          const rddcLabels = ['致病性预测 AI', 'RNA 剪接预测', '突变检索解读', '序列比对工具', '平台全景宣传'];
+          const rddcVals = [204, 145, 90, 50, 38];
+
+          const rddcLabelPlugin = {
+            id: 'rddcLabelPlugin',
+            afterDatasetsDraw(chart) {
+              const { ctx } = chart;
+              const meta = chart.getDatasetMeta(0);
+              meta.data.forEach((bar, i) => {
+                const val = rddcVals[i];
+                ctx.save();
+                ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+                ctx.fillStyle = '#1f2937';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(`${val} 次`, bar.x + 6, bar.y);
+                ctx.restore();
+              });
+            }
+          };
+
+          new Chart(rddcEl, {
+            type: 'bar',
+            data: {
+              labels: rddcLabels,
+              datasets: [
+                {
+                  label: '自然播放量',
+                  data: rddcVals,
+                  backgroundColor: ['#711079', '#711079', '#ECA0F6', '#ECA0F6', '#ECA0F6'],
+                  borderRadius: 6,
+                  barThickness: 22
+                }
+              ]
+            },
+            options: {
+              indexAxis: 'y',
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                x: {
                   beginAtZero: true,
-                  max: 200,
-                  stacked: true,
+                  max: 250,
                   ticks: {
                     stepSize: 50,
-                    font: { family: 'Plus Jakarta Sans', size: 11 },
+                    font: { family: 'Plus Jakarta Sans', size: 10 },
                     color: '#6B7280'
                   },
                   grid: { color: '#F1F5F9' },
                   border: { display: false }
                 },
-                y1: {
-                  beginAtZero: true,
-                  min: 0,
-                  max: 17.5,
-                  position: 'right',
-                  ticks: {
-                    stepSize: 5,
-                    font: { family: 'Plus Jakarta Sans', size: 11 },
-                    color: '#9CA3AF',
-                    callback: (v) => (v <= 15 ? `${v}%` : '')
-                  },
-                  grid: { display: false },
-                  border: { display: false }
-                },
-                x: {
-                  stacked: true,
-                  ticks: {
-                    font: { family: '"Plus Jakarta Sans", "Noto Sans SC", sans-serif', size: 12, weight: '600' },
-                    color: '#111827'
-                  },
-                  grid: { display: false },
-                  border: { color: '#E2E8F0' }
-                }
-              },
-              plugins: {
-                legend: { display: false },
-                tooltip: {
-                  ...frostedTooltip,
-                  callbacks: {
-                    label: (item) => {
-                      if (item.dataset.label === '线索转化率') {
-                        return ` 线索转化率: ${item.raw}%`;
-                      }
-                      return ` ${item.dataset.label}: ${item.raw} 条`;
-                    }
-                  }
-                }
-              }
-            },
-            plugins: [leadsLabelPlugin]
-          });
-        }
-
-        // ==========================================
-        // 3. 右下双轴图：阶段性 MQL / SQL 数量与转化率对比
-        // ==========================================
-        const mqlSqlEl = document.getElementById('mqlSqlChart');
-        if (mqlSqlEl) {
-          const mqlSqlLabelPlugin = {
-            id: 'mqlSqlLabelPlugin',
-            afterDatasetsDraw(chart) {
-              const { ctx } = chart;
-              // 1) MQL 柱内数字 (无描边深色字)
-              const metaMql = chart.getDatasetMeta(0);
-              metaMql.data.forEach((bar, i) => {
-                const val = chart.data.datasets[0].data[i];
-                ctx.save();
-                ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
-                ctx.fillStyle = '#1f2937';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'top';
-                ctx.fillText(val, bar.x, bar.y + 6);
-                ctx.restore();
-              });
-
-              // 2) SQL 柱内数字 (无描边白字)
-              const metaSql = chart.getDatasetMeta(1);
-              metaSql.data.forEach((bar, i) => {
-                const val = chart.data.datasets[1].data[i];
-                ctx.save();
-                ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
-                ctx.fillStyle = '#ffffff';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'top';
-                ctx.fillText(val, bar.x, bar.y + 6);
-                ctx.restore();
-              });
-
-              // 3) SQL 转化率折线百分比 (带白色描边)
-              const metaRate = chart.getDatasetMeta(2);
-              metaRate.data.forEach((pt, i) => {
-                const val = chart.data.datasets[2].data[i];
-                drawStrokedText(ctx, `${val}%`, pt.x, pt.y - 10, '#711079');
-              });
-            }
-          };
-
-          new Chart(mqlSqlEl, {
-            data: {
-              labels: ['2024年', '2025 5–8月', '2025 9–12月'],
-              datasets: [
-                {
-                  type: 'bar',
-                  label: 'MQL',
-                  data: [46, 11, 27],
-                  backgroundColor: '#ECA0F6',
-                  borderRadius: 6,
-                  borderSkipped: false,
-                  barThickness: 36,
-                  yAxisID: 'y',
-                  order: 2,
-                  pointStyle: 'circle'
-                },
-                {
-                  type: 'bar',
-                  label: 'SQL',
-                  data: [12, 10, 16],
-                  backgroundColor: '#25965D',
-                  borderRadius: 6,
-                  borderSkipped: false,
-                  barThickness: 36,
-                  yAxisID: 'y',
-                  order: 2,
-                  pointStyle: 'circle'
-                },
-                {
-                  type: 'line',
-                  label: 'SQL 转化率',
-                  data: [26.09, 90.91, 59.26],
-                  borderColor: '#711079',
-                  backgroundColor: '#711079',
-                  borderWidth: 2.5,
-                  pointRadius: 5,
-                  pointHoverRadius: 6.5,
-                  pointBackgroundColor: '#711079',
-                  pointBorderColor: '#ffffff',
-                  pointBorderWidth: 2,
-                  pointStyle: 'circle',
-                  yAxisID: 'y1',
-                  order: 1
-                }
-              ]
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              interaction: { mode: 'index', intersect: false },
-              scales: {
                 y: {
-                  beginAtZero: true,
-                  max: 55,
                   ticks: {
-                    stepSize: 10,
-                    font: { family: 'Plus Jakarta Sans', size: 11 },
-                    color: '#6B7280'
-                  },
-                  grid: { color: '#F1F5F9' },
-                  border: { display: false }
-                },
-                y1: {
-                  beginAtZero: true,
-                  min: 0,
-                  max: 105,
-                  position: 'right',
-                  ticks: {
-                    stepSize: 20,
-                    font: { family: 'Plus Jakarta Sans', size: 11 },
-                    color: '#9CA3AF',
-                    callback: (v) => (v <= 100 ? `${v}%` : '')
-                  },
-                  grid: { display: false },
-                  border: { display: false }
-                },
-                x: {
-                  ticks: {
-                    font: { family: '"Plus Jakarta Sans", "Noto Sans SC", sans-serif', size: 12, weight: '600' },
-                    color: '#111827'
+                    font: { family: '"Plus Jakarta Sans", "Noto Sans SC", sans-serif', size: 11, weight: '600' },
+                    color: '#1f2937'
                   },
                   grid: { display: false },
                   border: { color: '#E2E8F0' }
@@ -911,17 +738,12 @@
                 tooltip: {
                   ...frostedTooltip,
                   callbacks: {
-                    label: (item) => {
-                      if (item.dataset.label === 'SQL 转化率') {
-                        return ` SQL 转化率: ${item.raw}%`;
-                      }
-                      return ` ${item.dataset.label}: ${item.raw} 条`;
-                    }
+                    label: (item) => ` 自然播放量: ${item.raw} 次`
                   }
                 }
               }
             },
-            plugins: [mqlSqlLabelPlugin]
+            plugins: [rddcLabelPlugin]
           });
         }
       } catch (err) {
@@ -929,23 +751,7 @@
       }
     });
   </script>
-    </section>
-
-    <section class="ppanel is-on" id="panel-03" role="tabpanel" data-n="03" aria-labelledby="tab-03">
-<div class="pplaceholder"><p>「销售赋能」的案例正文待补。<br>把内容放进 <code>src/projects/03-*.html</code> 即可自动出现在这里。</p></div>
-    </section>
-
-    <section class="ppanel" id="panel-04" role="tabpanel" data-n="04" aria-labelledby="tab-04">
-<div class="pplaceholder"><p>「视频创作」的案例正文待补。<br>把内容放进 <code>src/projects/04-*.html</code> 即可自动出现在这里。</p></div>
-    </section>
-
-    <section class="ppanel" id="panel-05" role="tabpanel" data-n="05" aria-labelledby="tab-05">
-<div class="pplaceholder"><p>「教育长视频」的案例正文待补。<br>把内容放进 <code>src/projects/05-*.html</code> 即可自动出现在这里。</p></div>
-    </section>
-
-    <section class="ppanel" id="panel-06" role="tabpanel" data-n="06" aria-labelledby="tab-06">
-<div class="pplaceholder"><p>「传统媒体」的案例正文待补。<br>把内容放进 <code>src/projects/06-*.html</code> 即可自动出现在这里。</p></div>
-    </section>
+  </section>
 </main>
 
 
@@ -1155,96 +961,157 @@ body.about-open { overflow: hidden; }
 <script>
 (function () {
   'use strict';
-  var bar = document.getElementById('ptoc');
-  if (!bar) return;
-  var secs = Array.prototype.slice.call(document.querySelectorAll('.ppanel.is-on .js-sec'));
-  if (!secs.length) return;
-  var numEl = bar.querySelector('.ptoc__num');
-  var nameEl = bar.querySelector('.ptoc__name');
-  var mask = document.getElementById('ptocMask');
-  var sheet = document.getElementById('ptocSheet');
-  var btn = bar.querySelector('.ptoc__btn');
-  var names = JSON.parse(bar.getAttribute('data-secs') || '[]');
 
-  /* 滚过 hero 才出现 */
-  var hero = document.querySelector('.phero');
-  function tick() {
-    var past = hero ? hero.getBoundingClientRect().bottom <= 0 : window.scrollY > 320;
-    bar.classList.toggle('is-on', past);
-  }
-  tick();
-  window.addEventListener('scroll', tick, { passive: true });
+  var LIST = [{"n":"01","slug":"01-content-growth","name":"内容增长","file":"01-content-growth.html"},{"n":"02","slug":"02-omnichannel-growth","name":"整合营销","file":"02-omnichannel-growth.html"},{"n":"03","slug":"03-sales-enablement","name":"销售赋能","file":"03-sales-enablement.html"},{"n":"04","slug":"04-video-production","name":"视频创作","file":null},{"n":"05","slug":"05-lilie-education","name":"教育长视频","file":"05-lilie-education.html"},{"n":"06","slug":"06-traditional-media","name":"传统媒体","file":"06-traditional-media.html"}];
+  var BY_SLUG = {};
+  LIST.forEach(function (p) { BY_SLUG[p.slug] = p; });
 
-  function setCur(i) {
-    numEl.textContent = '\u00A7' + (i + 1);
-    nameEl.textContent = names[i] || '';
-    Array.prototype.forEach.call(sheet.querySelectorAll('.ptoc-item'), function (a) {
-      a.classList.toggle('is-cur', a.getAttribute('href') === '#' + secs[i].id);
-    });
-  }
-
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      var i = secs.indexOf(en.target);
-      if (i >= 0) setCur(i);
-    });
-  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-  secs.forEach(function (s) { io.observe(s); });
-  setCur(0);
-
-  function open() {
-    mask.hidden = false; sheet.hidden = false;
-    mask.classList.add('is-open'); sheet.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-    btn.setAttribute('aria-expanded', 'true');
-  }
-  function close() {
-    mask.classList.remove('is-open'); sheet.classList.remove('is-open');
-    document.body.style.overflow = '';
-    btn.setAttribute('aria-expanded', 'false');
-    setTimeout(function () { mask.hidden = true; sheet.hidden = true; }, 280);
-  }
-  btn.addEventListener('click', open);
-  mask.addEventListener('click', close);
-  sheet.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="#sec"]');
-    if (!a) return;
-    e.preventDefault();
-    var el = document.getElementById(a.getAttribute('href').slice(1));
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    close();
-  });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-})();
-</script>
-<script>
-(function () {
-  'use strict';
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.ptab'));
-  var panels = {};
-  tabs.forEach(function (t) { panels[t.dataset.n] = document.querySelector('.ppanel[data-n="' + t.dataset.n + '"]'); });
+  var panel = document.querySelector('.ppanel');
+  var cache = {};
 
-  function select(n, silent) {
+  /* ---------- 案例切换（按需加载内容） ---------- */
+  function setPanelAttrs(p) {
+    panel.id = 'panel-' + p.n;
+    panel.dataset.n = p.n;
+    panel.dataset.slug = p.slug;
+    panel.setAttribute('aria-labelledby', 'tab-' + p.n);
+  }
+
+  function loadProject(slug, cb) {
+    var done = function (html) {
+      panel.innerHTML = html;
+      setPanelAttrs(BY_SLUG[slug]);
+      PTOC.refresh();
+      if (cb) cb();
+    };
+    if (cache[slug]) { done(cache[slug]); return; }
+    fetch('/project/' + slug + '/content.html', { cache: 'no-store' })
+      .then(function (r) { return r.text(); })
+      .then(function (t) { cache[slug] = t; done(t); })
+      .catch(function () { done('<div class="pplaceholder"><p>内容加载失败，请刷新重试。</p></div>'); });
+  }
+
+  function select(n, opts) {
+    opts = opts || {};
     tabs.forEach(function (t) {
       var on = t.dataset.n === n;
       t.classList.toggle('is-on', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    Object.keys(panels).forEach(function (k) { panels[k].classList.toggle('is-on', k === n); });
-    if (silent) return;
-    var slug = (document.querySelector('.ptab[data-n="' + n + '"]') || {}).dataset.slug;
-    if (slug) { try { history.replaceState({}, '', '/project/' + slug + '/'); } catch (e) {} }
+    var p = LIST.filter(function (x) { return x.n === n; })[0];
+    if (!p) return;
+    if (opts.silent && panel.dataset.slug === p.slug) return;   // 已是当前案例，仅切 UI
+    if (panel.dataset.slug !== p.slug) {
+      panel.dataset.slug = p.slug;       // 先标记，避免重复触发
+      loadProject(p.slug);
+    } else {
+      setPanelAttrs(p);
+      PTOC.refresh();
+    }
+    if (!opts.silent) {
+      try { history.replaceState({}, '', '/project/' + p.slug + '/'); } catch (e) {}
+    }
   }
 
   tabs.forEach(function (t) { t.addEventListener('click', function () { select(t.dataset.n); }); });
 
-  // 直达链接：/project/<slug>/ 打开时选中对应书签
   var m = location.pathname.match(/\/project\/([a-z0-9-]+)\//i);
-  var n = null;
-  if (m) { var t = tabs.filter(function (x) { return x.dataset.slug === m[1]; })[0]; if (t) n = t.dataset.n; }
-  if (!n) { var q = new URLSearchParams(location.search).get('n'); if (q) n = q; }
-  select(n || tabs[0].dataset.n, true);
-})();</script>
+  var initial = m ? BY_SLUG[m[1]] : null;
+  select((initial || LIST[0]).n, { silent: true });
+
+  /* ---------- 文章目录 ---------- */
+  var PTOC = { io: null };
+
+  function secName(text) {
+    var parts = text.split('/');
+    return (parts.length > 1 ? parts[parts.length - 1] : text).trim();
+  }
+
+  PTOC.refresh = function () {
+    var secs = Array.prototype.slice.call(panel.querySelectorAll('.js-sec'));
+    var bar = document.getElementById('ptoc');
+    var sheet = document.getElementById('ptocSheet');
+    var list = sheet.querySelector('.ptoc-list');
+    var btn = bar.querySelector('.ptoc__btn');
+    var numEl = bar.querySelector('.ptoc__num');
+    var nameEl = bar.querySelector('.ptoc__name');
+
+    // 少于两节：整条不显示
+    bar.hidden = secs.length < 2;
+
+    list.innerHTML = secs.map(function (s, i) {
+      var txt = s.textContent.replace(/\s+/g, ' ').trim();
+      var num = (txt.match(/^(\d{1,2})\s*[.、]/) || [])[1] || String(i + 1).padStart(2, '0');
+      return '<li><a class="ptoc-item" href="#' + s.id + '">'
+        + '<span class="ptoc-item__num">' + num + '</span>'
+        + '<span class="ptoc-item__name">' + secName(txt) + '</span></a></li>';
+    }).join('');
+
+    function setCur(i) {
+      numEl.textContent = '\u00A7' + (i + 1);
+      nameEl.textContent = secName(secs[i].textContent.replace(/\s+/g, ' ').trim());
+      Array.prototype.forEach.call(list.querySelectorAll('.ptoc-item'), function (a) {
+        a.classList.toggle('is-cur', a.getAttribute('href') === '#' + secs[i].id);
+      });
+    }
+    PTOC.setCur = setCur;
+
+    if (PTOC.io) PTOC.io.disconnect();
+    if (secs.length) {
+      PTOC.io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var i = secs.indexOf(en.target);
+          if (i >= 0) setCur(i);
+        });
+      }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+      secs.forEach(function (s) { PTOC.io.observe(s); });
+      setCur(0);
+    }
+
+    // 滚过 hero 才出现工具条
+    var hero = document.querySelector('.phero');
+    var tick = PTOC.tick || function () {
+      var past = hero ? hero.getBoundingClientRect().bottom <= 0 : window.scrollY > 320;
+      bar.classList.toggle('is-on', past && !bar.hidden);
+    };
+    PTOC.tick = tick;
+    tick();
+    window.removeEventListener('scroll', tick);
+    window.addEventListener('scroll', tick, { passive: true });
+
+    // 抽屉开合
+    var mask = document.getElementById('ptocMask');
+    function open() {
+      mask.hidden = false; sheet.hidden = false;
+      mask.classList.add('is-open'); sheet.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      btn.setAttribute('aria-expanded', 'true');
+    }
+    function close() {
+      mask.classList.remove('is-open'); sheet.classList.remove('is-open');
+      document.body.style.overflow = '';
+      btn.setAttribute('aria-expanded', 'false');
+      setTimeout(function () { mask.hidden = true; sheet.hidden = true; }, 280);
+    }
+    btn.onclick = open;
+    mask.onclick = close;
+    sheet.onclick = function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#sec"], a[href^="#"]');
+      if (!a) return;
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      close();
+    };
+    document.onkeydown = function (e) { if (e.key === 'Escape') close(); };
+  };
+
+  window.PTOC = PTOC;
+  PTOC.refresh();
+})();
+</script>
 </body>
 </html>

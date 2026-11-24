@@ -1,6 +1,12 @@
-/* 生成 /Project（书签约）与各案例详情页 /project/<slug>/
- * 外壳视觉对齐作品墙 /work：同款 hero（衬线斜体绿标题）、快捷链接、chip 书签栏；
- * 正文装进大圆角白卡。内容源：src/projects/*.html（Tailwind 类名 → assets/project.css）
+/* 生成 /Project（书签约）与各案例页 /project/<slug>/
+ *
+ * 架构：每个页面只内联「自己那一个」案例正文（其余按需 fetch /project/<slug>/content.html）。
+ * 这样有几个好处：
+ *   - 案例 HTML 里若有未闭合标签，不会污染其它案例（页面不会被搞塌）；
+ *   - 页面体积可控（01/06 的内嵌图片各 1~2MB，不该让每页都背一份）；
+ *   - 切换案例仍然是即时的（同源 fetch，本地/线上都快）。
+ *
+ * 内容源：src/projects/*.html（Tailwind 类名 → assets/project.css；小节用 class="js-sec" + id）
  * About 浮层：components/_about-snippet.html（build.js 产出，单一来源）
  */
 const fs = require('fs');
@@ -10,17 +16,15 @@ const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'project');
 
 const PROJECTS = [
-  { n: '01', slug: '01-content-growth', name: '内容增长', file: null },
-  { n: '02', slug: '02-omnichannel-growth', name: '整合营销', file: '02-ad-model-growth.html' },
-  { n: '03', slug: '03-sales-enablement', name: '销售赋能', file: null },
+  { n: '01', slug: '01-content-growth', name: '内容增长', file: '01-content-growth.html' },
+  { n: '02', slug: '02-omnichannel-growth', name: '整合营销', file: '02-omnichannel-growth.html' },
+  { n: '03', slug: '03-sales-enablement', name: '销售赋能', file: '03-sales-enablement.html' },
   { n: '04', slug: '04-video-production', name: '视频创作', file: null },
-  { n: '05', slug: '05-lilie-education', name: '教育长视频', file: null },
-  { n: '06', slug: '06-traditional-media', name: '传统媒体', file: null },
+  { n: '05', slug: '05-lilie-education', name: '教育长视频', file: '05-lilie-education.html' },
+  { n: '06', slug: '06-traditional-media', name: '传统媒体', file: '06-traditional-media.html' },
 ];
 
-/* 从源 HTML 里抽出整个 <main>（连壳一起：它自带 bg-white rounded-3xl shadow-xl）；
-   去掉 Tailwind CDN/config；Chart.js 用本地文件。
-   注意：</main> 之后还有图表初始化脚本（源文件把它们放在 main 外），必须一起带上。 */
+/* 从源 HTML 里抽出整个 <main>（连壳一起：它自带 bg-white rounded-3xl shadow-xl） */
 function fragment(file) {
   const html = fs.readFileSync(path.join(ROOT, 'src', 'projects', file), 'utf8');
   const m = html.match(/(<main[^>]*>[\s\S]*?<\/main>)/);
@@ -29,16 +33,20 @@ function fragment(file) {
   body = body.replace(/<script[^>]*src="https:\/\/cdn\.tailwindcss\.com[^"]*"[^>]*><\/script>/g, '');
   body = body.replace(/<script>\s*tailwind\.config[\s\S]*?<\/script>/g, '');
   body = body.replace(/https:\/\/cdn\.jsdelivr\.net\/npm\/chart\.js@[^"]+/g, '/assets/vendor/chart.umd.min.js');
-
-  // 收集 </main> 之后的内联脚本（图表初始化）
-  const tail = html.slice((html.indexOf('</main>') + '</main>'.length));
-  const tailScripts = [...tail.matchAll(/<script>[\s\S]*?<\/script>/g)].map((x) => x[0]).filter((s) => s.includes('Chart') || s.includes('chart'));
+  // </main> 之后的内联脚本（图表初始化等）必须带上
+  const tail = html.slice(html.indexOf('</main>') + '</main>'.length);
+  const tailScripts = [...tail.matchAll(/<script>[\s\S]*?<\/script>/g)]
+    .map((x) => x[0]).filter((s) => s.includes('Chart') || s.includes('chart'));
   if (tailScripts.length) body += '\n' + tailScripts.join('\n');
-
   return body.trim();
 }
 
-/* 从案例源文件里抽「小节」：标题需带 class="js-sec" 与 id */
+function placeholder(p) {
+  return `<div class="pplaceholder"><p>「${p.name}」的案例正文待补。<br>`
+    + `把内容放进 <code>src/projects/${p.n}-*.html</code> 即可自动出现在这里。</p></div>`;
+}
+
+/* 小节提取：标题需带 class="js-sec" 与 id */
 function sectionsOf(html) {
   const out = [];
   const re = /<h[1-6]\b[^>]*\bjs-sec\b[^>]*>[\s\S]*?<\/h[1-6]>/g;
@@ -59,7 +67,6 @@ function sectionsOf(html) {
   return out;
 }
 
-/* 该案例的目录（至少两节才显示） */
 function tocOf(p) {
   if (!p.file) return [];
   const f = path.join(ROOT, 'src', 'projects', p.file);
@@ -104,78 +111,166 @@ const TOC_CSS = `
 .js-sec { scroll-margin-top: 58px; }
 `;
 
-const TOC_JS = `
+const PAGE_JS = `
 (function () {
   'use strict';
-  var bar = document.getElementById('ptoc');
-  if (!bar) return;
-  var secs = Array.prototype.slice.call(document.querySelectorAll('.ppanel.is-on .js-sec'));
-  if (!secs.length) return;
-  var numEl = bar.querySelector('.ptoc__num');
-  var nameEl = bar.querySelector('.ptoc__name');
-  var mask = document.getElementById('ptocMask');
-  var sheet = document.getElementById('ptocSheet');
-  var btn = bar.querySelector('.ptoc__btn');
-  var names = JSON.parse(bar.getAttribute('data-secs') || '[]');
 
-  /* 滚过 hero 才出现 */
-  var hero = document.querySelector('.phero');
-  function tick() {
-    var past = hero ? hero.getBoundingClientRect().bottom <= 0 : window.scrollY > 320;
-    bar.classList.toggle('is-on', past);
+  var LIST = __PROJECT_LIST__;
+  var BY_SLUG = {};
+  LIST.forEach(function (p) { BY_SLUG[p.slug] = p; });
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.ptab'));
+  var panel = document.querySelector('.ppanel');
+  var cache = {};
+
+  /* ---------- 案例切换（按需加载内容） ---------- */
+  function setPanelAttrs(p) {
+    panel.id = 'panel-' + p.n;
+    panel.dataset.n = p.n;
+    panel.dataset.slug = p.slug;
+    panel.setAttribute('aria-labelledby', 'tab-' + p.n);
   }
-  tick();
-  window.addEventListener('scroll', tick, { passive: true });
 
-  function setCur(i) {
-    numEl.textContent = '\\u00A7' + (i + 1);
-    nameEl.textContent = names[i] || '';
-    Array.prototype.forEach.call(sheet.querySelectorAll('.ptoc-item'), function (a) {
-      a.classList.toggle('is-cur', a.getAttribute('href') === '#' + secs[i].id);
+  function loadProject(slug, cb) {
+    var done = function (html) {
+      panel.innerHTML = html;
+      setPanelAttrs(BY_SLUG[slug]);
+      PTOC.refresh();
+      if (cb) cb();
+    };
+    if (cache[slug]) { done(cache[slug]); return; }
+    fetch('/project/' + slug + '/content.html', { cache: 'no-store' })
+      .then(function (r) { return r.text(); })
+      .then(function (t) { cache[slug] = t; done(t); })
+      .catch(function () { done('<div class="pplaceholder"><p>内容加载失败，请刷新重试。</p></div>'); });
+  }
+
+  function select(n, opts) {
+    opts = opts || {};
+    tabs.forEach(function (t) {
+      var on = t.dataset.n === n;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    var p = LIST.filter(function (x) { return x.n === n; })[0];
+    if (!p) return;
+    if (opts.silent && panel.dataset.slug === p.slug) return;   // 已是当前案例，仅切 UI
+    if (panel.dataset.slug !== p.slug) {
+      panel.dataset.slug = p.slug;       // 先标记，避免重复触发
+      loadProject(p.slug);
+    } else {
+      setPanelAttrs(p);
+      PTOC.refresh();
+    }
+    if (!opts.silent) {
+      try { history.replaceState({}, '', '/project/' + p.slug + '/'); } catch (e) {}
+    }
   }
 
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      var i = secs.indexOf(en.target);
-      if (i >= 0) setCur(i);
-    });
-  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-  secs.forEach(function (s) { io.observe(s); });
-  setCur(0);
+  tabs.forEach(function (t) { t.addEventListener('click', function () { select(t.dataset.n); }); });
 
-  function open() {
-    mask.hidden = false; sheet.hidden = false;
-    mask.classList.add('is-open'); sheet.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-    btn.setAttribute('aria-expanded', 'true');
+  var m = location.pathname.match(/\\/project\\/([a-z0-9-]+)\\//i);
+  var initial = m ? BY_SLUG[m[1]] : null;
+  select((initial || LIST[0]).n, { silent: true });
+
+  /* ---------- 文章目录 ---------- */
+  var PTOC = { io: null };
+
+  function secName(text) {
+    var parts = text.split('/');
+    return (parts.length > 1 ? parts[parts.length - 1] : text).trim();
   }
-  function close() {
-    mask.classList.remove('is-open'); sheet.classList.remove('is-open');
-    document.body.style.overflow = '';
-    btn.setAttribute('aria-expanded', 'false');
-    setTimeout(function () { mask.hidden = true; sheet.hidden = true; }, 280);
-  }
-  btn.addEventListener('click', open);
-  mask.addEventListener('click', close);
-  sheet.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="#sec"]');
-    if (!a) return;
-    e.preventDefault();
-    var el = document.getElementById(a.getAttribute('href').slice(1));
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    close();
-  });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+  PTOC.refresh = function () {
+    var secs = Array.prototype.slice.call(panel.querySelectorAll('.js-sec'));
+    var bar = document.getElementById('ptoc');
+    var sheet = document.getElementById('ptocSheet');
+    var list = sheet.querySelector('.ptoc-list');
+    var btn = bar.querySelector('.ptoc__btn');
+    var numEl = bar.querySelector('.ptoc__num');
+    var nameEl = bar.querySelector('.ptoc__name');
+
+    // 少于两节：整条不显示
+    bar.hidden = secs.length < 2;
+
+    list.innerHTML = secs.map(function (s, i) {
+      var txt = s.textContent.replace(/\\s+/g, ' ').trim();
+      var num = (txt.match(/^(\\d{1,2})\\s*[.、]/) || [])[1] || String(i + 1).padStart(2, '0');
+      return '<li><a class="ptoc-item" href="#' + s.id + '">'
+        + '<span class="ptoc-item__num">' + num + '</span>'
+        + '<span class="ptoc-item__name">' + secName(txt) + '</span></a></li>';
+    }).join('');
+
+    function setCur(i) {
+      numEl.textContent = '\\u00A7' + (i + 1);
+      nameEl.textContent = secName(secs[i].textContent.replace(/\\s+/g, ' ').trim());
+      Array.prototype.forEach.call(list.querySelectorAll('.ptoc-item'), function (a) {
+        a.classList.toggle('is-cur', a.getAttribute('href') === '#' + secs[i].id);
+      });
+    }
+    PTOC.setCur = setCur;
+
+    if (PTOC.io) PTOC.io.disconnect();
+    if (secs.length) {
+      PTOC.io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var i = secs.indexOf(en.target);
+          if (i >= 0) setCur(i);
+        });
+      }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+      secs.forEach(function (s) { PTOC.io.observe(s); });
+      setCur(0);
+    }
+
+    // 滚过 hero 才出现工具条
+    var hero = document.querySelector('.phero');
+    var tick = PTOC.tick || function () {
+      var past = hero ? hero.getBoundingClientRect().bottom <= 0 : window.scrollY > 320;
+      bar.classList.toggle('is-on', past && !bar.hidden);
+    };
+    PTOC.tick = tick;
+    tick();
+    window.removeEventListener('scroll', tick);
+    window.addEventListener('scroll', tick, { passive: true });
+
+    // 抽屉开合
+    var mask = document.getElementById('ptocMask');
+    function open() {
+      mask.hidden = false; sheet.hidden = false;
+      mask.classList.add('is-open'); sheet.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      btn.setAttribute('aria-expanded', 'true');
+    }
+    function close() {
+      mask.classList.remove('is-open'); sheet.classList.remove('is-open');
+      document.body.style.overflow = '';
+      btn.setAttribute('aria-expanded', 'false');
+      setTimeout(function () { mask.hidden = true; sheet.hidden = true; }, 280);
+    }
+    btn.onclick = open;
+    mask.onclick = close;
+    sheet.onclick = function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#sec"], a[href^="#"]');
+      if (!a) return;
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      close();
+    };
+    document.onkeydown = function (e) { if (e.key === 'Escape') close(); };
+  };
+
+  window.PTOC = PTOC;
+  PTOC.refresh();
 })();
 `;
 
-function tocBar(secs) {
-  const items = secs.map((s) => `        <a class="ptoc-item" href="#${s.id}"><span class="ptoc-item__num">${s.num}</span><span class="ptoc-item__name">${s.name}</span></a>`).join('\n');
-  return `  <div class="ptoc" id="ptoc" data-secs="${JSON.stringify(secs.map((s) => s.name)).replace(/"/g, '&quot;')}">
+function tocBar() {
+  return `  <div class="ptoc" id="ptoc" hidden>
     <button class="ptoc__btn" type="button" aria-label="文章目录" aria-expanded="false" aria-controls="ptocSheet">
-      <span class="ptoc__num">§1</span><span class="ptoc__name">${secs[0].name}</span>
+      <span class="ptoc__num">&sect;1</span><span class="ptoc__name"></span>
       <svg class="ptoc__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </div>
@@ -183,9 +278,7 @@ function tocBar(secs) {
   <div class="ptoc-sheet" id="ptocSheet" role="dialog" aria-modal="true" aria-label="本文目录" hidden>
     <div class="ptoc-sheet__bar"></div>
     <p class="ptoc-sheet__title">本文目录</p>
-    <ol class="ptoc-list">
-${items}
-    </ol>
+    <ol class="ptoc-list"></ol>
   </div>`;
 }
 
@@ -199,53 +292,13 @@ function tabs(activeSlug) {
   }).join('\n');
 }
 
-function panels(activeN) {
-  return PROJECTS.map((p) => {
-    const inner = p.file
-      ? fragment(p.file)
-      : `<div class="pplaceholder"><p>「${p.name}」的案例正文待补。<br>把内容放进 <code>src/projects/${p.n}-*.html</code> 即可自动出现在这里。</p></div>`;
-    const on = p.n === activeN ? ' is-on' : '';
-    return `    <section class="ppanel${on}" id="panel-${p.n}" role="tabpanel" data-n="${p.n}" aria-labelledby="tab-${p.n}">
-${inner}
-    </section>`;
-  }).join('\n\n');
-}
-
-const JS = `
-(function () {
-  'use strict';
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.ptab'));
-  var panels = {};
-  tabs.forEach(function (t) { panels[t.dataset.n] = document.querySelector('.ppanel[data-n="' + t.dataset.n + '"]'); });
-
-  function select(n, silent) {
-    tabs.forEach(function (t) {
-      var on = t.dataset.n === n;
-      t.classList.toggle('is-on', on);
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    Object.keys(panels).forEach(function (k) { panels[k].classList.toggle('is-on', k === n); });
-    if (silent) return;
-    var slug = (document.querySelector('.ptab[data-n="' + n + '"]') || {}).dataset.slug;
-    if (slug) { try { history.replaceState({}, '', '/project/' + slug + '/'); } catch (e) {} }
-  }
-
-  tabs.forEach(function (t) { t.addEventListener('click', function () { select(t.dataset.n); }); });
-
-  // 直达链接：/project/<slug>/ 打开时选中对应书签
-  var m = location.pathname.match(/\\/project\\/([a-z0-9-]+)\\//i);
-  var n = null;
-  if (m) { var t = tabs.filter(function (x) { return x.dataset.slug === m[1]; })[0]; if (t) n = t.dataset.n; }
-  if (!n) { var q = new URLSearchParams(location.search).get('n'); if (q) n = q; }
-  select(n || tabs[0].dataset.n, true);
-})();`;
-
 function page(activeSlug) {
   const active = PROJECTS.find((p) => p.slug === activeSlug) || PROJECTS[0];
   const aboutPath = path.join(ROOT, 'components', '_about-snippet.html');
   const about = fs.existsSync(aboutPath) ? fs.readFileSync(aboutPath, 'utf8') : '';
-  const secs = tocOf(active);
-  const toc = secs.length ? tocBar(secs) : '';
+
+  const inner = active.file ? fragment(active.file) : placeholder(active);
+  const js = PAGE_JS.replace('__PROJECT_LIST__', JSON.stringify(PROJECTS));
 
   return `<!doctype html>
 <html lang="zh-CN">
@@ -276,23 +329,35 @@ ${tabs(active.slug)}
     </nav>
   </header>
 
-${toc}
-${panels(active.n)}
+${tocBar()}
+  <section class="ppanel is-on" id="panel-${active.n}" role="tabpanel" data-n="${active.n}" data-slug="${active.slug}" aria-labelledby="tab-${active.n}">
+${inner}
+  </section>
 </main>
 
 ${about}
-<script>${TOC_JS}</script>
-<script>${JS}</script>
+<script>${js}</script>
 </body>
 </html>
 `;
 }
 
 fs.mkdirSync(OUT, { recursive: true });
-fs.writeFileSync(path.join(OUT, 'index.html'), page(PROJECTS[0].slug), 'utf8');
+
+// 落地页（默认第一个案例）与各案例独立页
+for (const p of [null, ...PROJECTS]) {
+  const slug = p ? p.slug : PROJECTS[0].slug;
+  const dir = p ? path.join(OUT, p.slug) : OUT;
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), page(slug), 'utf8');
+}
+console.log(`✔ project/：落地页 + ${PROJECTS.length} 个案例页（/project/<slug>/）`);
+
+// 供懒加载的正文片段
 for (const p of PROJECTS) {
   const dir = path.join(OUT, p.slug);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), page(p.slug), 'utf8');
+  const html = p.file ? fragment(p.file) : placeholder(p);
+  fs.writeFileSync(path.join(dir, 'content.html'), html, 'utf8');
 }
-console.log(`✔ project/：落地页 + ${PROJECTS.length} 个案例页（/project/<slug>/）`);
+console.log(`✔ project/<slug>/content.html × ${PROJECTS.length}（切换时按需拉取）`);

@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lilie · 教育长视频制作、双语字幕与官网发布 | Fangyu Cai</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- Google Fonts: Newsreader + Plus Jakarta Sans + Noto Sans SC + Component Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Kaushan+Script&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              forest: '#25965D',
+              forestDark: '#1b6e44',
+              limeLight: '#ECFDD0',
+              limeAccent: '#DBF8AA',
+              plum: '#711079',
+              plumDark: '#55085c',
+              lilac: '#ECA0F6',
+              dark: '#111827',
+              graySub: '#4B5563'
+            }
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'Noto Sans SC', 'Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+      background-color: #f3f5f4;
+      color: #1f2937;
+    }
+    .font-canva-serif {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    @media print {
+      body { background: transparent !important; }
+      .no-print { display: none !important; }
+      .print-shadow-none { box-shadow: none !important; border: none !important; }
+    }
+
+    /* ===== Scoped Self-Contained IELTS Essay Bank Component (Light Mode, No Black Box) ===== */
+    #essay-bank-showcase {
+      --chrome-a:#f4f1ee; --chrome-b:#e4dfda;
+      --wp-dark:#1d2327; --wp-blue:#2271b1; --wp-bg:#f0f0f1;
+      --wp-border:#c3c4c7; --wp-red:#d63638;
+      --ed-blue:#3858e9;
+      --teal:#2b9fc6; --teal-soft:#a9d9ec;
+      --muted:#787c82;
+      --ui:"DM Sans",-apple-system,sans-serif;
+      --serif:"Source Serif 4",Georgia,serif;
+      --display:"Playfair Display",Georgia,serif;
+      --script:"Kaushan Script",cursive;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: transparent;
+      font-family: var(--ui);
+      -webkit-font-smoothing: antialiased;
+    }
+    #essay-bank-showcase * {
+      box-sizing: border-box;
+    }
+    #essay-bank-showcase .stage {
+      width: 1600px;
+      height: 900px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: top left;
+    }
+/* ============ window shell ============ */
+#essay-bank-showcase .win {
+  position:absolute;border-radius:13px;overflow:hidden;background:#fff;
+  border:1px solid #e2e8f0;
+  box-shadow:0 22px 50px rgba(15,23,42,.10),0 6px 18px rgba(15,23,42,.06);
+}
+#essay-bank-showcase .chrome {
+  height:34px;display:flex;align-items:center;gap:11px;padding:0 13px;
+  background:linear-gradient(180deg,var(--chrome-a),var(--chrome-b));
+  border-bottom:1px solid #cfc9c3;
+}
+#essay-bank-showcase .tl {display:flex;gap:7px;flex:none}
+#essay-bank-showcase .tl i {width:11px;height:11px;border-radius:50%;display:block}
+#essay-bank-showcase .tl i:nth-child(1) {background:#ff5f57}
+#essay-bank-showcase .tl i:nth-child(2) {background:#febc2e}
+#essay-bank-showcase .tl i:nth-child(3) {background:#28c840}
+#essay-bank-showcase .cbtns {display:flex;gap:11px;align-items:center;color:#7d7772}
+#essay-bank-showcase .cright {display:flex;gap:12px;align-items:center;color:#7d7772;margin-left:auto}
+#essay-bank-showcase .url {
+  flex:1;max-width:440px;height:22px;border-radius:6px;background:#dcd6d0;
+  display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:#4a4540;
+}
+#essay-bank-showcase .url .rl {margin-left:6px}
+#essay-bank-showcase .ic {width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ============ 1. WordPress admin ============ */
+#essay-bank-showcase #winAdmin {left:350px;top:21px;width:860px;height:402px;z-index:1}
+#essay-bank-showcase .adminbar {height:28px;background:var(--wp-dark);display:flex;align-items:center;gap:14px;padding:0 12px;color:#c3c4c7;font-size:11px}
+#essay-bank-showcase .adminbar .ic {width:13px;height:13px}
+#essay-bank-showcase .ab-wp {width:17px;height:17px;border-radius:3px;background:#fff;color:var(--wp-dark);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:11px;font-weight:700}
+#essay-bank-showcase .ab-item {display:flex;align-items:center;gap:5px;white-space:nowrap}
+#essay-bank-showcase .ab-right {margin-left:auto;display:flex;align-items:center;gap:12px}
+#essay-bank-showcase .ab-badge {background:#dba617;color:#3c2f00;font-size:10px;font-weight:700;padding:4px 8px;border-radius:2px}
+/* 头像：真实照片，圆形裁切 */
+#essay-bank-showcase .ab-avatar {width:17px;height:17px;border-radius:50%;object-fit:cover;object-position:50% 22%;background:linear-gradient(135deg,#7b61ff,#2b9fc6);display:block}
+#essay-bank-showcase .admin-body {display:flex;height:calc(100% - 62px);background:var(--wp-bg);overflow:hidden}
+#essay-bank-showcase .wp-side {width:152px;flex:none;background:var(--wp-dark);padding-top:6px;color:#c3c4c7}
+#essay-bank-showcase .wp-side a {display:flex;align-items:center;gap:8px;height:29px;padding:0 9px;font-size:11.5px;color:#c3c4c7;text-decoration:none;white-space:nowrap}
+#essay-bank-showcase .wp-side a .ic {width:13px;height:13px;opacity:.85}
+#essay-bank-showcase .wp-side a.active {background:var(--wp-blue);color:#fff;font-weight:500}
+#essay-bank-showcase .wp-count {margin-left:auto;background:var(--wp-red);color:#fff;font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:8px;line-height:1.5}
+#essay-bank-showcase .wp-main {flex:1;padding:6px 16px 0;overflow:hidden}
+#essay-bank-showcase .wp-tools {display:flex;justify-content:flex-end;gap:14px;height:22px;font-size:10.5px;color:#3c434a;align-items:center}
+#essay-bank-showcase .wp-tools span {display:flex;align-items:center;gap:4px}
+#essay-bank-showcase .wp-tools .ic {width:11px;height:11px;stroke-width:2.4}
+#essay-bank-showcase h1.wp-h1 {font-size:22px;font-weight:400;color:#1d2327;margin:2px 0 12px;letter-spacing:-.01em}
+#essay-bank-showcase .wp-cols {display:flex;gap:16px}
+#essay-bank-showcase .wp-col {width:344px}
+#essay-bank-showcase .card {background:#fff;border:1px solid var(--wp-border);margin-bottom:14px}
+#essay-bank-showcase .card-h {display:flex;align-items:center;padding:9px 12px 7px;font-size:13px;color:#1d2327;font-weight:600}
+#essay-bank-showcase .card-h .chevs {margin-left:auto;display:flex;gap:7px;color:#a7aaad}
+#essay-bank-showcase .card-h .ic {width:11px;height:11px;stroke-width:2.6}
+#essay-bank-showcase .glance {padding:2px 12px 12px;display:flex;flex-wrap:wrap;gap:6px 0}
+#essay-bank-showcase .gl-item {width:50%;display:flex;align-items:center;gap:6px;font-size:11.5px}
+#essay-bank-showcase .gl-item .ic {width:15px;height:15px;color:#646970}
+#essay-bank-showcase .gl-item a, #essay-bank-showcase .act-row a, #essay-bank-showcase .news a {color:var(--wp-blue);text-decoration:none}
+#essay-bank-showcase .gl-note {width:100%;font-size:11px;color:#3c434a;margin-top:8px}
+#essay-bank-showcase .act-row {display:flex;gap:10px;padding:6px 12px;font-size:11px;border-top:1px solid #f0f0f1}
+#essay-bank-showcase .act-row time {width:96px;flex:none;color:#646970}
+#essay-bank-showcase .act-row a {line-height:1.35}
+#essay-bank-showcase .act-head {font-size:11px;font-weight:600;padding:2px 12px 7px;color:#1d2327}
+#essay-bank-showcase .draft {padding:4px 12px 12px}
+#essay-bank-showcase .draft label {display:block;font-size:11px;color:#3c434a;margin:6px 0 4px}
+#essay-bank-showcase .draft input, #essay-bank-showcase .draft textarea {width:100%;border:1px solid #8c8f94;background:#fff;font-family:var(--ui);font-size:11px;color:#2c3338;padding:6px 8px}
+#essay-bank-showcase .draft textarea {height:62px;resize:none;color:#646970}
+#essay-bank-showcase .btn-wp {margin-top:10px;background:var(--wp-blue);color:#fff;border:0;font-family:var(--ui);font-size:11.5px;font-weight:500;padding:7px 13px;cursor:default}
+#essay-bank-showcase .news {padding:2px 12px 12px;font-size:11px;color:#3c434a}
+#essay-bank-showcase .news p {margin-bottom:8px;line-height:1.5}
+#essay-bank-showcase .news .hl {background:#f0f6fc;padding:8px 10px;color:var(--wp-blue);margin:8px 0}
+#essay-bank-showcase .news a {display:block;margin-bottom:7px;line-height:1.4}
+
+/* ============ 2. WordPress editor ============ */
+#essay-bank-showcase #winEditor {left:150px;top:404px;width:796px;height:458px;z-index:2}
+#essay-bank-showcase .ed-bar {height:41px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#fff;border-bottom:1px solid #e2e2e2}
+#essay-bank-showcase .ed-plus {width:26px;height:26px;border-radius:5px;background:var(--ed-blue);color:#fff;display:flex;align-items:center;justify-content:center}
+#essay-bank-showcase .ed-plus .ic {width:14px;height:14px;stroke-width:2.6}
+#essay-bank-showcase .ed-bar>.ic {width:15px;height:15px;color:#1e1e1e}
+#essay-bank-showcase .ed-lib {display:flex;align-items:center;gap:6px;border:1px solid #ddd;border-radius:5px;padding:5px 10px;font-size:11.5px;font-weight:500;color:#1e1e1e}
+#essay-bank-showcase .ed-lib .ic {width:13px;height:13px}
+#essay-bank-showcase .ed-title-pill {flex:1;height:26px;border-radius:5px;background:#f0f0f0;color:#787c82;font-size:11px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
+#essay-bank-showcase .ed-right {display:flex;align-items:center;gap:9px;margin-left:auto}
+#essay-bank-showcase .ed-save {font-size:11.5px;color:#1e1e1e}
+#essay-bank-showcase .ed-pub {background:var(--ed-blue);color:#fff;font-size:11.5px;font-weight:600;padding:6px 13px;border-radius:5px}
+#essay-bank-showcase .ed-body {display:flex;height:calc(100% - 41px);overflow:hidden}
+#essay-bank-showcase .ed-content {flex:1;padding:26px 30px 0;overflow:hidden}
+#essay-bank-showcase .ed-lead {font-family:var(--ui);font-size:15.5px;font-weight:700;color:#1e1e1e;line-height:1.5}
+#essay-bank-showcase .acc-row {display:flex;align-items:center;justify-content:space-between;padding:16px 2px;border-bottom:1px solid #e6e6e6;font-family:var(--ui);font-size:16px;font-weight:700;color:#1e1e1e}
+#essay-bank-showcase .acc-row .ic {width:19px;height:19px;stroke-width:2.2}
+#essay-bank-showcase .ed-side {width:198px;flex:none;border-left:1px solid #e2e2e2;padding:12px 14px;overflow:hidden}
+#essay-bank-showcase .ed-tabs {display:flex;gap:16px;font-size:11.5px;color:#787c82;border-bottom:1px solid #e2e2e2;padding-bottom:8px}
+#essay-bank-showcase .ed-tabs b {color:#1e1e1e;font-weight:600;border-bottom:2px solid #1e1e1e;padding-bottom:8px;margin-bottom:-9px}
+#essay-bank-showcase .ed-doc {display:flex;gap:7px;align-items:flex-start;margin:12px 0 10px}
+#essay-bank-showcase .ed-doc .ic {width:13px;height:13px;color:#1e1e1e;margin-top:2px}
+#essay-bank-showcase .ed-doc p {font-size:11px;font-weight:600;color:#1e1e1e;line-height:1.45}
+#essay-bank-showcase .ed-fig {width:100%;border:1px solid #ddd;border-radius:4px;padding:8px;font-family:var(--ui);font-size:11px;color:#1e1e1e;background:#fff;cursor:default}
+#essay-bank-showcase .ed-link {display:block;font-size:11px;color:#0073aa;text-decoration:underline;margin:10px 0}
+#essay-bank-showcase .ed-meta {font-size:10px;color:#787c82;line-height:1.55;margin-bottom:12px}
+#essay-bank-showcase .ed-row {display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #ececec;font-size:10.5px}
+#essay-bank-showcase .ed-row span {color:#787c82}
+#essay-bank-showcase .ed-row a, #essay-bank-showcase .ed-row b {color:#0073aa;font-weight:500;text-decoration:none;max-width:118px;text-align:right}
+#essay-bank-showcase .ed-row .draft-tag {color:#1e1e1e;display:flex;align-items:center;gap:4px}
+#essay-bank-showcase .dot {width:7px;height:7px;border-radius:50%;border:1.5px solid #1e1e1e;display:inline-block}
+
+/* ============ 3. Front article page ============ */
+#essay-bank-showcase #winSite {left:712px;top:129px;width:740px;height:612px;z-index:3;background:#fff}
+#essay-bank-showcase .site-nav {height:42px;display:flex;align-items:center;gap:14px;padding:0 22px;border-bottom:1px solid #ececec}
+#essay-bank-showcase .logo {font-family:var(--script);font-size:21px;color:var(--teal);white-space:nowrap;line-height:1}
+#essay-bank-showcase .logo em {font-style:normal;color:#1e1e1e;font-size:15px}
+#essay-bank-showcase .site-links {display:flex;align-items:center;gap:11px;font-size:10px;color:#4a4a4a;white-space:nowrap}
+#essay-bank-showcase .site-links span {display:flex;align-items:center;gap:3px}
+#essay-bank-showcase .site-links .ic {width:8px;height:8px;stroke-width:3}
+#essay-bank-showcase .site-search {margin-left:auto;width:96px;height:19px;border:1px solid #d9d9d9;border-radius:3px;display:flex;align-items:center;padding:0 6px;font-size:9px;color:#a5a5a5}
+#essay-bank-showcase .site-search .ic {width:9px;height:9px;stroke-width:2.6;margin-left:auto}
+#essay-bank-showcase .site-main {padding:26px 0 0;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+#essay-bank-showcase .site-col {width:430px}
+#essay-bank-showcase h1.post-title {font-family:var(--display);font-weight:800;font-size:34px;line-height:1.22;color:#111;text-align:center;letter-spacing:-.012em}
+#essay-bank-showcase .rule {height:2px;background:var(--teal-soft);margin:20px 0 0}
+#essay-bank-showcase .upd {display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 0;font-size:10.5px;color:var(--teal);font-weight:500;border-bottom:2px solid var(--teal-soft)}
+#essay-bank-showcase .upd .ic {width:11px;height:11px}
+#essay-bank-showcase .post-lead {font-family:var(--serif);font-weight:700;font-size:13.5px;line-height:1.62;color:#111}
+
+/* ---- 视频缩略图：真图 + 裁切 + 图形叠层 ---- */
+#essay-bank-showcase .thumb {
+  position:relative;width:322px;height:181px;margin:30px auto 22px;
+  border-radius:3px;overflow:hidden;background:radial-gradient(ellipse at 22% 50%,#2e2e3a,#0b0b11 72%);
+}
+#essay-bank-showcase .thumb-shot {position:absolute;left:0;top:0;width:66%;height:100%;overflow:hidden}
+#essay-bank-showcase .thumb-shot img {
+  width:100%;height:100%;display:block;
+  object-fit:cover;              /* 裁切填充 */
+  object-position:52% 14%;       /* 裁切取景：人物头部落在画面左区 */
+}
+#essay-bank-showcase .thumb-veil {
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(8,8,12,.5),rgba(8,8,12,0) 26%,rgba(8,8,12,0) 72%,rgba(8,8,12,.5)),
+    linear-gradient(90deg,rgba(8,8,12,0) 40%,rgba(8,8,12,.8) 56%,#08080c 70%);
+}
+#essay-bank-showcase .thumb-chip {position:absolute;top:7px;left:8px;display:flex;align-items:center;gap:5px;max-width:200px}
+#essay-bank-showcase .thumb-chip img {width:14px;height:14px;border-radius:50%;object-fit:cover;object-position:50% 22%}
+#essay-bank-showcase .thumb-chip b {
+  font-size:7px;font-weight:500;color:#e9e9e9;letter-spacing:.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#essay-bank-showcase .thumb-script {
+  position:absolute;top:28px;right:12px;font-family:var(--script);font-size:12px;
+  color:#fff;transform:rotate(-2deg);text-shadow:0 1px 4px rgba(0,0,0,.55);
+}
+#essay-bank-showcase .lap {position:absolute;left:170px;top:46px;width:138px}
+#essay-bank-showcase .lap-screen {background:#f5f5f2;border-radius:4px 4px 2px 2px;padding:7px 8px 8px;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+#essay-bank-showcase .lap-badge {display:inline-block;background:#96e07c;color:#123021;font-size:11px;font-weight:700;padding:2px 6px;border-radius:3px;letter-spacing:.01em}
+#essay-bank-showcase .lap-line {font-size:15px;font-weight:700;color:#2c6ed6;line-height:1.25;letter-spacing:-.01em}
+#essay-bank-showcase .lap-base {height:6px;width:148px;margin-left:-5px;background:linear-gradient(180deg,#2c2c36,#191921);border-radius:0 0 4px 4px}
+#essay-bank-showcase .thumb-play {
+  position:absolute;left:124px;top:75px;width:46px;height:31px;border:0;border-radius:9px;
+  background:#ff0000;cursor:default;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.35);
+}
+#essay-bank-showcase .thumb-play svg {width:13px;height:13px;fill:#fff}
+#essay-bank-showcase .thumb-watch {
+  position:absolute;right:8px;bottom:7px;background:#fff;border-radius:3px;
+  display:flex;align-items:center;gap:4px;padding:3px 6px;font-size:8px;color:#2b2b2b;
+}
+#essay-bank-showcase .yt-mark {width:11px;height:8px;border-radius:2px;background:#ff0000;display:flex;align-items:center;justify-content:center}
+#essay-bank-showcase .yt-mark svg {width:5px;height:5px;fill:#fff}
+
+#essay-bank-showcase svg text {font-family:var(--ui)}
+    #essay-bank-showcase a, #essay-bank-showcase button {
+      cursor: text;
+      user-select: text;
+    }
+    #essay-bank-showcase .btn-wp, #essay-bank-showcase .ed-fig {
+      cursor: default;
+    }
+    #essay-bank-showcase #winSite a.url {
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color .15s ease, color .15s ease;
+    }
+    #essay-bank-showcase #winSite a.url:hover {
+      background: #cfcac3;
+      color: #111;
+    }
+  </style>
+</head>
+<body class="py-6 px-3 sm:px-6 lg:px-8 antialiased">
+
+  <!-- Main Editorial Canvas -->
+  <main class="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden print-shadow-none">
+
+    <!-- 1. Header Banner -->
+    <header class="relative bg-brand-forest text-white py-12 px-6 sm:px-12 flex flex-col items-center justify-center text-center overflow-hidden">
+      <!-- Corner SVG Star Ornaments -->
+      <div class="absolute -bottom-6 left-6 sm:left-14 w-14 h-14 sm:w-20 sm:h-20 text-[#012b1b] opacity-70 pointer-events-none select-none">
+        <svg fill="currentColor" viewBox="0 0 500 500">
+          <path d="M500,239.7H303.6l182.3-73l-7.6-19.2l-185.4,74.2L434.1,80.5l-14.6-14.6L280.6,204.8l77.3-180.5L339,16.1 l-78.7,183.5V0h-20.6v196.4l-73-182.3l-19.2,7.6l74.2,185.4L80.5,65.9L65.9,80.5l138.9,138.9L24.3,142.1L16.1,161l183.5,78.7H0v20.6 h196.4l-182.3,73l7.6,19.2l185.4-74.2L65.9,419.5l14.6,14.6l138.9-138.9l-77.3,180.5l18.9,8.2l78.7-183.5V500h20.6V303.6l73,182.3 l19.2-7.6l-74.2-185.4l141.2,141.2l14.6-14.6L295.2,280.6l180.5,77.3l8.2-18.9l-183.5-78.7H500V239.7z"></path>
+        </svg>
+      </div>
+      <div class="absolute -bottom-4 right-8 sm:right-16 w-12 h-12 sm:w-16 sm:h-16 text-[#e5ffb8] opacity-80 pointer-events-none select-none">
+        <svg fill="currentColor" viewBox="0 0 527 500">
+          <path d="M346.7,250C451.4,215.1,526.9,116.4,526.9,0c0,0-118,0-263.5,0S0,0,0,0c0,116.4,75.5,215.1,180.2,250 C75.5,284.9,0,383.6,0,500c0,0,118,0,263.5,0s263.5,0,263.5,0C526.9,383.6,451.4,284.9,346.7,250z"></path>
+        </svg>
+      </div>
+
+      <span class="text-xs uppercase tracking-widest text-brand-limeAccent/90 font-semibold mb-2 z-10">
+        EDUCATIONAL VIDEO &amp; AI WORKFLOW · LILIE
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-normal font-canva-serif tracking-tight text-brand-limeLight drop-shadow-sm mb-3 z-10 leading-tight">
+        Lilie · Educational <span class="italic font-normal">Long-Form</span>
+      </h1>
+      <p class="text-sm sm:text-base text-white/95 max-w-2xl mb-6 z-10 font-normal">
+        教育长视频剪辑与双语字幕精校、Agent 自动化口播制作及 WordPress 官网内容发布
+      </p>
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-brand-limeLight px-5 py-2 rounded-full shadow-sm z-10">
+        <span class="text-xs sm:text-sm font-semibold text-brand-forest tracking-wide">
+          Role: 教育视频 AI 制作 · 双语字幕 · 官网内容发布
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Body Content -->
+    <div class="p-6 sm:p-12 space-y-10">
+
+      <!-- 2. Top 3-Pillar Strip -->
+      <section aria-label="核心交付模块" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-[#ECFDD0]/65 border border-[#DBF8AA] rounded-2xl p-4 text-center">
+          <div class="text-xl sm:text-2xl font-bold text-[#25965D]">AI Pipeline</div>
+          <div class="text-xs text-slate-600 mt-1 font-medium">配音与剪辑 API 化 · Agent 编排口播跟练</div>
+        </div>
+        <div class="bg-[#f7ebf8]/75 border border-[#ECA0F6]/50 rounded-2xl p-4 text-center">
+          <div class="text-xl sm:text-2xl font-bold text-[#711079]">Bilingual Sub</div>
+          <div class="text-xs text-slate-600 mt-1 font-medium">教育长视频剪辑 · 视觉排版与双语字幕精校</div>
+        </div>
+        <div class="bg-[#ECFDD0]/65 border border-[#DBF8AA] rounded-2xl p-4 text-center">
+          <div class="text-xl sm:text-2xl font-bold text-[#25965D]">WordPress</div>
+          <div class="text-xs text-slate-600 mt-1 font-medium">课程专题页维护 · 视频与图文同步更新</div>
+        </div>
+      </section>
+
+      <!-- 3. Single Section: Workflow & Deliverables -->
+      <section class="space-y-6">
+        <h2 class="text-2xl sm:text-3xl font-canva-serif text-brand-plum font-normal js-sec" id="sec-lilie-education-01">
+          01. Workflow &amp; Deliverables <span class="text-lg sm:text-xl font-sans text-slate-500 font-normal">/ 工作流与交付</span>
+        </h2>
+
+        <ul class="space-y-3 text-sm text-slate-700 leading-relaxed">
+          <li class="flex items-start gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-forest mt-2 shrink-0"></span>
+            <span><strong class="text-slate-900">视频与双语字幕精校：</strong>负责长视频教育内容剪辑、画面视觉排版及双语字幕制作。</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-plum mt-2 shrink-0"></span>
+            <span><strong class="text-slate-900">教育视频 AI 制作：</strong>把配音与剪辑抽象为底层 API 节点，通过 Agent 编排制作口播跟练视频。</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-forest mt-2 shrink-0"></span>
+            <span><strong class="text-slate-900">网页内容维护：</strong>基于 WordPress 进行课程网页的内容更新与视频挂载。</span>
+          </li>
+        </ul>
+
+        <!-- Self-Contained WordPress Publishing Showcase (No Black Frame) -->
+        <!-- ===== icon sprite ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="i-chev-d" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+  <symbol id="i-chev-u" viewBox="0 0 24 24"><polyline points="6 15 12 9 18 15"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-reload" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><polyline points="20 4 20 8 16 8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></symbol>
+  <symbol id="i-side" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="9" y1="5" x2="9" y2="19"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4"/><polyline points="8 8 12 4 16 8"/><path d="M5 13v6h14v-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-tabs" viewBox="0 0 24 24"><rect x="4" y="7" width="12" height="13" rx="2"/><path d="M8 7V4h12v13h-3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></symbol>
+  <symbol id="i-comment" viewBox="0 0 24 24"><path d="M20 15a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 2.9 2.6v1.4"/><line x1="12.4" y1="16.4" x2="12.4" y2="16.5"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 4H6l4-4z"/><line x1="12" y1="13" x2="12" y2="21"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><polyline points="21 16 16 11 5 19"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><polyline points="14 3 14 8 19 8"/></symbol>
+  <symbol id="i-bubble" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3 1-4a8 8 0 1 1 17-7z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M18.7 5.3l-1.9 1.9M7.2 16.8l-1.9 1.9"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c0-3.8 3.4-5.8 7.5-5.8s7.5 2 7.5 5.8"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M15 4a5 5 0 0 0-4 8l-7 7 3 3 7-7a5 5 0 0 0 6-6l-3 3-3-1-1-3z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><polyline points="8 7 3 12 8 17"/><path d="M3 12h11a5 5 0 0 1 0 10h-2"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><polyline points="16 7 21 12 16 17"/><path d="M21 12H10a5 5 0 0 0 0 10h2"/></symbol>
+  <symbol id="i-kebab" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.7" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-desktop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></symbol>
+</svg>
+        <div id="essay-bank-showcase">
+          <div class="stage" id="essayBankStage">
+            
+
+  <!-- ================= WINDOW 1 : WP ADMIN ================= -->
+  <section class="win" id="winAdmin">
+    <div class="chrome">
+      <div class="tl"><i></i><i></i><i></i></div>
+      <div class="cbtns">
+        <svg class="ic"><use href="#i-side"/></svg>
+        <svg class="ic"><use href="#i-chev-l"/></svg>
+        <svg class="ic"><use href="#i-chev-r"/></svg>
+        <svg class="ic"><use href="#i-shield"/></svg>
+      </div>
+<div class="url"><svg class="ic"><use href="#i-lock"/></svg><span>IELTS Essay Bank</span><svg class="ic rl"><use href="#i-reload"/></svg></div>
+      <div class="cright">
+        <svg class="ic"><use href="#i-share"/></svg>
+        <svg class="ic"><use href="#i-plus"/></svg>
+        <svg class="ic"><use href="#i-tabs"/></svg>
+      </div>
+    </div>
+
+    <div class="adminbar">
+      <div class="ab-wp">W</div>
+      <div class="ab-item"><svg class="ic"><use href="#i-dash"/></svg></div>
+      <div class="ab-item"><svg class="ic"><use href="#i-search"/></svg><span>16K</span></div>
+      <div class="ab-item"><svg class="ic"><use href="#i-comment"/></svg><span>2,281</span></div>
+      <div class="ab-item"><svg class="ic"><use href="#i-plus"/></svg><span>New</span></div>
+      <div class="ab-item"><svg class="ic"><use href="#i-help"/></svg></div>
+      <div class="ab-right">
+        <div class="ab-badge">Temporary Access</div>
+        <div class="ab-item">Howdy, 1359789060</div>
+        <!-- 替换头像：改 src 即可，object-position 调脸部位置 -->
+        <img class="ab-avatar" alt=""
+             src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=64&h=64&q=70"
+             data-fb="https://picsum.photos/id/64/64/64">
+      </div>
+    </div>
+
+    <div class="admin-body">
+      <nav class="wp-side">
+        <a class="active" href="#"><svg class="ic"><use href="#i-dash"/></svg>Dashboard</a>
+        <a><svg class="ic"><use href="#i-pin"/></svg>Posts</a>
+        <a><svg class="ic"><use href="#i-img"/></svg>Media</a>
+        <a><svg class="ic"><use href="#i-doc"/></svg>Pages</a>
+        <a><svg class="ic"><use href="#i-bubble"/></svg>Comments<span class="wp-count">2,281</span></a>
+        <a><svg class="ic"><use href="#i-comment"/></svg>Comment Tools</a>
+        <a><svg class="ic"><use href="#i-person"/></svg>Profile</a>
+        <a><svg class="ic"><use href="#i-tool"/></svg>Tools</a>
+        <a><svg class="ic"><use href="#i-check"/></svg>Yoast SEO</a>
+        <a><svg class="ic"><use href="#i-gear"/></svg>Kadence</a>
+        <a><svg class="ic"><use href="#i-chev-l"/></svg>Collapse Menu</a>
+      </nav>
+
+      <main class="wp-main">
+        <div class="wp-tools">
+          <span>Screen Options <svg class="ic"><use href="#i-chev-d"/></svg></span>
+          <span>Help <svg class="ic"><use href="#i-chev-d"/></svg></span>
+        </div>
+        <h1 class="wp-h1">Dashboard</h1>
+
+        <div class="wp-cols">
+          <div class="wp-col">
+            <div class="card">
+              <div class="card-h">At a Glance
+                <div class="chevs"><svg class="ic"><use href="#i-chev-u"/></svg><svg class="ic"><use href="#i-chev-d"/></svg><svg class="ic"><use href="#i-chev-u"/></svg></div>
+              </div>
+              <div class="glance">
+                <div class="gl-item"><svg class="ic"><use href="#i-pin"/></svg><a>213 Published posts</a></div>
+                <div class="gl-item"><svg class="ic"><use href="#i-doc"/></svg><a>23 Published pages</a></div>
+                <div class="gl-item"><svg class="ic"><use href="#i-bubble"/></svg><a>2,739 Comments</a></div>
+                <div class="gl-item"><svg class="ic"><use href="#i-comment"/></svg><a>2,281 Comments in moderation</a></div>
+                <div class="gl-note">WordPress 7.1 running Kadence theme.</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-h">Activity
+                <div class="chevs"><svg class="ic"><use href="#i-chev-u"/></svg><svg class="ic"><use href="#i-chev-d"/></svg><svg class="ic"><use href="#i-chev-u"/></svg></div>
+              </div>
+              <div>
+                <div class="act-head">Recently Published</div>
+                <div class="act-row"><time>Dec 29th 2025, 6:56 pm</time><a>The Charts Below Give Information About a Public Library in a Town Called Little Chalfont</a></div>
+                <div class="act-row"><time>Oct 25th 2025, 12:37 am</time><a>The First Table Below Shows Changes in the Total Population of New York City From 1800 to 2000</a></div>
+                <div class="act-row"><time>Oct 3rd 2025, 5:53 pm</time><a>In many countries nowadays consumers can go to a supermarket and buy food produced all over the world.</a></div>
+                <div class="act-row"><time>Sep 26th 2025, 11:37 pm</time><a>Some people have decided to reduce the number of times they fly every year or to stop flying altogether.</a></div>
+                <div class="act-row"><time>Sep 24th 2025, 12:07 am</time><a>Many aspects of the way people dress today are influenced by global fashion trends.</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wp-col">
+            <div class="card">
+              <div class="card-h">Quick Draft
+                <div class="chevs"><svg class="ic"><use href="#i-chev-u"/></svg><svg class="ic"><use href="#i-chev-d"/></svg><svg class="ic"><use href="#i-chev-u"/></svg></div>
+              </div>
+              <div class="draft">
+                <label>Title</label>
+                <input type="text">
+                <label>Content</label>
+                <textarea>What's on your mind?</textarea>
+                <button class="btn-wp">Save Draft</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-h">WordPress Events and News
+                <div class="chevs"><svg class="ic"><use href="#i-chev-u"/></svg><svg class="ic"><use href="#i-chev-d"/></svg><svg class="ic"><use href="#i-chev-u"/></svg></div>
+              </div>
+              <div class="news">
+                <p>Attend an upcoming event near you. <a style="display:inline">Select location</a></p>
+                <div class="hl">There are no events scheduled near you at the moment. Would you like to organize a WordPress event?</div>
+                <a>AI Creates Opportunity While Artists Ship at WordCamp US 2026</a>
+                <a>WordPress 7.1 “Mary Lou”</a>
+                <a>Open Channels FM: Linux Foundation Proposes OpenMDW AI License as Debian and Bitcoin Tackle Open Source Security</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- ================= WINDOW 2 : BLOCK EDITOR ================= -->
+  <section class="win" id="winEditor">
+    <div class="chrome">
+      <div class="tl"><i></i><i></i><i></i></div>
+      <div class="cbtns">
+        <svg class="ic"><use href="#i-side"/></svg>
+        <svg class="ic"><use href="#i-chev-l"/></svg>
+        <svg class="ic"><use href="#i-chev-r"/></svg>
+        <svg class="ic"><use href="#i-shield"/></svg>
+      </div>
+<div class="url"><svg class="ic"><use href="#i-lock"/></svg><span>IELTS Essay Bank</span><svg class="ic rl"><use href="#i-reload"/></svg></div>
+      <div class="cright">
+        <svg class="ic"><use href="#i-share"/></svg>
+        <svg class="ic"><use href="#i-plus"/></svg>
+        <svg class="ic"><use href="#i-tabs"/></svg>
+      </div>
+    </div>
+
+    <div class="ed-bar">
+      <svg class="ic"><use href="#i-chev-l"/></svg>
+      <div class="ed-plus"><svg class="ic"><use href="#i-plus"/></svg></div>
+      <svg class="ic"><use href="#i-undo"/></svg>
+      <svg class="ic"><use href="#i-redo"/></svg>
+      <svg class="ic"><use href="#i-list"/></svg>
+      <div class="ed-lib"><svg class="ic"><use href="#i-list"/></svg>Design Library</div>
+      <div class="ed-title-pill">IELTS Speaking Part 3 Topics: Sepmebe…&nbsp;&nbsp;—&nbsp;&nbsp;Post</div>
+      <div class="ed-right">
+        <span class="ed-save">Save draft</span>
+        <svg class="ic"><use href="#i-desktop"/></svg>
+        <svg class="ic"><use href="#i-search"/></svg>
+        <svg class="ic"><use href="#i-undo"/></svg>
+        <svg class="ic"><use href="#i-list"/></svg>
+        <svg class="ic"><use href="#i-eye"/></svg>
+        <span class="ed-pub">Publish</span>
+        <svg class="ic"><use href="#i-kebab"/></svg>
+      </div>
+    </div>
+
+    <div class="ed-body">
+      <div class="ed-content">
+        <p class="ed-lead">Below are IELTS Speaking Part 3 topics for September–December 2026. Click the “+” icon to view the questions and answers.</p>
+        <div class="acc">
+          <div class="acc-row">Planning and decisions <svg class="ic"><use href="#i-plus"/></svg></div>
+          <div class="acc-row">Routines and preparation <svg class="ic"><use href="#i-plus"/></svg></div>
+          <div class="acc-row">Jobs <svg class="ic"><use href="#i-plus"/></svg></div>
+          <div class="acc-row">Ambition <svg class="ic"><use href="#i-plus"/></svg></div>
+          <div class="acc-row">Getting up early <svg class="ic"><use href="#i-plus"/></svg></div>
+        </div>
+      </div>
+
+      <aside class="ed-side">
+        <div class="ed-tabs"><b>Post</b><span>Block</span></div>
+        <div class="ed-doc">
+          <svg class="ic"><use href="#i-doc"/></svg>
+          <p>IELTS Speaking Part 3 Topics: September–December 2026 Forecast</p>
+        </div>
+        <button class="ed-fig">Set featured image</button>
+        <a class="ed-link" href="#">Add an excerpt…</a>
+        <p class="ed-meta">26,593 words, 141 minutes read time.<br>Last edited a second ago.</p>
+        <div class="ed-rows">
+          <div class="ed-row"><span>Status</span><b class="draft-tag"><i class="dot"></i>Draft</b></div>
+          <div class="ed-row"><span>Publish</span><a>Immediately</a></div>
+          <div class="ed-row"><span>Slug</span><a>ielts-speaking-part-3-topics-septemberdecember-2026-forecast</a></div>
+          <div class="ed-row"><span>Author</span><a>Lillie</a></div>
+          <div class="ed-row"><span>Discussion</span><a>Comments only</a></div>
+          <div class="ed-row"><span>Revisions</span><a>47</a></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= WINDOW 3 : FRONT ARTICLE ================= -->
+  <section class="win" id="winSite">
+    <div class="chrome">
+      <div class="tl"><i></i><i></i><i></i></div>
+      <div class="cbtns">
+        <svg class="ic"><use href="#i-side"/></svg>
+        <svg class="ic"><use href="#i-chev-l"/></svg>
+        <svg class="ic"><use href="#i-chev-r"/></svg>
+        <svg class="ic"><use href="#i-shield"/></svg>
+      </div>
+      <a href="https://www.ieltsessaybank.com/speaking-part-3/" target="_blank" rel="noopener noreferrer" class="url" title="打开线上原网页">
+        <svg class="ic"><use href="#i-lock"/></svg>
+        <span>ieltsessaybank.com/speaking-part-3/</span>
+        <span style="margin-left:4px;font-size:11px;opacity:.75;">↗</span>
+      </a>
+      <div class="cright">
+        <svg class="ic"><use href="#i-share"/></svg>
+        <svg class="ic"><use href="#i-plus"/></svg>
+        <svg class="ic"><use href="#i-tabs"/></svg>
+      </div>
+    </div>
+
+    <div class="site-nav">
+      <div class="logo">ielts <em>Essay Bank</em></div>
+      <div class="site-links">
+        <span>IELTS Book Samples <svg class="ic"><use href="#i-chev-d"/></svg></span>
+        <span>Task 3 <svg class="ic"><use href="#i-chev-d"/></svg></span>
+        <span>Charts <svg class="ic"><use href="#i-chev-d"/></svg></span>
+        <span>Letters <svg class="ic"><use href="#i-chev-d"/></svg></span>
+        <span>Speaking Forecast <svg class="ic"><use href="#i-chev-d"/></svg></span>
+      </div>
+      <div class="site-search"><span>Search...</span><svg class="ic"><use href="#i-search"/></svg></div>
+    </div>
+
+    <div class="site-main">
+      <div class="site-col">
+        <h1 class="post-title">IELTS Speaking Part 3 Topics: September–December 2026 Forecast</h1>
+        <div class="rule"></div>
+        <div class="upd"><svg class="ic"><use href="#i-cal"/></svg>Last updated on August 20, 2026</div>
+
+        <!-- 真实 YouTube 视频内嵌 -->
+        <div class="thumb" style="background:#000;">
+          <iframe
+            src="https://www.youtube.com/embed/tOOpus8xSVU"
+            title="Lilie Educational Long-Form Video"
+            style="width:100%;height:100%;border:0;display:block;"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <p class="post-lead">Below are IELTS Speaking Part 3 topics for September–December 2026. Click the “+” icon to view the questions and answers.</p>
+      </div>
+    </div>
+  </section>
+
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Footer Banner -->
+    <footer class="relative bg-brand-forest text-white py-10 px-6 sm:px-12 flex flex-col items-center justify-center text-center overflow-hidden">
+      <p class="text-xl sm:text-2xl font-canva-serif text-brand-limeLight max-w-xl leading-snug mb-5 z-10">
+        Explore more <span class="italic font-normal">video production</span> &amp; <span class="italic font-normal">content operations</span> work.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3 z-10">
+        <a href="/work" class="bg-brand-limeLight hover:bg-white text-brand-forest font-bold text-xs sm:text-sm px-5 py-2 rounded-full shadow-sm transition">
+          浏览全部媒体作品库 (/work) →
+        </a>
+        <a href="/projects" class="bg-brand-forestDark/80 hover:bg-brand-forestDark text-brand-limeLight border border-brand-limeAccent/40 font-semibold text-xs sm:text-sm px-5 py-2 rounded-full transition">
+          返回项目列表 (/projects)
+        </a>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+  (function(){
+    var wrap = document.getElementById('essay-bank-showcase');
+    var stage = document.getElementById('essayBankStage');
+    function fit(){
+      if (!wrap || !stage) return;
+      var s = wrap.clientWidth / 1600;
+      stage.style.transform = 'scale(' + s + ')';
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    if (typeof ResizeObserver !== 'undefined' && wrap) {
+      new ResizeObserver(fit).observe(wrap);
+    }
+
+    document.querySelectorAll('#essay-bank-showcase img[data-fb]').forEach(function(img){
+      img.addEventListener('error', function(){
+        var fb = img.getAttribute('data-fb');
+        if (fb){ img.removeAttribute('data-fb'); img.src = fb; }
+        else { img.style.visibility = 'hidden'; }
+      });
+      if (img.complete && img.naturalWidth === 0) img.dispatchEvent(new Event('error'));
+    });
+  })();
+  </script>
+</body>
+</html>
