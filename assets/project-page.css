@@ -32,3 +32,14 @@
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-card);
 }
+
+/* 窄屏：让案例正文的白色卡片左右贴到屏幕边缘（容器 18px 内边距被抵消），
+   文字自身的内边距仍由案例 HTML 自己控制。 */
+@media (max-width: 720px) {
+  .ppanel.is-on > main {
+    margin-left: -18px;
+    margin-right: -18px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
