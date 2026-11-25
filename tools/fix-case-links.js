@@ -21,11 +21,17 @@ const MAP = {
 const RETARGET = [
   { text: '观看回放', slug: MAP['ad-webinar-replay'] },
   { text: '观看白板动画', slug: MAP['ad-whiteboard-animation'] },
+  // 行上下文写明「Cyagen Talk 完整版 / 11m·9m 切片」，库里母片只有这一部（AD/Tau 主题）
+  { text: '观看完整成片', slug: 'humanized-tau-model-alzheimers' },
+  { text: '11m 版', slug: 'humanized-tau-model-alzheimers' },
+  { text: '9m 版', slug: 'humanized-tau-model-alzheimers' },
+  // 行上下文直接引用了标题原文，库里一字不差的那条
+  { text: '观看短片', slug: 'tau-isoform-humanized-mouse-model' },
 ];
 function retargetByText(h, text, slug) {
   const re = /<a\b[^>]*href="\/work\/"[^>]*>([\s\S]{0,260}?)<\/a>/gi;
   return h.replace(re, (whole, inner) => {
-    if (!inner.includes('<' + 'span>' + text + '</span>')) return whole;
+    if (!inner.includes(text)) return whole;
     return whole.replace('href="/work/"', 'href="/work/' + slug + '"');
   });
 }
