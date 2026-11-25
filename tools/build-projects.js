@@ -20,7 +20,7 @@ const PROJECTS = [
   { n: '01', slug: '01-content-growth', name: '内容增长', file: '01-content-growth.html' },
   { n: '02', slug: '02-omnichannel-growth', name: '整合营销', file: '02-omnichannel-growth.html' },
   { n: '03', slug: '03-sales-enablement', name: '销售赋能', file: '03-sales-enablement.html' },
-  { n: '04', slug: '04-video-production', name: '视频创作', file: null },
+  { n: '04', slug: '04-video-production', name: '视频创作', file: null, href: '/work/' },
   { n: '05', slug: '05-lilie-education', name: '教育长视频', file: '05-lilie-education.html' },
   { n: '06', slug: '06-traditional-media', name: '传统媒体', file: '06-traditional-media.html' },
 ];
@@ -198,6 +198,8 @@ const PAGE_JS = `
     });
     var p = LIST.filter(function (x) { return x.n === n; })[0];
     if (!p) return;
+    // 指定了外链的案例（如 04）：直接跳走
+    if (p.href && !opts.silent) { window.location.href = p.href; return; }
     if (opts.silent && panel.dataset.slug === p.slug) return;   // 已是当前案例，仅切 UI
     if (panel.dataset.slug !== p.slug) {
       panel.dataset.slug = p.slug;       // 先标记，避免重复触发
@@ -329,6 +331,12 @@ function tocBar() {
 function tabs(activeSlug) {
   return PROJECTS.map((p) => {
     const on = p.slug === activeSlug ? ' is-on' : '';
+    // 04 这类只给跳转、没有详情页的：渲染成链接而不是按钮
+    if (p.href) {
+      return `      <a class="ptab${on}" id="tab-${p.n}" data-n="${p.n}" data-slug="${p.slug}" href="${p.href}">
+        <span class="ptab__num">${p.n}</span><span class="ptab__name">　${p.name}</span>
+      </a>`;
+    }
     const sel = p.slug === activeSlug ? 'true' : 'false';
     return `      <button class="ptab${on}" id="tab-${p.n}" role="tab" aria-selected="${sel}" aria-controls="panel-${p.n}" data-n="${p.n}" data-slug="${p.slug}" type="button">
         <span class="ptab__num">${p.n}</span><span class="ptab__name">　${p.name}</span>

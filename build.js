@@ -519,14 +519,14 @@ function buildProjectSection() {
   const out = ['<div class="proj">'];
   if (title) out.push('  <img class="proj__title" src="' + externalize(title.src) + '" alt="' + esc(title.alt) + '">');
 
-  const PROJECT_SLUGS = ['01-content-growth', '02-omnichannel-growth', '03-sales-enablement',
-    '04-video-production', '05-lilie-education', '06-traditional-media'];
+  /* 04 暂时不写详情页，直接去作品墙 */
+  const PROJECT_HREFS = ['/project/01-content-growth/', '/project/02-omnichannel-growth/',
+    '/project/03-sales-enablement/', '/work/', '/project/05-lilie-education/', '/project/06-traditional-media/'];
 
   out.push('  <ol class="proj__list">');
   items.forEach((it, i) => {
-    const slug = PROJECT_SLUGS[i] || '';
     out.push('    <li>');
-    out.push('      <a class="proj__item" href="' + (slug ? '/project/' + slug + '/' : '#projects') + '">');
+    out.push('      <a class="proj__item" href="' + (PROJECT_HREFS[i] || '#projects') + '">');
     if (it.num) out.push('      <img class="proj__num" src="' + externalize(it.num.src) + '" alt="">');
     out.push('      <div class="proj__body">');
     out.push('        <h3 class="proj__head">' + esc(it.head) + '</h3>');
