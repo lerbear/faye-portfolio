@@ -627,8 +627,23 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
 
 /* ============ 项目区 + Work 区：共用一张连续背景 ============ */
 /* 两段各自 background-size:cover 时，同一张图在两段里缩放/对位不同，拼接处会露出一道“拼贴缝”。
-   现在把背景提到外层容器，两段只留透明底，接缝消失。换色/换图仍只需改这一张。 */
-.bgstack { background: #bfe3cf url(__PROJBG__) center top / cover no-repeat; }
+   现在把背景提到外层容器，两段只留透明底，接缝消失。换色/换图仍只需改这一张。
+
+   上面再叠一层「纸张纹理」：256 中性灰无缝贴图，mix-blend-mode: soft-light，
+   只加触感、不动品牌色（柔光对中间调几乎不改变色相）。 */
+.bgstack {
+  position: relative;
+  background: #b3d8c1 url(__PROJBG__) center top / cover no-repeat;
+}
+.bgstack::before {
+  content: "";
+  position: absolute; inset: 0; z-index: 0;
+  background: url("/assets/paper-texture.png") repeat;
+  background-size: 120px 120px;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+.bgstack > * { position: relative; z-index: 1; }
 .projects, .work { background: transparent; color: #14301f; padding: 96px 48px 120px; }
   .work__inner { max-width: 820px; margin: 0 auto; text-align: center; }
   /* 方案 A：绿底透上来，文件夹居中（不加卡片） */
