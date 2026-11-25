@@ -50,12 +50,16 @@
 @media (hover: hover) and (pointer: fine) {
   .ppanel a { position: relative; }
   .wpb {
+    display: block;               /* 必须显式打开：默认是 display:none */
     position: absolute;
     left: 50%;
     bottom: calc(100% + 12px);
     transform: translateX(-50%) translateY(6px);
+    width: 220px;
     width: clamp(220px, 22vw, 340px);
+    max-width: 80vw;
     aspect-ratio: 16 / 9;
+    height: auto;
     border-radius: 12px;
     overflow: hidden;
     background: #fff;
