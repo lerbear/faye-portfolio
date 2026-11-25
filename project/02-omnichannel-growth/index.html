@@ -325,8 +325,10 @@ YouTube Ads · 9.15–11.03
             </div>
           </div>
 
-          <div class="w-full h-56 my-1 relative">
-            <canvas id="trafficChart" width="1064" height="298" style="display: block; box-sizing: border-box; height: 224px; width: 798.5px;"></canvas>
+          <div class="chart-scroll w-full my-1">
+            <div class="chart-inner relative">
+              <canvas id="trafficChart"></canvas>
+            </div>
           </div>
           <p class="text-xs italic text-center w-full text-slate-500 pt-1">
             8 月 17 日前页面自然访问接近 0；随 8 月底 Webinar 预热与 Cyagen Talk 视频上线，单周流量连续两周冲上 15,558 与 15,350 高位</p>
@@ -352,7 +354,7 @@ YouTube Ads · 9.15–11.03
               </span>
             </div>
             <div class="w-full h-56 my-1 relative">
-              <canvas id="leadsChart" width="511" height="298" style="display: block; box-sizing: border-box; height: 224px; width: 383.3px;"></canvas>
+              <canvas id="leadsChart"></canvas>
             </div>
             <p class="text-xs italic text-center w-full text-slate-500 pt-3">
               活动线索总数从 71 条增至 142 条（+100%），已转化线索由 7 条跃升至 22 条，转化率提升至 15.49%。
@@ -376,7 +378,7 @@ YouTube Ads · 9.15–11.03
               </span>
             </div>
             <div class="w-full h-56 my-1 relative">
-              <canvas id="mqlSqlChart" width="511" height="298" style="display: block; box-sizing: border-box; height: 224px; width: 383.3px;"></canvas>
+              <canvas id="mqlSqlChart"></canvas>
             </div>
             <p class="text-xs italic text-center w-full text-slate-500 pt-3">
               2025 下半年全渠道内容上线后，SQL 转化效率显著高于 2024 年基准（26.09%），累计沉淀 10 个企业客户 SQL。
@@ -617,6 +619,34 @@ YouTube Ads · 9.15–11.03
             },
             plugins: [trafficPeakPlugin]
           });
+
+          // 宽屏（尤其手机）：图表区可左右滑动，初始焦点对准「有数据的那段」（波峰）
+          const trafficScroll = trafficEl && trafficEl.closest('.chart-scroll');
+          let trafficFocusTimer = null;
+          const focusTraffic = () => {
+            if (!trafficScroll || !trafficChart) return;
+            const px = trafficChart.scales.x.getPixelForValue(7);   // 「预热波峰」那个点
+            const target = Math.max(0, px - trafficScroll.clientWidth / 2);
+            trafficScroll.scrollLeft = target;
+          };
+          // 图表尺寸稳定下来之前会经历几次重排（早对焦可能被夹回 0），所以：
+          // 多次补对 + 容器尺寸变化时再对一次
+          [60, 300, 700, 1300].forEach((ms) => setTimeout(focusTraffic, ms));
+          window.addEventListener('load', focusTraffic);
+          if (typeof ResizeObserver !== 'undefined') {
+            new ResizeObserver(() => {
+              if (trafficScroll && trafficScroll.clientWidth < 600) focusTraffic();
+            }).observe(trafficScroll);
+          }
+          window.addEventListener('resize', () => {
+            clearTimeout(trafficFocusTimer);
+            trafficFocusTimer = setTimeout(() => { if (trafficScroll.clientWidth < 600) focusTraffic(); }, 160);
+          });
+          // 最可靠的一次：图表动画播完（尺寸稳定）后再对焦
+          try {
+            trafficChart.options.animation = Object.assign({}, trafficChart.options.animation || {}, { onComplete: focusTraffic });
+            trafficChart.update();
+          } catch (e) { /* 老版本 Chart.js 没有该钩子就靠上面的兜底 */ }
         }
 
         // ==========================================
@@ -1171,6 +1201,7 @@ body.about-open { overflow: hidden; }
         window.dispatchEvent(new Event('load'));
       }, 100);
       PTOC.refresh();
+      focusWideChart();
       if (cb) cb();
     };
     if (cache[slug]) { done(cache[slug]); return; }
@@ -1298,6 +1329,23 @@ body.about-open { overflow: hidden; }
     };
     document.onkeydown = function (e) { if (e.key === 'Escape') close(); };
   };
+
+  /* ---------- 宽图表（.chart-scroll）自动对焦到波峰，避免窄屏只看到平段 ---------- */
+  function focusWideChart() {
+    var sc = document.querySelector('.ppanel.is-on .chart-scroll');
+    if (!sc) return;
+    var cv = sc.querySelector('canvas');
+    var ch = cv && window.Chart && window.Chart.getChart(cv);
+    if (!ch || !ch.scales || !ch.scales.x) return;
+    var px = ch.scales.x.getPixelForValue(7);          // 「预热波峰」那个点
+    sc.scrollLeft = Math.max(0, px - sc.clientWidth / 2);
+  }
+  setTimeout(focusWideChart, 400);
+  window.addEventListener('load', focusWideChart);
+  window.addEventListener('resize', function () {
+    clearTimeout(window.__fwc);
+    window.__fwc = setTimeout(focusWideChart, 160);
+  });
 
   window.PTOC = PTOC;
   PTOC.refresh();

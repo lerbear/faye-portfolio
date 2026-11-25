@@ -603,6 +603,7 @@ body.about-open { overflow: hidden; }
         window.dispatchEvent(new Event('load'));
       }, 100);
       PTOC.refresh();
+      focusWideChart();
       if (cb) cb();
     };
     if (cache[slug]) { done(cache[slug]); return; }
@@ -730,6 +731,23 @@ body.about-open { overflow: hidden; }
     };
     document.onkeydown = function (e) { if (e.key === 'Escape') close(); };
   };
+
+  /* ---------- 宽图表（.chart-scroll）自动对焦到波峰，避免窄屏只看到平段 ---------- */
+  function focusWideChart() {
+    var sc = document.querySelector('.ppanel.is-on .chart-scroll');
+    if (!sc) return;
+    var cv = sc.querySelector('canvas');
+    var ch = cv && window.Chart && window.Chart.getChart(cv);
+    if (!ch || !ch.scales || !ch.scales.x) return;
+    var px = ch.scales.x.getPixelForValue(7);          // 「预热波峰」那个点
+    sc.scrollLeft = Math.max(0, px - sc.clientWidth / 2);
+  }
+  setTimeout(focusWideChart, 400);
+  window.addEventListener('load', focusWideChart);
+  window.addEventListener('resize', function () {
+    clearTimeout(window.__fwc);
+    window.__fwc = setTimeout(focusWideChart, 160);
+  });
 
   window.PTOC = PTOC;
   PTOC.refresh();
