@@ -770,7 +770,18 @@ function openDetail(v) {
   el.detailClose.focus({ preventScroll: true });
 }
 
-function closeDetail() {
+// 本次会话第一次进入作品墙的来源页（同源才用来"关闭即回去"）；sessionStorage 里只存一次
+let entryRef = '';
+try {
+  entryRef = sessionStorage.getItem('faye-wall-entry-ref') || '';
+  if (!entryRef) {
+    entryRef = document.referrer || '';
+    sessionStorage.setItem('faye-wall-entry-ref', entryRef);
+  }
+} catch (e) { /* 无 sessionStorage 时退化为空 */ }
+
+// 关闭详情
+function closeDetail(back) {
   if (el.detail.hidden) return;
   resetStage();
   el.detail.hidden = true;
@@ -781,6 +792,13 @@ function closeDetail() {
   // 放大态不持久化：关闭即恢复缩小
   el.detail.classList.remove('detail--zoomed', 'detail--playing', 'detail--vertical');
   el.stripTrack.innerHTML = '';
+
+  // 若从站内页面（例如 /project/<案例>）点进来，关闭即回到那一页；
+  // 没有来源（直接输入/分享链接）就回到作品墙列表
+  if (back !== false && entryRef && entryRef.indexOf(location.origin) === 0) {
+    try { location.assign(entryRef); } catch (e) { /* 忽略 */ }
+    return;
+  }
 
   // 地址栏退回首页
   try {
@@ -1474,11 +1492,11 @@ el.stageZoom.setAttribute('aria-label', zoomed ? '缩小' : '放大');
   });
 
   // 浏览器前进/后退：路径回到首页就关详情，路径是作品就打开
-  window.addEventListener('popstate', () => {
-    const v = routeFromPath();
-    if (v) openDetail(v);
-    else if (!el.detail.hidden) closeDetail();
-  });
+window.addEventListener('popstate', () => {
+const v = routeFromPath();
+if (v) openDetail(v);
+else if (!el.detail.hidden) closeDetail(false);   // 浏览器自己的前进/后退：只关详情，不跳走
+});
 
   // 窗口尺寸变化 → 重排
   let rt;
