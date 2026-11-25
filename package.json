@@ -12,7 +12,8 @@
     "media": "node tools/extract-media.js",
     "build": "npm run css && node build.js && npm run anchors && npm run links && npm run media && npm run projects",
     "stage": "node tools/make-deploy.js",
-    "preview": "node serve.js"
+    "preview": "node serve.js",
+    "paper": "python tools/make-paper-texture.py"
   },
   "keywords": [],
   "author": "",
