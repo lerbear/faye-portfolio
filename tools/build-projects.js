@@ -42,26 +42,32 @@ function fragment(file) {
   })(ast);
   if (!article) throw new Error('找不到 <main>：' + file);
 
-  // main 之外、含 chart 的内联脚本（图表初始化）
+  // main 之外的东西：这份案例自带的 <style>（演示区样式往往写在 head 里）+ 内联脚本
+  const extraStyles = [];
   const tailScripts = [];
+  const wrap = (n) => serialize({ nodeName: '#document-fragment', attrs: [], childNodes: [n] });
   (function collect(node) {
     if (!node || !node.childNodes) return;
     for (const c of node.childNodes) {
       if (c === article) continue;
-      if (c.tagName === 'script') {
-        // parse5 的 serialize 只输出子节点，包一层才能保留 <script> 外壳
-        const s = serialize({ nodeName: '#document-fragment', attrs: [], childNodes: [c] });
-        if (/chart/i.test(s)) tailScripts.push(s);
+      if (c.tagName === 'style') {
+        const s = wrap(c);
+        if (s.trim()) extraStyles.push(s);
+      } else if (c.tagName === 'script') {
+        const s = wrap(c);
+        if (/src=/.test(s)) continue;                 // 外链库不搬（页面头部统一提供本地版）
+        if (/tailwind\.config/i.test(s)) continue;    // CDN 时代的配置不需要了
+        if (!s.trim()) continue;
+        tailScripts.push(s);
       } else collect(c);
     }
   })(ast);
 
-  // parse5 的 serialize(node) 只序列化子节点 → 包一层再取
-  const wrapper = { nodeName: '#document-fragment', attrs: [], childNodes: [article] };
-  let body = serialize(wrapper);
+  let body = serialize({ nodeName: '#document-fragment', attrs: [], childNodes: [article] });
   body = body.replace(/<script[^>]*src="https:\/\/cdn\.tailwindcss\.com[^"]*"[^>]*><\/script>/g, '');
   body = body.replace(/https:\/\/cdn\.jsdelivr\.net\/npm\/chart\.js@[^"]+/g, '/assets/vendor/chart.umd.min.js');
-  if (tailScripts.length) body += '\n' + tailScripts.join('\n');
+  const extras = extraStyles.concat(tailScripts);
+  if (extras.length) body += '\n' + extras.join('\n');
   return body.trim();
 }
 

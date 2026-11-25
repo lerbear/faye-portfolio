@@ -448,7 +448,21 @@
     </footer>
 
   </main>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+      background-color: #f3f5f4;
+      color: #1f2937;
+    }
+    .font-canva-serif {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    @media print {
+      body { background: transparent !important; }
+      .no-print { display: none !important; }
+      .print-shadow-none { box-shadow: none !important; border: none !important; }
+    }
+  </style>
 <script>
     window.addEventListener('DOMContentLoaded', () => {
       try {

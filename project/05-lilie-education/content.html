@@ -370,3 +370,258 @@
     </footer>
 
   </main>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+      background-color: #f3f5f4;
+      color: #1f2937;
+    }
+    .font-canva-serif {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    @media print {
+      body { background: transparent !important; }
+      .no-print { display: none !important; }
+      .print-shadow-none { box-shadow: none !important; border: none !important; }
+    }
+
+    /* ===== Scoped Self-Contained IELTS Essay Bank Component (Light Mode, No Black Box) ===== */
+    #essay-bank-showcase {
+      --chrome-a:#f4f1ee; --chrome-b:#e4dfda;
+      --wp-dark:#1d2327; --wp-blue:#2271b1; --wp-bg:#f0f0f1;
+      --wp-border:#c3c4c7; --wp-red:#d63638;
+      --ed-blue:#3858e9;
+      --teal:#2b9fc6; --teal-soft:#a9d9ec;
+      --muted:#787c82;
+      --ui:"DM Sans",-apple-system,sans-serif;
+      --serif:"Source Serif 4",Georgia,serif;
+      --display:"Playfair Display",Georgia,serif;
+      --script:"Kaushan Script",cursive;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: transparent;
+      font-family: var(--ui);
+      -webkit-font-smoothing: antialiased;
+    }
+    #essay-bank-showcase * {
+      box-sizing: border-box;
+    }
+    #essay-bank-showcase .stage {
+      width: 1600px;
+      height: 900px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: top left;
+    }
+/* ============ window shell ============ */
+#essay-bank-showcase .win {
+  position:absolute;border-radius:13px;overflow:hidden;background:#fff;
+  border:1px solid #e2e8f0;
+  box-shadow:0 22px 50px rgba(15,23,42,.10),0 6px 18px rgba(15,23,42,.06);
+}
+#essay-bank-showcase .chrome {
+  height:34px;display:flex;align-items:center;gap:11px;padding:0 13px;
+  background:linear-gradient(180deg,var(--chrome-a),var(--chrome-b));
+  border-bottom:1px solid #cfc9c3;
+}
+#essay-bank-showcase .tl {display:flex;gap:7px;flex:none}
+#essay-bank-showcase .tl i {width:11px;height:11px;border-radius:50%;display:block}
+#essay-bank-showcase .tl i:nth-child(1) {background:#ff5f57}
+#essay-bank-showcase .tl i:nth-child(2) {background:#febc2e}
+#essay-bank-showcase .tl i:nth-child(3) {background:#28c840}
+#essay-bank-showcase .cbtns {display:flex;gap:11px;align-items:center;color:#7d7772}
+#essay-bank-showcase .cright {display:flex;gap:12px;align-items:center;color:#7d7772;margin-left:auto}
+#essay-bank-showcase .url {
+  flex:1;max-width:440px;height:22px;border-radius:6px;background:#dcd6d0;
+  display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:#4a4540;
+}
+#essay-bank-showcase .url .rl {margin-left:6px}
+#essay-bank-showcase .ic {width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ============ 1. WordPress admin ============ */
+#essay-bank-showcase #winAdmin {left:350px;top:21px;width:860px;height:402px;z-index:1}
+#essay-bank-showcase .adminbar {height:28px;background:var(--wp-dark);display:flex;align-items:center;gap:14px;padding:0 12px;color:#c3c4c7;font-size:11px}
+#essay-bank-showcase .adminbar .ic {width:13px;height:13px}
+#essay-bank-showcase .ab-wp {width:17px;height:17px;border-radius:3px;background:#fff;color:var(--wp-dark);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:11px;font-weight:700}
+#essay-bank-showcase .ab-item {display:flex;align-items:center;gap:5px;white-space:nowrap}
+#essay-bank-showcase .ab-right {margin-left:auto;display:flex;align-items:center;gap:12px}
+#essay-bank-showcase .ab-badge {background:#dba617;color:#3c2f00;font-size:10px;font-weight:700;padding:4px 8px;border-radius:2px}
+/* 头像：真实照片，圆形裁切 */
+#essay-bank-showcase .ab-avatar {width:17px;height:17px;border-radius:50%;object-fit:cover;object-position:50% 22%;background:linear-gradient(135deg,#7b61ff,#2b9fc6);display:block}
+#essay-bank-showcase .admin-body {display:flex;height:calc(100% - 62px);background:var(--wp-bg);overflow:hidden}
+#essay-bank-showcase .wp-side {width:152px;flex:none;background:var(--wp-dark);padding-top:6px;color:#c3c4c7}
+#essay-bank-showcase .wp-side a {display:flex;align-items:center;gap:8px;height:29px;padding:0 9px;font-size:11.5px;color:#c3c4c7;text-decoration:none;white-space:nowrap}
+#essay-bank-showcase .wp-side a .ic {width:13px;height:13px;opacity:.85}
+#essay-bank-showcase .wp-side a.active {background:var(--wp-blue);color:#fff;font-weight:500}
+#essay-bank-showcase .wp-count {margin-left:auto;background:var(--wp-red);color:#fff;font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:8px;line-height:1.5}
+#essay-bank-showcase .wp-main {flex:1;padding:6px 16px 0;overflow:hidden}
+#essay-bank-showcase .wp-tools {display:flex;justify-content:flex-end;gap:14px;height:22px;font-size:10.5px;color:#3c434a;align-items:center}
+#essay-bank-showcase .wp-tools span {display:flex;align-items:center;gap:4px}
+#essay-bank-showcase .wp-tools .ic {width:11px;height:11px;stroke-width:2.4}
+#essay-bank-showcase h1.wp-h1 {font-size:22px;font-weight:400;color:#1d2327;margin:2px 0 12px;letter-spacing:-.01em}
+#essay-bank-showcase .wp-cols {display:flex;gap:16px}
+#essay-bank-showcase .wp-col {width:344px}
+#essay-bank-showcase .card {background:#fff;border:1px solid var(--wp-border);margin-bottom:14px}
+#essay-bank-showcase .card-h {display:flex;align-items:center;padding:9px 12px 7px;font-size:13px;color:#1d2327;font-weight:600}
+#essay-bank-showcase .card-h .chevs {margin-left:auto;display:flex;gap:7px;color:#a7aaad}
+#essay-bank-showcase .card-h .ic {width:11px;height:11px;stroke-width:2.6}
+#essay-bank-showcase .glance {padding:2px 12px 12px;display:flex;flex-wrap:wrap;gap:6px 0}
+#essay-bank-showcase .gl-item {width:50%;display:flex;align-items:center;gap:6px;font-size:11.5px}
+#essay-bank-showcase .gl-item .ic {width:15px;height:15px;color:#646970}
+#essay-bank-showcase .gl-item a, #essay-bank-showcase .act-row a, #essay-bank-showcase .news a {color:var(--wp-blue);text-decoration:none}
+#essay-bank-showcase .gl-note {width:100%;font-size:11px;color:#3c434a;margin-top:8px}
+#essay-bank-showcase .act-row {display:flex;gap:10px;padding:6px 12px;font-size:11px;border-top:1px solid #f0f0f1}
+#essay-bank-showcase .act-row time {width:96px;flex:none;color:#646970}
+#essay-bank-showcase .act-row a {line-height:1.35}
+#essay-bank-showcase .act-head {font-size:11px;font-weight:600;padding:2px 12px 7px;color:#1d2327}
+#essay-bank-showcase .draft {padding:4px 12px 12px}
+#essay-bank-showcase .draft label {display:block;font-size:11px;color:#3c434a;margin:6px 0 4px}
+#essay-bank-showcase .draft input, #essay-bank-showcase .draft textarea {width:100%;border:1px solid #8c8f94;background:#fff;font-family:var(--ui);font-size:11px;color:#2c3338;padding:6px 8px}
+#essay-bank-showcase .draft textarea {height:62px;resize:none;color:#646970}
+#essay-bank-showcase .btn-wp {margin-top:10px;background:var(--wp-blue);color:#fff;border:0;font-family:var(--ui);font-size:11.5px;font-weight:500;padding:7px 13px;cursor:default}
+#essay-bank-showcase .news {padding:2px 12px 12px;font-size:11px;color:#3c434a}
+#essay-bank-showcase .news p {margin-bottom:8px;line-height:1.5}
+#essay-bank-showcase .news .hl {background:#f0f6fc;padding:8px 10px;color:var(--wp-blue);margin:8px 0}
+#essay-bank-showcase .news a {display:block;margin-bottom:7px;line-height:1.4}
+
+/* ============ 2. WordPress editor ============ */
+#essay-bank-showcase #winEditor {left:150px;top:404px;width:796px;height:458px;z-index:2}
+#essay-bank-showcase .ed-bar {height:41px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#fff;border-bottom:1px solid #e2e2e2}
+#essay-bank-showcase .ed-plus {width:26px;height:26px;border-radius:5px;background:var(--ed-blue);color:#fff;display:flex;align-items:center;justify-content:center}
+#essay-bank-showcase .ed-plus .ic {width:14px;height:14px;stroke-width:2.6}
+#essay-bank-showcase .ed-bar>.ic {width:15px;height:15px;color:#1e1e1e}
+#essay-bank-showcase .ed-lib {display:flex;align-items:center;gap:6px;border:1px solid #ddd;border-radius:5px;padding:5px 10px;font-size:11.5px;font-weight:500;color:#1e1e1e}
+#essay-bank-showcase .ed-lib .ic {width:13px;height:13px}
+#essay-bank-showcase .ed-title-pill {flex:1;height:26px;border-radius:5px;background:#f0f0f0;color:#787c82;font-size:11px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
+#essay-bank-showcase .ed-right {display:flex;align-items:center;gap:9px;margin-left:auto}
+#essay-bank-showcase .ed-save {font-size:11.5px;color:#1e1e1e}
+#essay-bank-showcase .ed-pub {background:var(--ed-blue);color:#fff;font-size:11.5px;font-weight:600;padding:6px 13px;border-radius:5px}
+#essay-bank-showcase .ed-body {display:flex;height:calc(100% - 41px);overflow:hidden}
+#essay-bank-showcase .ed-content {flex:1;padding:26px 30px 0;overflow:hidden}
+#essay-bank-showcase .ed-lead {font-family:var(--ui);font-size:15.5px;font-weight:700;color:#1e1e1e;line-height:1.5}
+#essay-bank-showcase .acc-row {display:flex;align-items:center;justify-content:space-between;padding:16px 2px;border-bottom:1px solid #e6e6e6;font-family:var(--ui);font-size:16px;font-weight:700;color:#1e1e1e}
+#essay-bank-showcase .acc-row .ic {width:19px;height:19px;stroke-width:2.2}
+#essay-bank-showcase .ed-side {width:198px;flex:none;border-left:1px solid #e2e2e2;padding:12px 14px;overflow:hidden}
+#essay-bank-showcase .ed-tabs {display:flex;gap:16px;font-size:11.5px;color:#787c82;border-bottom:1px solid #e2e2e2;padding-bottom:8px}
+#essay-bank-showcase .ed-tabs b {color:#1e1e1e;font-weight:600;border-bottom:2px solid #1e1e1e;padding-bottom:8px;margin-bottom:-9px}
+#essay-bank-showcase .ed-doc {display:flex;gap:7px;align-items:flex-start;margin:12px 0 10px}
+#essay-bank-showcase .ed-doc .ic {width:13px;height:13px;color:#1e1e1e;margin-top:2px}
+#essay-bank-showcase .ed-doc p {font-size:11px;font-weight:600;color:#1e1e1e;line-height:1.45}
+#essay-bank-showcase .ed-fig {width:100%;border:1px solid #ddd;border-radius:4px;padding:8px;font-family:var(--ui);font-size:11px;color:#1e1e1e;background:#fff;cursor:default}
+#essay-bank-showcase .ed-link {display:block;font-size:11px;color:#0073aa;text-decoration:underline;margin:10px 0}
+#essay-bank-showcase .ed-meta {font-size:10px;color:#787c82;line-height:1.55;margin-bottom:12px}
+#essay-bank-showcase .ed-row {display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #ececec;font-size:10.5px}
+#essay-bank-showcase .ed-row span {color:#787c82}
+#essay-bank-showcase .ed-row a, #essay-bank-showcase .ed-row b {color:#0073aa;font-weight:500;text-decoration:none;max-width:118px;text-align:right}
+#essay-bank-showcase .ed-row .draft-tag {color:#1e1e1e;display:flex;align-items:center;gap:4px}
+#essay-bank-showcase .dot {width:7px;height:7px;border-radius:50%;border:1.5px solid #1e1e1e;display:inline-block}
+
+/* ============ 3. Front article page ============ */
+#essay-bank-showcase #winSite {left:712px;top:129px;width:740px;height:612px;z-index:3;background:#fff}
+#essay-bank-showcase .site-nav {height:42px;display:flex;align-items:center;gap:14px;padding:0 22px;border-bottom:1px solid #ececec}
+#essay-bank-showcase .logo {font-family:var(--script);font-size:21px;color:var(--teal);white-space:nowrap;line-height:1}
+#essay-bank-showcase .logo em {font-style:normal;color:#1e1e1e;font-size:15px}
+#essay-bank-showcase .site-links {display:flex;align-items:center;gap:11px;font-size:10px;color:#4a4a4a;white-space:nowrap}
+#essay-bank-showcase .site-links span {display:flex;align-items:center;gap:3px}
+#essay-bank-showcase .site-links .ic {width:8px;height:8px;stroke-width:3}
+#essay-bank-showcase .site-search {margin-left:auto;width:96px;height:19px;border:1px solid #d9d9d9;border-radius:3px;display:flex;align-items:center;padding:0 6px;font-size:9px;color:#a5a5a5}
+#essay-bank-showcase .site-search .ic {width:9px;height:9px;stroke-width:2.6;margin-left:auto}
+#essay-bank-showcase .site-main {padding:26px 0 0;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+#essay-bank-showcase .site-col {width:430px}
+#essay-bank-showcase h1.post-title {font-family:var(--display);font-weight:800;font-size:34px;line-height:1.22;color:#111;text-align:center;letter-spacing:-.012em}
+#essay-bank-showcase .rule {height:2px;background:var(--teal-soft);margin:20px 0 0}
+#essay-bank-showcase .upd {display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 0;font-size:10.5px;color:var(--teal);font-weight:500;border-bottom:2px solid var(--teal-soft)}
+#essay-bank-showcase .upd .ic {width:11px;height:11px}
+#essay-bank-showcase .post-lead {font-family:var(--serif);font-weight:700;font-size:13.5px;line-height:1.62;color:#111}
+
+/* ---- 视频缩略图：真图 + 裁切 + 图形叠层 ---- */
+#essay-bank-showcase .thumb {
+  position:relative;width:322px;height:181px;margin:30px auto 22px;
+  border-radius:3px;overflow:hidden;background:radial-gradient(ellipse at 22% 50%,#2e2e3a,#0b0b11 72%);
+}
+#essay-bank-showcase .thumb-shot {position:absolute;left:0;top:0;width:66%;height:100%;overflow:hidden}
+#essay-bank-showcase .thumb-shot img {
+  width:100%;height:100%;display:block;
+  object-fit:cover;              /* 裁切填充 */
+  object-position:52% 14%;       /* 裁切取景：人物头部落在画面左区 */
+}
+#essay-bank-showcase .thumb-veil {
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(8,8,12,.5),rgba(8,8,12,0) 26%,rgba(8,8,12,0) 72%,rgba(8,8,12,.5)),
+    linear-gradient(90deg,rgba(8,8,12,0) 40%,rgba(8,8,12,.8) 56%,#08080c 70%);
+}
+#essay-bank-showcase .thumb-chip {position:absolute;top:7px;left:8px;display:flex;align-items:center;gap:5px;max-width:200px}
+#essay-bank-showcase .thumb-chip img {width:14px;height:14px;border-radius:50%;object-fit:cover;object-position:50% 22%}
+#essay-bank-showcase .thumb-chip b {
+  font-size:7px;font-weight:500;color:#e9e9e9;letter-spacing:.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#essay-bank-showcase .thumb-script {
+  position:absolute;top:28px;right:12px;font-family:var(--script);font-size:12px;
+  color:#fff;transform:rotate(-2deg);text-shadow:0 1px 4px rgba(0,0,0,.55);
+}
+#essay-bank-showcase .lap {position:absolute;left:170px;top:46px;width:138px}
+#essay-bank-showcase .lap-screen {background:#f5f5f2;border-radius:4px 4px 2px 2px;padding:7px 8px 8px;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+#essay-bank-showcase .lap-badge {display:inline-block;background:#96e07c;color:#123021;font-size:11px;font-weight:700;padding:2px 6px;border-radius:3px;letter-spacing:.01em}
+#essay-bank-showcase .lap-line {font-size:15px;font-weight:700;color:#2c6ed6;line-height:1.25;letter-spacing:-.01em}
+#essay-bank-showcase .lap-base {height:6px;width:148px;margin-left:-5px;background:linear-gradient(180deg,#2c2c36,#191921);border-radius:0 0 4px 4px}
+#essay-bank-showcase .thumb-play {
+  position:absolute;left:124px;top:75px;width:46px;height:31px;border:0;border-radius:9px;
+  background:#ff0000;cursor:default;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.35);
+}
+#essay-bank-showcase .thumb-play svg {width:13px;height:13px;fill:#fff}
+#essay-bank-showcase .thumb-watch {
+  position:absolute;right:8px;bottom:7px;background:#fff;border-radius:3px;
+  display:flex;align-items:center;gap:4px;padding:3px 6px;font-size:8px;color:#2b2b2b;
+}
+#essay-bank-showcase .yt-mark {width:11px;height:8px;border-radius:2px;background:#ff0000;display:flex;align-items:center;justify-content:center}
+#essay-bank-showcase .yt-mark svg {width:5px;height:5px;fill:#fff}
+
+#essay-bank-showcase svg text {font-family:var(--ui)}
+    #essay-bank-showcase a, #essay-bank-showcase button {
+      cursor: text;
+      user-select: text;
+    }
+    #essay-bank-showcase .btn-wp, #essay-bank-showcase .ed-fig {
+      cursor: default;
+    }
+    #essay-bank-showcase #winSite a.url {
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color .15s ease, color .15s ease;
+    }
+    #essay-bank-showcase #winSite a.url:hover {
+      background: #cfcac3;
+      color: #111;
+    }
+  </style>
+<script>
+  (function(){
+    var wrap = document.getElementById('essay-bank-showcase');
+    var stage = document.getElementById('essayBankStage');
+    function fit(){
+      if (!wrap || !stage) return;
+      var s = wrap.clientWidth / 1600;
+      stage.style.transform = 'scale(' + s + ')';
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    if (typeof ResizeObserver !== 'undefined' && wrap) {
+      new ResizeObserver(fit).observe(wrap);
+    }
+
+    document.querySelectorAll('#essay-bank-showcase img[data-fb]').forEach(function(img){
+      img.addEventListener('error', function(){
+        var fb = img.getAttribute('data-fb');
+        if (fb){ img.removeAttribute('data-fb'); img.src = fb; }
+        else { img.style.visibility = 'hidden'; }
+      });
+      if (img.complete && img.naturalWidth === 0) img.dispatchEvent(new Event('error'));
+    });
+  })();
+  </script>
