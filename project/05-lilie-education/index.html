@@ -44,6 +44,31 @@
 .ptoc-item__num { font-family: var(--font-serif); font-style: italic; font-size: 17px; flex: none; }
 .ptoc-item__name { font-size: 15px; }
 .js-sec { scroll-margin-top: 58px; }
+
+/* ── 链接指向作品墙时：hover 显示该作品的封面预览 ── */
+.wpb { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .ppanel a { position: relative; }
+  .wpb {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 12px);
+    transform: translateX(-50%) translateY(6px);
+    width: clamp(220px, 22vw, 340px);
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .16);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 60;
+  }
+  .wpb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ppanel a:hover > .wpb,
+  .ppanel a:focus-visible > .wpb { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
 </style>
 <script src="/assets/vendor/chart.umd.min.js"></script>
 </head>
@@ -927,6 +952,32 @@ body.about-open { overflow: hidden; }
 </script>
 
 <script>
+/* 气泡贴边修正：链接靠近页面左右边缘时，把气泡推回安全区（position:fixed） */
+(function () {
+  function clampAll() {
+    Array.prototype.forEach.call(document.querySelectorAll('.ppanel a[href^="/work/"]'), function (a) {
+      if (a.dataset.wpbBound) return;
+      var b = a.querySelector(':scope > .wpb');
+      if (!b) return;
+      a.dataset.wpbBound = '1';
+      a.addEventListener('mouseenter', function () {
+        var r = a.getBoundingClientRect();
+        var w = b.offsetWidth || 280;
+        var h = b.offsetHeight || 160;
+        var left = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 12));
+        var top = r.top - h - 12;
+        if (top < 12) top = r.bottom + 12;   // 上方没地方就翻到下方
+        b.style.position = 'fixed';
+        b.style.left = left + 'px';
+        b.style.top = top + 'px';
+      });
+    });
+  }
+  window.__bindWorkBubbles = clampAll;
+  clampAll();
+})();
+</script>
+<script>
 (function () {
   'use strict';
 
@@ -1091,6 +1142,7 @@ body.about-open { overflow: hidden; }
       close();
     };
     document.onkeydown = function (e) { if (e.key === 'Escape') close(); };
+    if (window.__bindWorkBubbles) window.__bindWorkBubbles();   // 新内容里的 /work/ 链接重新绑定气泡
   };
 
   /* ---------- 宽图表（.chart-scroll）自动对焦到波峰，避免窄屏只看到平段 ---------- */

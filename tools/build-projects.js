@@ -97,6 +97,23 @@ function sectionsOf(html) {
   return out;
 }
 
+/* 作品墙封面图（用于链接悬停气泡）：slug -> CDN 绝对地址 */
+const VID = require(path.join(ROOT, 'work', 'data', 'videos.json'));
+const COVER = {};
+for (const v of VID) {
+  if (v.slug && v.thumb) COVER[v.slug] = 'https://cdn.assets.new.tg/' + String(v.thumb).replace(/^\//, '');
+}
+
+/* 给指向作品墙的纯文字链接挂上封面气泡（图片不处理，且可用 data-no-preview 关闭） */
+function decorateLinks(html) {
+  return html.replace(/<a\b[^>]*href="\/work\/([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/a>/gi, (whole, slug, inner) => {
+    if (/data-no-preview/.test(whole) || !COVER[slug]) return whole;
+    if (/<img\b/i.test(inner)) return whole;   // 里面已是图片，不再套预览
+    const img = '<span class="wpb"><img src="' + COVER[slug] + '" alt="" loading="lazy"></span>';
+    return whole.replace(/<\/a>$/i, img + '</a>');
+  });
+}
+
 function tocOf(p) {
   if (!p.file) return [];
   const f = path.join(ROOT, 'src', 'projects', p.file);
@@ -104,6 +121,61 @@ function tocOf(p) {
   const secs = sectionsOf(fs.readFileSync(f, 'utf8'));
   return secs.length >= 2 ? secs : [];
 }
+
+/* 封面气泡的样式：仅在「真的有鼠标」的设备上启用（避免手机上的 sticky hover） */
+const BUBBLE_CSS = `
+/* ── 链接指向作品墙时：hover 显示该作品的封面预览 ── */
+.wpb { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .ppanel a { position: relative; }
+  .wpb {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 12px);
+    transform: translateX(-50%) translateY(6px);
+    width: clamp(220px, 22vw, 340px);
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .16);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 60;
+  }
+  .wpb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ppanel a:hover > .wpb,
+  .ppanel a:focus-visible > .wpb { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+`;
+
+const BUBBLE_JS = `
+/* 气泡贴边修正：链接靠近页面左右边缘时，把气泡推回安全区（position:fixed） */
+(function () {
+  function clampAll() {
+    Array.prototype.forEach.call(document.querySelectorAll('.ppanel a[href^="/work/"]'), function (a) {
+      if (a.dataset.wpbBound) return;
+      var b = a.querySelector(':scope > .wpb');
+      if (!b) return;
+      a.dataset.wpbBound = '1';
+      a.addEventListener('mouseenter', function () {
+        var r = a.getBoundingClientRect();
+        var w = b.offsetWidth || 280;
+        var h = b.offsetHeight || 160;
+        var left = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 12));
+        var top = r.top - h - 12;
+        if (top < 12) top = r.bottom + 12;   // 上方没地方就翻到下方
+        b.style.position = 'fixed';
+        b.style.left = left + 'px';
+        b.style.top = top + 'px';
+      });
+    });
+  }
+  window.__bindWorkBubbles = clampAll;
+  clampAll();
+})();
+`;
 
 const TOC_CSS = `
 /* ── 文章目录工具条 + 底部抽屉 ── */
@@ -307,6 +379,7 @@ const PAGE_JS = `
       close();
     };
     document.onkeydown = function (e) { if (e.key === 'Escape') close(); };
+    if (window.__bindWorkBubbles) window.__bindWorkBubbles();   // 新内容里的 /work/ 链接重新绑定气泡
   };
 
   /* ---------- 宽图表（.chart-scroll）自动对焦到波峰，避免窄屏只看到平段 ---------- */
@@ -386,7 +459,7 @@ function page(activeSlug) {
   const aboutPath = path.join(ROOT, 'components', '_about-snippet.html');
   const about = fs.existsSync(aboutPath) ? fs.readFileSync(aboutPath, 'utf8') : '';
 
-  const inner = active.file ? fragment(active.file) : placeholder(active);
+  const inner = active.file ? decorateLinks(fragment(active.file)) : placeholder(active);
   const js = PAGE_JS.replace('__PROJECT_LIST__', JSON.stringify(PROJECTS));
 
   return `<!doctype html>
@@ -400,7 +473,7 @@ function page(activeSlug) {
 <link rel="stylesheet" href="/assets/site-base.css">
 <link rel="stylesheet" href="/assets/project.css">
 <link rel="stylesheet" href="/assets/project-page.css">
-<style>${TOC_CSS}</style>
+<style>${TOC_CSS}${BUBBLE_CSS}</style>
 <script src="/assets/vendor/chart.umd.min.js"></script>
 </head>
 <body class="ppage">
@@ -425,6 +498,7 @@ ${inner}
 </main>
 
 ${about}
+<script>${BUBBLE_JS}</script>
 <script>${js}</script>
 </body>
 </html>
@@ -446,7 +520,7 @@ console.log(`✔ project/：落地页 + ${PROJECTS.length} 个案例页（/proje
 for (const p of PROJECTS) {
   const dir = path.join(OUT, p.slug);
   fs.mkdirSync(dir, { recursive: true });
-  const html = p.file ? fragment(p.file) : placeholder(p);
+  const html = p.file ? decorateLinks(fragment(p.file)) : placeholder(p);
   fs.writeFileSync(path.join(dir, 'content.html'), html, 'utf8');
 }
 console.log(`✔ project/<slug>/content.html × ${PROJECTS.length}（切换时按需拉取）`);
