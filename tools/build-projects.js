@@ -344,8 +344,27 @@ function tabs(activeSlug) {
   }).join('\n');
 }
 
+function redirectPage(p) {
+  return `<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0; url=${p.href}">
+<title>${p.name} · Project</title>
+</head>
+<body style="font-family:system-ui;padding:40px;color:#111827;background:#f3f5f4">
+<p style="margin:0">这篇暂时不单独展开，直接去作品墙：<a href="${p.href}" style="color:#1b6e44">/work/</a></p>
+<script>location.replace('${p.href}');</script>
+</body>
+</html>
+`;
+}
+
 function page(activeSlug) {
   const active = PROJECTS.find((p) => p.slug === activeSlug) || PROJECTS[0];
+  // 只给了外链、没内容可写的案例（如 04）：整页自动跳走
+  if (active.href && !active.file) return redirectPage(active);
   const aboutPath = path.join(ROOT, 'components', '_about-snippet.html');
   const about = fs.existsSync(aboutPath) ? fs.readFileSync(aboutPath, 'utf8') : '';
 

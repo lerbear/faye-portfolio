@@ -8,8 +8,9 @@
     "fonts": "node tools/fetch-fonts.js",
     "projects": "node tools/build-projects.js",
     "anchors": "node tools/add-section-anchors.js",
+    "links": "node tools/fix-case-links.js",
     "media": "node tools/extract-media.js",
-    "build": "npm run css && node build.js && npm run anchors && npm run media && npm run projects",
+    "build": "npm run css && node build.js && npm run anchors && npm run links && npm run media && npm run projects",
     "stage": "node tools/make-deploy.js",
     "preview": "node serve.js"
   },
