@@ -433,6 +433,9 @@ function buildCollage(page) {
 <style>
   html,body{margin:0;padding:0;height:100%;overflow:hidden;background:transparent}
   .collage{position:relative;width:100%;height:100%;container-type:inline-size}
+  /* 选中文字底色：与主页一致（青柠底 + 深绿字） */
+  ::selection{background:#DBF8AA;color:#1b6e44}
+  ::-moz-selection{background:#DBF8AA;color:#1b6e44}
   ${fontCss}
 </style>
 </head>
