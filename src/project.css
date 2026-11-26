@@ -2,6 +2,9 @@
    Tailwind v4：CSS-first 配置。类名来自 src/projects/*.html */
 @import "tailwindcss";
 
+/* 明确扫描案例源文件（自动探测有时会漏掉后加的任意值类名） */
+@source "../projects";
+
 @theme {
   /* 与案例页原 tailwind.config 完全一致 */
   --color-brand-forest: #25965D;

@@ -441,10 +441,14 @@
               <div class="hidden sm:block w-12 shrink-0"></div>
             </div>
 
-            <!-- Real Webpage Iframe Viewport -->
-            <div class="w-full bg-white">
-              <iframe src="https://rddc.tsinghua-gd.org/tutorials" title="RDDC Tutorials 官网教程专区" class="w-full h-[520px] sm:h-[600px] border-0 bg-white" loading="lazy" allowfullscreen="">
-              </iframe>
+            <!-- Real Webpage Preview：RDDC 拒绝被 embed，改用官网截图（框内可上下滑动查看） -->
+            <div class="relative w-full bg-white">
+              <a href="https://rddc.tsinghua-gd.org/tutorials" target="_blank" rel="noopener noreferrer" class="block w-full overflow-auto rounded-xl bg-white h-[520px] sm:h-[600px]" title="在新窗口打开 RDDC Tutorials 官网">
+                <img src="/assets/projects/sales-enablement/rddc-tutorials.jpg" alt="RDDC Tutorials 官网教程专区页面截图" class="block h-auto w-[160%] max-w-none" loading="lazy">
+              </a>
+              <span class="absolute right-3 bottom-3 text-[11px] font-medium text-white bg-black/55 px-2.5 py-1 rounded-full backdrop-blur-xs pointer-events-none">
+                截图 · 框内可滚动查看 · 点击打开原网页 ↗
+              </span>
             </div>
           </div>
         </div>
