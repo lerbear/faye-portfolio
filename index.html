@@ -101,6 +101,9 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
 }
 .bgstack > * { position: relative; z-index: 1; }
 .projects, .work { background: transparent; color: #14301f; padding: 96px 48px 120px; }
+/* 项目区与 Work 之间的绿色空档：桌面/窄屏统一收窄到 104px（原桌面 120+96=216px） */
+.projects { padding-bottom: 56px; }
+.work { padding-top: 48px; }
   .work__inner { max-width: 820px; margin: 0 auto; text-align: center; }
   /* 方案 A：绿底透上来，文件夹居中（不加卡片） */
   /* 注意：不要盖透明点击层——会挡住 iframe 里文件夹自身的 hover 展开 */
@@ -152,7 +155,7 @@ transition: transform .3s cubic-bezier(.2,.7,.3,1), color .25s ease; }
     .proj__list { grid-template-columns: max-content; gap: 40px; }
     .proj__title { width: min(62vw, 320px); margin: 4px 0 32px; }
     .proj__star { position: static; display: block; width: 44%; max-width: 240px; margin: 24px 0 0 auto; }
-    .work { padding: 72px 22px 96px; }
+    .work { padding: 48px 22px 96px; }
 
     /* 窄屏通栏：hero 去掉左右内边距，拼贴左右顶到屏幕边 */
     .hero { flex-direction: column; align-items: stretch; gap: 30px; padding: 104px 0 40px; }
