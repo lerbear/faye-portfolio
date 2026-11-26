@@ -695,6 +695,9 @@ transition: transform .3s cubic-bezier(.2,.7,.3,1), color .25s ease; }
 
   /* ============ 窄屏 ============ */
   @media (max-width: 900px) {
+    /* 滚动吸附（仅手机宽度生效）：吸附点=首屏顶与绿底区起点（背景变色缝）；work 不设点，长列表里不被打断 */
+    html { scroll-snap-type: y proximity; }
+    .hero, .bgstack { scroll-snap-align: start; }
     .nav { padding: 20px 22px; }
     .nav__links { gap: 16px; }
     .nav__links a { font-size: 12.5px; letter-spacing: .08em; }
