@@ -50,3 +50,51 @@ for (const slug of fs.readdirSync(SRC)) {
   fs.writeFileSync(outFile, html, 'utf8');
   console.log(`✔ project-${slug}.html  ${(fs.statSync(outFile).size / 1024).toFixed(0)}KB  内联:${used.length} 个外链`);
 }
+
+/* —— 只要中间正文（去掉 hero/书签栏/页脚等外壳）的版本 —— */
+function extractPanel(html) {
+  const open = html.match(/<section class="ppanel[^"]*"[^>]*>/);
+  if (!open) return '';
+  const start = open.index + open[0].length;
+  const re = /<\/?section\b[^>]*>/gi;
+  re.lastIndex = start;
+  let depth = 1, m;
+  while ((m = re.exec(html))) {
+    depth += m[0][1] === '/' ? -1 : 1;
+    if (depth === 0) return html.slice(start, m.index);
+  }
+  return html.slice(start);
+}
+
+for (const f of fs.readdirSync(OUT).filter((x) => /^project-.*\.html$/.test(x))) {
+  const full = fs.readFileSync(path.join(OUT, f), 'utf8');
+  const title = (full.match(/<title>([^<]+)<\/title>/) || [])[1] || f;
+  const panel = extractPanel(full);
+  if (!panel.trim()) { console.log(`- ${f} 是跳转壳，跳过正文版`); continue; }
+  const styles = [...full.matchAll(/<style>[\s\S]*?<\/style>/g)].map((m) => m[0]).join('\n');
+  // 外壳脚本（PAGE_JS，含 window.PTOC）不要；案例自身的脚本保留
+  const scripts = [...full.matchAll(/<script>[\s\S]*?<\/script>/g)]
+    .map((m) => m[0]).filter((s) => !s.includes('window.PTOC')).join('\n');
+
+  const doc = `<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<style>body{margin:0;background:#f3f5f4;-webkit-font-smoothing:antialiased}
+.ppanel{display:block!important}</style>
+${styles}
+</head>
+<body>
+<div class="ppanel">
+${panel}
+</div>
+${scripts}
+</body>
+</html>
+`;
+  const outFile = path.join(OUT, f.replace(/^project-/, 'content-'));
+  fs.writeFileSync(outFile, doc, 'utf8');
+  console.log(`✔ ${path.basename(outFile)}  ${(fs.statSync(outFile).size / 1024).toFixed(0)}KB（仅正文）`);
+}
