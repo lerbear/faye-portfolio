@@ -611,6 +611,7 @@ body.about-open { overflow: hidden; }
         var top = r.top - h - 12;
         if (top < 12) top = r.bottom + 12;   // 上方没地方就翻到下方
         b.style.position = 'fixed';
+        b.style.transform = 'none';          // 关键：清掉 CSS 里的 translateX(-50%)，否则会左移半宽、顶出屏幕
         b.style.left = left + 'px';
         b.style.top = top + 'px';
       });
