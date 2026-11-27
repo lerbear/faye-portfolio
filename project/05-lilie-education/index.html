@@ -1011,7 +1011,9 @@ body.about-open { overflow: hidden; }
         cdn = img.src;
         img.setAttribute('data-cdn', cdn);
       }
-      var localSrc = '/work/' + cdn.slice(CDN_BASE.length);   // 本地素材在 work/ 子目录（与 /work/ 本地模式同源）
+      var p2 = cdn.slice(CDN_BASE.length);
+      // 本地路径：YouTube_Frames_Cut_All 在 work/ 子目录；assets/projects 等与站点根一致
+      var localSrc = (p2.indexOf('YouTube_Frames_Cut_All/') === 0 ? '/work/' : '/') + p2;
       if (img.getAttribute('src') !== localSrc) img.setAttribute('src', localSrc);
       if (!img.__cdnBound) {
         img.__cdnBound = true;
