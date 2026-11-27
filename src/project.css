@@ -39,6 +39,54 @@ body {
   color: #1f2937;
 }
 
+/* ── 六格 Webinar 墙（不依赖 Tailwind 编译，保证 hover/边框稳定） ── */
+.wc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid #e2e8f0; border-radius: 1rem; overflow: hidden;
+  background: #f1f5f9; box-shadow: 0 1px 2px rgba(15, 16, 21, .06); }
+.wcell { position: relative; display: block; overflow: hidden;
+  aspect-ratio: 16 / 9; background: rgba(248, 250, 252, .7);
+  border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+.wcell:nth-child(2n) { border-right: 0; }
+.wcell:nth-last-child(-n+2) { border-bottom: 0; }
+.wcell img { position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; transition: transform .3s ease; }
+.wcell:hover { background: #fff; }
+.wcell:hover img { transform: scale(1.05); }
+
+/* ── Webinar 回放播放器（16:9，框内竖滚，点击展开 YouTube） ── */
+.rv-player { position: relative; display: block; width: 100%; overflow: auto;
+  border-radius: .75rem; border: 1px solid #e2e8f0; background: #fff;
+  aspect-ratio: 16 / 9; }
+.rv-player img.rv-cover { display: block; height: auto; width: 100%; }
+.rv-play { position: absolute; inset: 0; width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  background: none; border: 0; cursor: pointer; padding: 0; }
+.rv-play > span { display: flex; height: 3rem; width: 3rem; align-items: center;
+  justify-content: center; border-radius: 9999px; background: #fff;
+  color: #25965d; box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+  transition: transform .2s ease; }
+.rv-play:hover > span { transform: scale(1.05); }
+.rv-badge { position: absolute; right: .75rem; bottom: .75rem;
+  border-radius: 9999px; border: 1px solid rgba(226, 232, 240, .8);
+  background: rgba(255, 255, 255, .9); padding: .125rem .625rem;
+  font-size: 11px; font-weight: 600; color: #334155;
+  box-shadow: 0 1px 2px rgba(15, 16, 21, .06); pointer-events: none; }
+.rv-link { position: absolute; left: .75rem; bottom: .75rem;
+  border-radius: 9999px; background: rgba(0, 0, 0, .55); color: #fff;
+  font-size: 11px; font-weight: 500; padding: .25rem .625rem; text-decoration: none; }
+.rv-link:hover { background: rgba(0, 0, 0, .7); }
+
+/* ── 时间戳：悬停展开说明文字 ── */
+.ts-expand { display: inline-flex; align-items: center; margin-left: .375rem;
+  padding: .1rem .5rem; border-radius:999px; background: #f1f5f9; color: #475569;
+  border: 1px solid #e2e8f0; box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+  font-size: 11px; font-weight: 600; cursor: pointer; vertical-align: middle;
+  transition: background .3s, color .3s, border-color .3s; }
+.ts-expand .ts-label { max-width: 0; opacity: 0; overflow: hidden;
+  white-space: nowrap; margin-left: 0; transition: max-width .3s, opacity .3s, margin-left .3s; }
+.ts-expand:hover { background: #ecfdd0; color: #25965d; border-color: #dbf8aa; }
+.ts-expand:hover .ts-label { max-width: 9em; opacity: 1; margin-left: .25rem; }
+
 @media print {
   body { background: transparent !important; }
   .no-print { display: none !important; }
