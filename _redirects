@@ -1,0 +1,5 @@
+/work        /work/           301
+/about       /#about          302
+
+/work/*  /work/index.html  200
+/video/*  /work/index.html  200
