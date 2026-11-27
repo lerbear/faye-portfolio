@@ -53,6 +53,11 @@ background: #f1f5f9; box-shadow: 0 1px 2px rgba(15, 16, 21, .06); }
   object-fit: cover; transition: transform .3s ease; }
 .wcell:hover { background: #fff; }
 .wcell:hover img { transform: scale(1.05); }
+/* 特例：16K KO/CKO Sperm 那张封面原图两侧有黑边，单独放大到 102% 弥补；
+   hover 时以 102% 为基准再放大约 5%（1.02 × 1.05 ≈ 1.071）；只裁切这一格，不影响其它格子 */
+.wcell--lb { overflow: hidden; }
+.wcell--lb img { transform: scale(1.02); }
+.wcell--lb:hover img { transform: scale(1.071); }
 
 /* ── Webinar 回放播放器（16:9，框内竖滚，点击展开 YouTube） ── */
 .rv-cover { position: relative; display: block; width: 100%; overflow: hidden;
