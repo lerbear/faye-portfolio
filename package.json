@@ -14,7 +14,8 @@
     "stage": "node tools/make-deploy.js",
     "preview": "node serve.js",
     "paper": "python tools/make-paper-texture.py",
-    "singlefile": "node tools/make-singlefile.js"
+    "singlefile": "node tools/make-singlefile.js",
+    "merge": "node tools/merge-stitch.js"
   },
   "keywords": [],
   "author": "",
