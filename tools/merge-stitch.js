@@ -54,17 +54,45 @@ function main() {
   let restored = 0, noRef = 0;
   const norm = (s) => s.trim().toLowerCase();
 
-  html = html.replace(/<img[^>]*>/gi, (tag) => {
-    if (!isPlaceholder(attr(tag, 'src'))) return tag;
-    const alt = attr(tag, 'alt');
-    let refTag = (alt && refByAlt[norm(alt)]) || null;
-    if (!refTag) return tag;                       // 参考里找不到同 alt 的
-    const refSrc = attr(refTag, 'src');
-    if (isPlaceholder(refSrc)) { noRef++; return tag; }
-    restored++;
-    console.log(`  恢复封面: ${attr(refTag, 'alt').slice(0, 40)} → ${refSrc.slice(0, 70)}`);
-    return tag.replace(/src="[^"]*"/i, `src="${refSrc}"`);
-  });
+  // 新文件里的占位图（按出现顺序）与参考图（按出现顺序）
+  const newTags = [...html.matchAll(/<img[^>]*>/gi)].map((m) => m[0]);
+  const phIdx = [];
+  newTags.forEach((t, i) => { if (isPlaceholder(attr(t, 'src'))) phIdx.push(i); });
+
+  // 能一一对齐就按位置对齐（最稳）；数量不等时，多出来的再用 alt 匹配
+  const align = new Array(newTags.length).fill(null);
+  if (phIdx.length === refImgs.length) {
+    phIdx.forEach((ni, k) => { align[ni] = refImgs[k]; });
+  } else {
+    const pool = [...refImgs];
+    phIdx.forEach((ni) => {
+      const alt = attr(newTags[ni], 'alt');
+      let k = alt ? pool.findIndex((t) => norm(attr(t, 'alt')) === norm(alt)) : -1;
+      if (k < 0) k = 0;                       // 没 alt：顺序取下一张
+      align[ni] = pool.splice(k, 1)[0] || null;
+    });
+  }
+
+  let out = '';
+  let last = 0;
+  let imgNo = 0;
+  for (const m of html.matchAll(/<img[^>]*>/gi)) {
+    out += html.slice(last, m.index);
+    let tag = m[0];
+    const refTag = align[imgNo++];
+    if (refTag) {
+      const refSrc = attr(refTag, 'src');
+      if (!isPlaceholder(refSrc)) {
+        restored++;
+        console.log(`  恢复封面: ${attr(refTag, 'alt').slice(0, 40)} → ${refSrc.slice(0, 70)}`);
+        tag = tag.replace(/src="[^"]*"/i, `src="${refSrc}"`);
+      } else { noRef++; }
+    }
+    out += tag;
+    last = m.index + m[0].length;
+  }
+  out += html.slice(last);
+  html = out;
 
   // 数量差异提示
   const newCount = (html.match(/<img\b/gi) || []).length;
