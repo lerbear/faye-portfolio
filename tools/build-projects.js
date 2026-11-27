@@ -306,8 +306,8 @@ const PAGE_JS = `
     });
     var p = LIST.filter(function (x) { return x.n === n; })[0];
     if (!p) return;
-    // 指定了外链的案例（如 04）：直接跳走
-    if (p.href && !opts.silent) { window.location.href = p.href; return; }
+    // 指定了外链的案例（如 04）：弹确认窗，由用户决定去留
+    if (p.href) { if (!opts.silent) openExtModal(p.href); return; }
     if (opts.silent && panel.dataset.slug === p.slug) return;   // 已是当前案例，仅切 UI
     if (panel.dataset.slug !== p.slug) {
       panel.dataset.slug = p.slug;       // 先标记，避免重复触发
@@ -321,7 +321,54 @@ const PAGE_JS = `
     }
   }
 
-  tabs.forEach(function (t) { t.addEventListener('click', function () { select(t.dataset.n); }); });
+  /* ---------- 外链案例确认弹窗（玻璃拟态） ----------
+     04「视频创作」点击时不直接跳 /work/：先提示可以去作品墙，也可以留在 Project 继续逛。 */
+  var extMask = null, extUrl = '', extLastFocus = null;
+  function closeExtModal() {
+    if (!extMask) return;
+    extMask.classList.remove('is-open');
+    document.body.style.overflow = '';
+    if (extLastFocus && extLastFocus.focus) extLastFocus.focus();
+  }
+  function openExtModal(url) {
+    extUrl = url;
+    if (!extMask) {
+      extMask = document.createElement('div');
+      extMask.className = 'ext-mask';
+      extMask.setAttribute('role', 'dialog');
+      extMask.setAttribute('aria-modal', 'true');
+      extMask.innerHTML = '<div class="ext-card">'
+        + '<h3 class="ext-title">要去作品墙看看吗？</h3>'
+        + '<p class="ext-desc">「视频创作」的完整片单都在 <b>/work/</b> 作品墙；<br>也可以留在 Project，继续看其它案例。</p>'
+        + '<div class="ext-actions">'
+        + '<button type="button" class="ext-btn ext-primary" data-ext="go">去作品墙 →</button>'
+        + '<button type="button" class="ext-btn ext-ghost" data-ext="stay">再逛逛</button>'
+        + '</div></div>';
+      document.body.appendChild(extMask);
+      extMask.addEventListener('click', function (e) {
+        var act = e.target && e.target.getAttribute ? e.target.getAttribute('data-ext') : null;
+        if (act === 'go') { closeExtModal(); window.location.href = extUrl; }
+        else if (e.target === extMask || act === 'stay') closeExtModal();
+      });
+    }
+    extLastFocus = document.activeElement;
+    document.body.style.overflow = 'hidden';   // 打开时锁背景滚动
+    void extMask.offsetWidth;                  // 触发 reflow，让过渡动画生效
+    extMask.classList.add('is-open');
+    var goBtn = extMask.querySelector('[data-ext="go"]');
+    if (goBtn) { setTimeout(function () { goBtn.focus(); }, 80); }   // 等卡片可见后再聚焦（过渡起始阶段 focus 会被拒）
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && extMask && extMask.classList.contains('is-open')) closeExtModal();
+  });
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function (e) {
+      var ext = t.getAttribute('data-external');
+      if (ext) { e.preventDefault(); openExtModal(ext); return; }
+      select(t.dataset.n);
+    });
+  });
 
   var m = location.pathname.match(/\\/project\\/([a-z0-9-]+)\\//i);
   var initial = m ? BY_SLUG[m[1]] : null;
@@ -462,7 +509,7 @@ function tabs(activeSlug) {
     const on = p.slug === activeSlug ? ' is-on' : '';
     // 04 这类只给跳转、没有详情页的：渲染成链接而不是按钮
     if (p.href) {
-      return `      <a class="ptab${on}" id="tab-${p.n}" data-n="${p.n}" data-slug="${p.slug}" href="${p.href}">
+      return `      <a class="ptab${on}" id="tab-${p.n}" data-n="${p.n}" data-slug="${p.slug}" data-external="${p.href}" href="${p.href}">
         <span class="ptab__num">${p.n}</span><span class="ptab__name">　${p.name}</span>
       </a>`;
     }
