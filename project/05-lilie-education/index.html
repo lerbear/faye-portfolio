@@ -96,7 +96,7 @@
       <button class="ptab" id="tab-03" role="tab" aria-selected="false" aria-controls="panel-03" data-n="03" data-slug="03-sales-enablement" type="button">
         <span class="ptab__num">03</span><span class="ptab__name">　销售赋能</span>
       </button>
-      <a class="ptab" id="tab-04" data-n="04" data-slug="04-video-production" href="/work/">
+      <a class="ptab" id="tab-04" data-n="04" data-slug="04-video-production" data-external="/work/" href="/work/">
         <span class="ptab__num">04</span><span class="ptab__name">　视频创作</span>
       </a>
       <button class="ptab is-on" id="tab-05" role="tab" aria-selected="true" aria-controls="panel-05" data-n="05" data-slug="05-lilie-education" type="button">
@@ -995,6 +995,35 @@ body.about-open { overflow: hidden; }
   var panel = document.querySelector('.ppanel');
   var cache = {};
 
+  /* ---------- 素材基址：本地优先 + 云端兜底 ----------
+     本机（localhost / 127.0.0.1）或 ?assets=local：把 cdn.assets.new.tg 绝对地址
+     改写成同源相对路径，走本地服务器；本地缺该文件时自动回退云端。
+     与 /work/ 的 assetUrl 同一语义。所有案例正文/气泡封面都过这里。 */
+  var __wantLocal = new URLSearchParams(location.search).get('assets') === 'local';
+  var __isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  var CDN_BASE = 'https://cdn.assets.new.tg/';
+  function localizeImages(root) {
+    if (!__isLocal && !__wantLocal) return;
+    Array.prototype.forEach.call(root.querySelectorAll('img'), function (img) {
+      var cdn = img.getAttribute('data-cdn');
+      if (!cdn) {
+        if (!/^https:\/\/cdn\.assets\.new\.tg\//.test(img.src || '')) return;
+        cdn = img.src;
+        img.setAttribute('data-cdn', cdn);
+      }
+      var localSrc = '/work/' + cdn.slice(CDN_BASE.length);   // 本地素材在 work/ 子目录（与 /work/ 本地模式同源）
+      if (img.getAttribute('src') !== localSrc) img.setAttribute('src', localSrc);
+      if (!img.__cdnBound) {
+        img.__cdnBound = true;
+        img.addEventListener('error', function () {
+          // 本地缺文件 → 回退云端；已是 CDN 地址就不再动（防循环）
+          var cur = img.getAttribute('src') || '';
+          if (cur.indexOf(CDN_BASE) === -1) img.setAttribute('src', cdn);
+        });
+      }
+    });
+  }
+
   /* ---------- 案例切换（按需加载内容） ---------- */
   function setPanelAttrs(p) {
     panel.id = 'panel-' + p.n;
@@ -1006,6 +1035,7 @@ body.about-open { overflow: hidden; }
   function loadProject(slug, cb) {
     var done = function (html) {
       panel.innerHTML = html;
+      localizeImages(panel);
       setPanelAttrs(BY_SLUG[slug]);
       // innerHTML 注入的 <script> 不会自动执行 → 重建节点；
       // 另外这些初始化常包在 DOMContentLoaded 里，而页面早已加载完，需要补发事件
@@ -1040,8 +1070,8 @@ body.about-open { overflow: hidden; }
     });
     var p = LIST.filter(function (x) { return x.n === n; })[0];
     if (!p) return;
-    // 指定了外链的案例（如 04）：直接跳走
-    if (p.href && !opts.silent) { window.location.href = p.href; return; }
+    // 指定了外链的案例（如 04）：弹确认窗，由用户决定去留
+    if (p.href) { if (!opts.silent) openExtModal(p.href); return; }
     if (opts.silent && panel.dataset.slug === p.slug) return;   // 已是当前案例，仅切 UI
     if (panel.dataset.slug !== p.slug) {
       panel.dataset.slug = p.slug;       // 先标记，避免重复触发
@@ -1055,7 +1085,54 @@ body.about-open { overflow: hidden; }
     }
   }
 
-  tabs.forEach(function (t) { t.addEventListener('click', function () { select(t.dataset.n); }); });
+  /* ---------- 外链案例确认弹窗（玻璃拟态） ----------
+     04「视频创作」点击时不直接跳 /work/：先提示可以去作品墙，也可以留在 Project 继续逛。 */
+  var extMask = null, extUrl = '', extLastFocus = null;
+  function closeExtModal() {
+    if (!extMask) return;
+    extMask.classList.remove('is-open');
+    document.body.style.overflow = '';
+    if (extLastFocus && extLastFocus.focus) extLastFocus.focus();
+  }
+  function openExtModal(url) {
+    extUrl = url;
+    if (!extMask) {
+      extMask = document.createElement('div');
+      extMask.className = 'ext-mask';
+      extMask.setAttribute('role', 'dialog');
+      extMask.setAttribute('aria-modal', 'true');
+      extMask.innerHTML = '<div class="ext-card">'
+        + '<h3 class="ext-title">要去作品墙看看吗？</h3>'
+        + '<p class="ext-desc">「视频创作」的完整片单都在 <b>/work/</b> 作品墙；<br>也可以留在 Project，继续看其它案例。</p>'
+        + '<div class="ext-actions">'
+        + '<button type="button" class="ext-btn ext-primary" data-ext="go">去作品墙 →</button>'
+        + '<button type="button" class="ext-btn ext-ghost" data-ext="stay">再逛逛</button>'
+        + '</div></div>';
+      document.body.appendChild(extMask);
+      extMask.addEventListener('click', function (e) {
+        var act = e.target && e.target.getAttribute ? e.target.getAttribute('data-ext') : null;
+        if (act === 'go') { closeExtModal(); window.location.href = extUrl; }
+        else if (e.target === extMask || act === 'stay') closeExtModal();
+      });
+    }
+    extLastFocus = document.activeElement;
+    document.body.style.overflow = 'hidden';   // 打开时锁背景滚动
+    void extMask.offsetWidth;                  // 触发 reflow，让过渡动画生效
+    extMask.classList.add('is-open');
+    var goBtn = extMask.querySelector('[data-ext="go"]');
+    if (goBtn) { setTimeout(function () { goBtn.focus(); }, 80); }   // 等卡片可见后再聚焦（过渡起始阶段 focus 会被拒）
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && extMask && extMask.classList.contains('is-open')) closeExtModal();
+  });
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function (e) {
+      var ext = t.getAttribute('data-external');
+      if (ext) { e.preventDefault(); openExtModal(ext); return; }
+      select(t.dataset.n);
+    });
+  });
 
   var m = location.pathname.match(/\/project\/([a-z0-9-]+)\//i);
   var initial = m ? BY_SLUG[m[1]] : null;
@@ -1170,6 +1247,9 @@ body.about-open { overflow: hidden; }
 
   window.PTOC = PTOC;
   PTOC.refresh();
+
+  // 首屏已内联的案例正文 + About 浮层（若含素材图）同样过一遍本地优先
+  localizeImages(document);
 })();
 </script>
 </body>
