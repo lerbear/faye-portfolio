@@ -68,6 +68,9 @@ function fragment(file) {
   body = body.replace(/https:\/\/cdn\.jsdelivr\.net\/npm\/chart\.js@[^"]+/g, '/assets/vendor/chart.umd.min.js');
   const extras = extraStyles.concat(tailScripts);
   if (extras.length) body += '\n' + extras.join('\n');
+  // 案例正文图：站内 /assets/projects/... → 素材站 CDN（主站 pages.dev 自带域名有限速，媒体统一走 cdn.assets.new.tg；
+  // 本地调试时由页面里的 localizeImages() 自动回退到本地文件）
+  body = body.replace(/src="\/assets\/projects\//g, 'src="https://cdn.assets.new.tg/assets/projects/');
   return body.trim();
 }
 
@@ -247,7 +250,9 @@ const PAGE_JS = `
         cdn = img.src;
         img.setAttribute('data-cdn', cdn);
       }
-      var localSrc = '/work/' + cdn.slice(CDN_BASE.length);   // 本地素材在 work/ 子目录（与 /work/ 本地模式同源）
+      var p2 = cdn.slice(CDN_BASE.length);
+      // 本地路径：YouTube_Frames_Cut_All 在 work/ 子目录；assets/projects 等与站点根一致
+      var localSrc = (p2.indexOf('YouTube_Frames_Cut_All/') === 0 ? '/work/' : '/') + p2;
       if (img.getAttribute('src') !== localSrc) img.setAttribute('src', localSrc);
       if (!img.__cdnBound) {
         img.__cdnBound = true;
