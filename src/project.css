@@ -121,3 +121,36 @@ background: #f1f5f9; box-shadow: 0 1px 2px rgba(15, 16, 21, .06); }
   border: 1px solid #dbf8aa; }
 .ext-ghost:hover { background: #ddf7b8; }
 @media (max-width: 400px) { .ext-btn { flex: 1 1 auto; } }
+
+/* ── 案例正文“作品引用”链接（.wref）─────────────────────────────
+   平时是普通黑字；hover 才出现绿色下划线 + 轻微字距展开（B2），
+   字距用过渡展开，避免突变推挤感 */
+.ppanel a.wref { color: inherit; text-decoration: none; letter-spacing: 0;
+  transition: letter-spacing .22s ease, text-decoration-color .22s ease, color .22s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .ppanel a.wref:hover { text-decoration: underline; text-decoration-thickness: 2px;
+    text-underline-offset: 3px; text-decoration-color: #25965d; letter-spacing: .02em; }
+}
+
+/* ── 图片放大 lightbox（Project 系通用，由页面脚本动态创建） ── */
+.lb-mask { position: fixed; inset: 0; z-index: 95;
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem; background: rgba(15, 16, 21, .84);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s; }
+.lb-mask.is-open { opacity: 1; visibility: visible; }
+.lb-card { position: relative; max-width: min(64rem, 94vw); max-height: 92vh;
+  display: flex; flex-direction: column; align-items: center; gap: .55rem; }
+.lb-close { position: absolute; top: 14px; right: 14px; z-index: 2;
+  width: 2.25rem; height: 2.25rem; border-radius: 999px; border: 0; cursor: pointer;
+  display: grid; place-items: center;
+  background: rgba(255, 255, 255, .92); color: #0f1015;
+  box-shadow: 0 2px 10px rgba(15, 16, 21, .22);
+  font-size: .95rem; line-height: 1; transition: background .15s ease; }
+.lb-close:hover { background: #fff; }
+.lb-img { max-width: 100%; max-height: 78vh; width: auto; height: auto; object-fit: contain;
+  border-radius: 1rem; background: #fff; box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+.lb-caption { color: rgba(255, 255, 255, .92); font-size: .8rem; text-align: center; }
+
+/* 可放大图片统一放大镜光标（HTML 类为准，这里兜底覆盖） */
+.ppanel img.zoomable { cursor: zoom-in; }

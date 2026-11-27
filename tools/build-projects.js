@@ -277,6 +277,7 @@ const PAGE_JS = `
     var done = function (html) {
       panel.innerHTML = html;
       localizeImages(panel);
+      externalizeLinks(panel);
       setPanelAttrs(BY_SLUG[slug]);
       // innerHTML 注入的 <script> 不会自动执行 → 重建节点；
       // 另外这些初始化常包在 DOMContentLoaded 里，而页面早已加载完，需要补发事件
@@ -335,6 +336,58 @@ const PAGE_JS = `
     document.body.style.overflow = '';
     if (extLastFocus && extLastFocus.focus) extLastFocus.focus();
   }
+
+  /* ---------- 图片放大（lightbox）----------
+     Project 系页面通用：事件委托，任何 .zoomable 点击放大；
+     被 <a> 包住的图不参与（点击留给跳转），避免打架。 */
+  var lbMask = null;
+  function closeLightbox() {
+    if (!lbMask) return;
+    lbMask.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+  function openLightbox(img) {
+    if (!lbMask) {
+      lbMask = document.createElement('div');
+      lbMask.className = 'lb-mask';
+      lbMask.setAttribute('role', 'dialog');
+      lbMask.setAttribute('aria-modal', 'true');
+      lbMask.innerHTML = '<div class="lb-card">'
+        + '<button type="button" class="lb-close" aria-label="关闭大图">✕</button>'
+        + '<img class="lb-img" alt="">'
+        + '<div class="lb-caption"></div>'
+        + '</div>';
+      document.body.appendChild(lbMask);
+      lbMask.addEventListener('click', function (e) {
+        if (e.target === lbMask || e.target.classList.contains('lb-close')) closeLightbox();
+      });
+    }
+    var big = lbMask.querySelector('.lb-img');
+    big.src = img.getAttribute('data-full') || img.currentSrc || img.src;
+    big.alt = img.alt || '';
+    lbMask.querySelector('.lb-caption').textContent = img.alt || '';
+    document.body.style.overflow = 'hidden';
+    void lbMask.offsetWidth;                 // 触发 reflow，让过渡生效
+    lbMask.classList.add('is-open');
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.classList || !t.classList.contains('zoomable')) return;
+    if (t.closest && t.closest('a')) return;   // 本身是跳转图：不放大
+    e.preventDefault();
+    openLightbox(t);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lbMask && lbMask.classList.contains('is-open')) closeLightbox();
+  });
+
+  /* project 页跳 work 一律新标签页（原页不被“带走”，同时去掉 work 的来源追踪配合） */
+  function externalizeLinks(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('a[href^="/work/"]'), function (a) {
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener');
+    });
+  }
   function openExtModal(url) {
     extUrl = url;
     if (!extMask) {
@@ -352,7 +405,7 @@ const PAGE_JS = `
       document.body.appendChild(extMask);
       extMask.addEventListener('click', function (e) {
         var act = e.target && e.target.getAttribute ? e.target.getAttribute('data-ext') : null;
-        if (act === 'go') { closeExtModal(); window.location.href = extUrl; }
+        if (act === 'go') { closeExtModal(); window.open(extUrl, '_blank', 'noopener'); }
         else if (e.target === extMask || act === 'stay') closeExtModal();
       });
     }
@@ -491,6 +544,7 @@ const PAGE_JS = `
 
   // 首屏已内联的案例正文 + About 浮层（若含素材图）同样过一遍本地优先
   localizeImages(document);
+  externalizeLinks(document);
 })();
 `;
 
@@ -559,6 +613,18 @@ function page(activeSlug) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${active.name} · Project · 蔡芳瑜</title>
 <meta name="description" content="项目案例：${PROJECTS.map((p) => p.name).join(' / ')}">
+<!-- OG / Twitter 分享图：与站点其它页统一用素材站拼贴封面（绝对地址，避免相对路径抓不到） -->
+<meta property="og:title" content="${active.name} · Project · 蔡芳瑜">
+<meta property="og:description" content="项目案例：${PROJECTS.map((p) => p.name).join(' / ')}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://cdn.assets.new.tg/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="936">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${active.name} · Project · 蔡芳瑜">
+<meta name="twitter:image" content="https://cdn.assets.new.tg/assets/og-cover.jpg">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="shortcut icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/site-base.css">
 <link rel="stylesheet" href="/assets/project.css">

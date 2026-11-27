@@ -21,6 +21,7 @@ const OUT = path.join(ROOT, 'deploy');
 const FILES = [
   'index.html',
   '_redirects',
+  'favicon.ico',   // 浏览器无 link 时的兜底请求路径
   path.join('work', 'index.html'),
   path.join('work', 'styles.css'),
   path.join('work', 'layout.js'),

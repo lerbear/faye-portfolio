@@ -21,6 +21,8 @@ const WEIGHTS = {
   'glaucoma-drug-discovery-webinar': 'high',
   'hugo-tau-3r-4r-ad-pathology': 'high',
   'diabetes-metabolic-mouse-models': 'high',
+  'hugo-gt-neuroscience-models': 'high',
+  'lilie-ielts-speaking-part-3-2026': 'high',
   'nod-scid-immunodeficiency-history': 'low',
   'ai-aav-capsid-design': 'low',
   'rddc-ai-rare-disease-diagnosis': 'low',
@@ -347,24 +349,43 @@ function buildFilters() {
     chip.appendChild(menu);
     el.filters.appendChild(chip);
 
-    chip.addEventListener('click', (e) => {
-      if (e.target.closest('.dropdown__option')) return;
-      const open = !menu.hidden;
+    function openMenu(forHover) {
       closeAllMenus();
-      menu.hidden = open;
-      chip.classList.toggle('is-open', !open);
-      chip.setAttribute('aria-expanded', String(!open));
-      if (!open) {
-        // 视口高度过低（极端）→ 居中弹窗（与宽度无关）
-        if (window.innerHeight < 520) {
-          menu.classList.add('is-modal');
-          ensureBackdrop();
-        } else {
-          menu.classList.remove('is-modal');
-        }
+      menu.hidden = false;
+      chip.classList.add('is-open');
+      chip.setAttribute('aria-expanded', 'true');
+      // 点击且视口过低 → 居中弹窗 + 遮罩；
+      // hover 预览一律不走遮罩：否则整屏 backdrop 会盖住 chip、瞬间把指针“抢走”触发 mouseleave → 菜单自我关闭
+      if (window.innerHeight < 520 && !forHover) {
+        menu.classList.add('is-modal');
+        ensureBackdrop();
+      } else {
+        menu.classList.remove('is-modal');
         placeDropdown(chip, menu);
       }
+    }
+
+    chip.addEventListener('click', (e) => {
+      if (e.target.closest('.dropdown__option')) return;
+      if (menu.hidden) { openMenu(false); return; }
+      menu.hidden = true;
+      chip.classList.remove('is-open');
+      chip.setAttribute('aria-expanded', 'false');
     });
+
+    // 鼠标设备：hover 即展开；菜单与芯片间有 6px 间隙，移出后延迟片刻再收（跨过间隙不误关）
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      let hideTimer = null;
+      const cancelHide = () => { clearTimeout(hideTimer); };
+      const scheduleHide = () => {
+        cancelHide();
+        hideTimer = setTimeout(() => { closeAllMenus(); }, 180);   // 同时拆掉可能存在的 modal 遮罩
+      };
+      chip.addEventListener('mouseenter', () => { if (menu.hidden) openMenu(true); });
+      chip.addEventListener('mouseleave', scheduleHide);
+      menu.addEventListener('mouseenter', cancelHide);
+      menu.addEventListener('mouseleave', scheduleHide);
+    }
 
     menu.addEventListener('click', (e) => {
       const opt = e.target.closest('.dropdown__option');
@@ -770,16 +791,6 @@ function openDetail(v) {
   el.detailClose.focus({ preventScroll: true });
 }
 
-// 本次会话第一次进入作品墙的来源页（同源才用来"关闭即回去"）；sessionStorage 里只存一次
-let entryRef = '';
-try {
-  entryRef = sessionStorage.getItem('faye-wall-entry-ref') || '';
-  if (!entryRef) {
-    entryRef = document.referrer || '';
-    sessionStorage.setItem('faye-wall-entry-ref', entryRef);
-  }
-} catch (e) { /* 无 sessionStorage 时退化为空 */ }
-
 // 关闭详情
 function closeDetail(back) {
   if (el.detail.hidden) return;
@@ -793,14 +804,8 @@ function closeDetail(back) {
   el.detail.classList.remove('detail--zoomed', 'detail--playing', 'detail--vertical');
   el.stripTrack.innerHTML = '';
 
-  // 若从站内页面（例如 /project/<案例>）点进来，关闭即回到那一页；
-  // 没有来源（直接输入/分享链接）就回到作品墙列表
-  if (back !== false && entryRef && entryRef.indexOf(location.origin) === 0) {
-    try { location.assign(entryRef); } catch (e) { /* 忽略 */ }
-    return;
-  }
-
-  // 地址栏退回首页
+  // 不再记录来源、也不自动跳回：从 project 新标签页过来时，关闭就留在作品墙
+  // （若仍有 history 记录则退回列表）
   try {
     if (location.pathname !== '/') history.pushState({}, '', './');
   } catch (e) { /* 忽略 */ }
@@ -1540,7 +1545,9 @@ function scrollStrip(dir) {
     // 统一给本地素材路径加基址（线上=云端，本地=相对路径，由服务器兜底）
     for (const v of all) {
       v.thumb = assetUrl(v.thumb);
-      if (v.orgLogo) v.orgLogo = assetUrl(v.orgLogo);
+      // 频道头像：本地用站点根相对（避开 /work/<slug> 下的相对解析），线上走素材站 CDN
+      if (v.orgLogo) v.orgLogo = /^https?:/.test(v.orgLogo) ? v.orgLogo
+        : ((__isLocal || __wantLocal) ? '/' : 'https://cdn.assets.new.tg/') + String(v.orgLogo).replace(/^\/+/, '');
       if (v.pdf) v.pdf = assetUrl(v.pdf);
       if (Array.isArray(v.storyboard)) v.storyboard.forEach((s) => { s.img = assetUrl(s.img); });
       if (Array.isArray(v.highlights)) v.highlights.forEach((h) => { h.img = assetUrl(h.img); });
