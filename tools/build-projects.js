@@ -231,6 +231,35 @@ const PAGE_JS = `
   var panel = document.querySelector('.ppanel');
   var cache = {};
 
+  /* ---------- 素材基址：本地优先 + 云端兜底 ----------
+     本机（localhost / 127.0.0.1）或 ?assets=local：把 cdn.assets.new.tg 绝对地址
+     改写成同源相对路径，走本地服务器；本地缺该文件时自动回退云端。
+     与 /work/ 的 assetUrl 同一语义。所有案例正文/气泡封面都过这里。 */
+  var __wantLocal = new URLSearchParams(location.search).get('assets') === 'local';
+  var __isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  var CDN_BASE = 'https://cdn.assets.new.tg/';
+  function localizeImages(root) {
+    if (!__isLocal && !__wantLocal) return;
+    Array.prototype.forEach.call(root.querySelectorAll('img'), function (img) {
+      var cdn = img.getAttribute('data-cdn');
+      if (!cdn) {
+        if (!/^https:\\/\\/cdn\\.assets\\.new\\.tg\\//.test(img.src || '')) return;
+        cdn = img.src;
+        img.setAttribute('data-cdn', cdn);
+      }
+      var localSrc = '/work/' + cdn.slice(CDN_BASE.length);   // 本地素材在 work/ 子目录（与 /work/ 本地模式同源）
+      if (img.getAttribute('src') !== localSrc) img.setAttribute('src', localSrc);
+      if (!img.__cdnBound) {
+        img.__cdnBound = true;
+        img.addEventListener('error', function () {
+          // 本地缺文件 → 回退云端；已是 CDN 地址就不再动（防循环）
+          var cur = img.getAttribute('src') || '';
+          if (cur.indexOf(CDN_BASE) === -1) img.setAttribute('src', cdn);
+        });
+      }
+    });
+  }
+
   /* ---------- 案例切换（按需加载内容） ---------- */
   function setPanelAttrs(p) {
     panel.id = 'panel-' + p.n;
@@ -242,6 +271,7 @@ const PAGE_JS = `
   function loadProject(slug, cb) {
     var done = function (html) {
       panel.innerHTML = html;
+      localizeImages(panel);
       setPanelAttrs(BY_SLUG[slug]);
       // innerHTML 注入的 <script> 不会自动执行 → 重建节点；
       // 另外这些初始化常包在 DOMContentLoaded 里，而页面早已加载完，需要补发事件
@@ -406,6 +436,9 @@ const PAGE_JS = `
 
   window.PTOC = PTOC;
   PTOC.refresh();
+
+  // 首屏已内联的案例正文 + About 浮层（若含素材图）同样过一遍本地优先
+  localizeImages(document);
 })();
 `;
 

@@ -40,9 +40,10 @@ body {
 }
 
 /* ── 六格 Webinar 墙（不依赖 Tailwind 编译，保证 hover/边框稳定） ── */
-.wc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  border: 1px solid #e2e8f0; border-radius: 1rem; overflow: hidden;
-  background: #f1f5f9; box-shadow: 0 1px 2px rgba(15, 16, 21, .06); }
+/* width:100% 必须显式给：父级是 flex items-center，grid 会被压成内容宽（图片 absolute 不贡献宽度），六格直接塌成 ~6px */
+.wc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%;
+border: 1px solid #e2e8f0; border-radius: 1rem; overflow: hidden;
+background: #f1f5f9; box-shadow: 0 1px 2px rgba(15, 16, 21, .06); }
 .wcell { position: relative; display: block; overflow: hidden;
   aspect-ratio: 16 / 9; background: rgba(248, 250, 252, .7);
   border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
