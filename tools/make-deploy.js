@@ -29,6 +29,10 @@ const FILES = [
   path.join('work', 'assets', 'og-cover.jpg')
 ];
 
+/* 不搬的目录（相对项目根）：案例正文图已改由素材站 CDN 提供（pages.dev 自带域名有限速），
+ * 本地 assets/projects 仅作调试源文件，不再打进主站部署包 */
+const SKIP_DIRS = new Set([path.join('assets', 'projects')]);
+
 const DIRS = [
   'assets',
   'components',
@@ -51,6 +55,7 @@ function copyDir(from, to) {
   for (const name of fs.readdirSync(from)) {
     const s = path.join(from, name);
     const d = path.join(to, name);
+    if (SKIP_DIRS.has(path.relative(ROOT, s))) continue;   // 线上不再随包的目录（见 SKIP_DIRS）
     if (fs.statSync(s).isDirectory()) copyDir(s, d);
     else copyFile(s, d);
   }
