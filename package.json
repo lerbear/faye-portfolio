@@ -15,7 +15,8 @@
     "preview": "node serve.js",
     "paper": "python tools/make-paper-texture.py",
     "singlefile": "node tools/make-singlefile.js",
-    "merge": "node tools/merge-stitch.js"
+    "merge": "node tools/merge-stitch.js",
+    "slim": "python tools/make-slim.py"
   },
   "keywords": [],
   "author": "",

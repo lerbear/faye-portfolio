@@ -11,3 +11,7 @@ deploy/
 tools/tunnel-run.log
 tools/tunnel-run.log.err
 
+
+# slim 产物
+.tmp-slim/
+faye-portfolio-slim.zip
