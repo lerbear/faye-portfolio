@@ -1316,6 +1316,18 @@ body.about-open { overflow: hidden; }
       a.setAttribute('rel', 'noopener');
     });
   }
+
+  /* 底部「返回项目列表 (/project)」：SPA 化，不再整页刷新。
+     点击后切回落地页默认案例、URL 同步为 /project/（replaceState，与 tab 切换一致）、平滑回顶 */
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href="/project/"]') : null;
+    if (!a || !panel.contains(a)) return;   // 只管案例正文内那个 CTA，hero/导航里的同名链接不受影响
+    e.preventDefault();
+    select(LIST[0].n);
+    try { history.replaceState({}, '', '/project/'); } catch (err) {}
+    // 切换会引起面板高度突变，等布局稳定后再回顶；用瞬时滚动确保生效（smooth 会被切换时序打断）
+    setTimeout(function () { window.scrollTo(0, 0); }, 180);
+  });
   function openExtModal(url) {
     extUrl = url;
     if (!extMask) {
