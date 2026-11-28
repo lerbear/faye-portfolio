@@ -320,21 +320,6 @@
       .print-shadow-none { box-shadow: none !important; border: none !important; }
     }
   </style>
-<style>
-    body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
-      background-color: #f3f5f4;
-      color: #1f2937;
-    }
-    .font-canva-serif {
-      font-family: 'Newsreader', Georgia, serif;
-    }
-    @media print {
-      body { background: transparent !important; }
-      .no-print { display: none !important; }
-      .print-shadow-none { box-shadow: none !important; border: none !important; }
-    }
-  </style>
 <script>
     window.addEventListener('DOMContentLoaded', () => {
       try {
@@ -427,6 +412,8 @@
               });
             }
           };
+
+          if (Chart.getChart(trafficEl)) Chart.getChart(trafficEl).destroy();  // 防止切页重跑时叠加实例
 
           const trafficChart = new Chart(trafficEl, {
             type: 'line',
@@ -572,6 +559,8 @@
               });
             }
           };
+
+          if (Chart.getChart(leadsEl)) Chart.getChart(leadsEl).destroy();  // 防止切页重跑时叠加实例
 
           new Chart(leadsEl, {
             data: {
@@ -724,6 +713,8 @@
               });
             }
           };
+
+          if (Chart.getChart(mqlSqlEl)) Chart.getChart(mqlSqlEl).destroy();  // 防止切页重跑时叠加实例
 
           new Chart(mqlSqlEl, {
             data: {

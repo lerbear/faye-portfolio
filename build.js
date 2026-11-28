@@ -329,7 +329,7 @@ function syncWorkAbout() {
   const i = s.indexOf(MARK);
   if (i >= 0) {
     const j = s.indexOf('</' + 'script>', i);
-    if (j >= 0) s = s.slice(0, i) + s.slice(j + 9);
+    if (j >= 0) s = s.slice(0, i).trimEnd() + '\n' + s.slice(j + 9).trimStart();   // 避免每次构建累积空行
   }
   if (!s.includes('</body>')) { console.warn('⚠ work 页没有 </body>'); return; }
   fs.writeFileSync(P, s.replace('</body>', aboutSnippet() + '\n</body>'));
@@ -440,7 +440,7 @@ function buildCollage(page) {
   ${fontCss}
 </style>
 </head>
-<body>
+<body id="top">
 <div class="collage">
 ${inner}
 </div>
@@ -726,7 +726,7 @@ transition: transform .3s cubic-bezier(.2,.7,.3,1), color .25s ease; }
 .nav__close:hover { color: #1b6e44; }
 </style>
 </head>
-<body>
+<body id="top">
 
   <header class="nav">
     <a class="nav__logo" href="#top">Faye <em>Cai</em></a>

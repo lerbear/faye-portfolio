@@ -455,21 +455,6 @@
       .print-shadow-none { box-shadow: none !important; border: none !important; }
     }
   </style>
-<style>
-    body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
-      background-color: #f3f5f4;
-      color: #1f2937;
-    }
-    .font-canva-serif {
-      font-family: 'Newsreader', Georgia, serif;
-    }
-    @media print {
-      body { background: transparent !important; }
-      .no-print { display: none !important; }
-      .print-shadow-none { box-shadow: none !important; border: none !important; }
-    }
-  </style>
 <script>
     window.addEventListener('DOMContentLoaded', () => {
       try {
@@ -562,6 +547,8 @@
               });
             }
           };
+
+          if (Chart.getChart(trafficEl)) Chart.getChart(trafficEl).destroy();  // 防止切页重跑时叠加实例
 
           const trafficChart = new Chart(trafficEl, {
             type: 'line',
@@ -707,6 +694,8 @@
               });
             }
           };
+
+          if (Chart.getChart(leadsEl)) Chart.getChart(leadsEl).destroy();  // 防止切页重跑时叠加实例
 
           new Chart(leadsEl, {
             data: {
@@ -859,6 +848,8 @@
               });
             }
           };
+
+          if (Chart.getChart(mqlSqlEl)) Chart.getChart(mqlSqlEl).destroy();  // 防止切页重跑时叠加实例
 
           new Chart(mqlSqlEl, {
             data: {
@@ -1272,9 +1263,10 @@ body.about-open { overflow: hidden; }
       setTimeout(function () {
         document.dispatchEvent(new Event('DOMContentLoaded', { bubbles: true }));
         window.dispatchEvent(new Event('load'));
+        // 图表实例此时刚建好，再计算宽图表波峰的对焦位置（避免同步阶段拿到旧布局）
+        requestAnimationFrame(focusWideChart);
       }, 100);
       PTOC.refresh();
-      focusWideChart();
       if (cb) cb();
     };
     if (cache[slug]) { done(cache[slug]); return; }
@@ -1499,13 +1491,23 @@ body.about-open { overflow: hidden; }
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       close();
     };
-    document.onkeydown = function (e) { if (e.key === 'Escape') close(); };
+    // Esc 关闭：改用 addEventListener（不再覆盖 document.onkeydown），且仅目录抽屉真开着时才响应
+    PTOC.closeSheet = close;
+    if (!PTOC.__escBound) {
+      PTOC.__escBound = true;
+      document.addEventListener('keydown', function (e) {
+        var s = document.getElementById('ptocSheet');
+        if (e.key === 'Escape' && s && s.classList.contains('is-open')) {
+          if (PTOC.closeSheet) PTOC.closeSheet();
+        }
+      });
+    }
     if (window.__bindWorkBubbles) window.__bindWorkBubbles();   // 新内容里的 /work/ 链接重新绑定气泡
   };
 
   /* ---------- 宽图表（.chart-scroll）自动对焦到波峰，避免窄屏只看到平段 ---------- */
   function focusWideChart() {
-    var sc = document.querySelector('.ppanel.is-on .chart-scroll');
+    var sc = panel.querySelector('.chart-scroll');   // 只在当前案例面板内查找，避免误选其它面板
     if (!sc) return;
     var cv = sc.querySelector('canvas');
     var ch = cv && window.Chart && window.Chart.getChart(cv);

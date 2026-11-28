@@ -591,6 +591,7 @@
       const q1q2Canvas = document.getElementById('q1q2ScissorChart');
       if (q1q2Canvas) {
         try {
+          if (Chart.getChart(q1q2Canvas)) Chart.getChart(q1q2Canvas).destroy();  // 防止切页重跑时叠加实例
           new Chart(q1q2Canvas, {
             type: 'bar',
             data: {
@@ -699,6 +700,8 @@
             { vertical: 21, broad: 4, total: 25 },
             { vertical: 11, broad: 4, total: 15 }
           ];
+
+          if (Chart.getChart(contentMixCanvas)) Chart.getChart(contentMixCanvas).destroy();  // 防止切页重跑时叠加实例
 
           new Chart(contentMixCanvas, {
             type: 'bar',

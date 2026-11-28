@@ -620,6 +620,8 @@
       stage.style.transform = 'scale(' + s + ')';
     }
     fit();
+    if (window.__lilieFitHandler) window.removeEventListener('resize', window.__lilieFitHandler);
+    window.__lilieFitHandler = fit;
     window.addEventListener('resize', fit);
     if (typeof ResizeObserver !== 'undefined' && wrap) {
       new ResizeObserver(fit).observe(wrap);

@@ -47,11 +47,19 @@ function rmrf(p) {
 }
 
 function copyFile(from, to) {
+  if (!fs.existsSync(from)) {
+    console.warn('⚠ 跳过缺失文件:', path.relative(ROOT, from));
+    return;
+  }
   fs.mkdirSync(path.dirname(to), { recursive: true });
   fs.copyFileSync(from, to);
 }
 
 function copyDir(from, to) {
+  if (!fs.existsSync(from)) {
+    console.warn('⚠ 跳过缺失目录:', path.relative(ROOT, from));
+    return;
+  }
   fs.mkdirSync(to, { recursive: true });
   for (const name of fs.readdirSync(from)) {
     const s = path.join(from, name);

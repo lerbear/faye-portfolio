@@ -15,3 +15,6 @@ tools/tunnel-run.log.err
 # slim 产物
 .tmp-slim/
 faye-portfolio-slim.zip
+
+# 日志文件
+*.log*

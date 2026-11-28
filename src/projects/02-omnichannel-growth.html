@@ -1,16 +1,18 @@
-<!DOCTYPE html><html lang="zh-CN"><head></head><body class="py-6 px-3 sm:px-6 lg:px-8"><svg class="inline-defs-container" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>From Webinar to Omnichannel Growth - 阿尔茨海默病(AD)模型全渠道内容与视频增长战役</title>
-<!-- Tailwind CSS CDN -->
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<!-- Chart.js CDN -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-<!-- Google Fonts: Newsreader + Plus Jakarta Sans + Noto Sans SC -->
-<link href="https://fonts.googleapis.com" rel="preconnect">
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<script>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>From Webinar to Omnichannel Growth - 阿尔茨海默病(AD)模型全渠道内容与视频增长战役</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- Google Fonts: Newsreader + Plus Jakarta Sans + Noto Sans SC -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
     tailwind.config = {
       theme: {
         extend: {
@@ -35,7 +37,7 @@
       }
     }
   </script>
-<style>
+  <style>
     body {
       font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
       background-color: #f3f5f4;
@@ -50,61 +52,8 @@
       .print-shadow-none { box-shadow: none !important; border: none !important; }
     }
   </style>
-
-<svg class="inline-defs-container" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>From Webinar to Omnichannel Growth - 阿尔茨海默病(AD)模型全渠道内容与视频增长战役</title>
-<!-- Tailwind CSS CDN -->
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<!-- Chart.js CDN -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-<!-- Google Fonts: Newsreader + Plus Jakarta Sans + Noto Sans SC -->
-<link href="https://fonts.googleapis.com" rel="preconnect">
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              forest: '#25965D',
-              forestDark: '#1b6e44',
-              limeLight: '#ECFDD0',
-              limeAccent: '#DBF8AA',
-              plum: '#711079',
-              plumDark: '#55085c',
-              lilac: '#ECA0F6',
-              dark: '#111827',
-              graySub: '#4B5563',
-            }
-          },
-          fontFamily: {
-            serif: ['Newsreader', 'Georgia', 'serif'],
-            sans: ['Plus Jakarta Sans', 'Noto Sans SC', 'Inter', 'system-ui', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-<style>
-    body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
-      background-color: #f3f5f4;
-      color: #1f2937;
-    }
-    .font-canva-serif {
-      font-family: 'Newsreader', Georgia, serif;
-    }
-    @media print {
-      body { background: transparent !important; }
-      .no-print { display: none !important; }
-      .print-shadow-none { box-shadow: none !important; border: none !important; }
-    }
-  </style>
-
-
+</head>
+<body class="py-6 px-3 sm:px-6 lg:px-8">
 <!-- 主文档画板容器 -->
 <main class="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden print-shadow-none transition-all" id="documentWrapper">
 <!-- 1. Header Banner -->
@@ -506,6 +455,8 @@
             }
           };
 
+          if (Chart.getChart(trafficEl)) Chart.getChart(trafficEl).destroy();  // 防止切页重跑时叠加实例
+
           const trafficChart = new Chart(trafficEl, {
             type: 'line',
             data: {
@@ -650,6 +601,8 @@
               });
             }
           };
+
+          if (Chart.getChart(leadsEl)) Chart.getChart(leadsEl).destroy();  // 防止切页重跑时叠加实例
 
           new Chart(leadsEl, {
             data: {
@@ -802,6 +755,8 @@
               });
             }
           };
+
+          if (Chart.getChart(mqlSqlEl)) Chart.getChart(mqlSqlEl).destroy();  // 防止切页重跑时叠加实例
 
           new Chart(mqlSqlEl, {
             data: {

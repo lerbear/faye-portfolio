@@ -269,52 +269,5 @@
   </main>
 
 
-  <!-- Image Lightbox Modal -->
-  <div id="imgLightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-xs p-4 sm:p-8 cursor-zoom-out" role="dialog" aria-modal="true">
-    <div class="relative max-w-4xl max-h-[90vh] flex flex-col items-center gap-3" onclick="event.stopPropagation()">
-      <button id="lightboxClose" type="button" class="self-end bg-white/90 hover:bg-white text-slate-800 rounded-full w-8 h-8 flex items-center justify-center shadow-md text-sm font-bold cursor-pointer transition" aria-label="关闭大图">✕</button>
-      <img id="lightboxImg" src="" alt="" class="max-h-[80vh] w-auto max-w-full rounded-2xl shadow-2xl bg-white object-contain">
-      <div id="lightboxCaption" class="text-xs sm:text-sm text-white/90 font-medium text-center"></div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      const modal = document.getElementById('imgLightbox');
-      const modalImg = document.getElementById('lightboxImg');
-      const caption = document.getElementById('lightboxCaption');
-      const closeBtn = document.getElementById('lightboxClose');
-
-      function openLightbox(img) {
-        modalImg.src = img.src;
-        modalImg.alt = img.alt || '';
-        caption.textContent = img.alt || '';
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closeLightbox() {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        modalImg.src = '';
-        document.body.style.overflow = '';
-      }
-
-      document.querySelectorAll('img.zoomable').forEach(function (img) {
-        img.addEventListener('click', function () {
-          openLightbox(img);
-        });
-      });
-
-      modal.addEventListener('click', closeLightbox);
-      closeBtn.addEventListener('click', closeLightbox);
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-          closeLightbox();
-        }
-      });
-    })();
-  </script>
 </body>
 </html>
