@@ -667,7 +667,12 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
    只加触感、不动品牌色（柔光对中间调几乎不改变色相）。 */
 .bgstack {
   position: relative;
-  background: #b3d8c1 url(__PROJBG__) center top / cover no-repeat;
+  border-radius: 28px 28px 0 0;   /* hero ↔ 项目区交界的大圆角 */
+  overflow: clip;
+  box-shadow: 0 -6px 28px rgba(20, 48, 31, .05);
+  background:
+    linear-gradient(180deg, rgba(242, 245, 243, .28) 0%, rgba(236, 242, 239, .20) 100%),  /* 全段薄雾（对齐参考稿）：整体调浅绿色、交界柔和过渡 */
+    #b7d5c2 url(__PROJBG__) center top / cover no-repeat;
 }
 .bgstack::before {
   content: "";
