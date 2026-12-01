@@ -71,6 +71,8 @@ body {
   height: 68px; padding: 0 max(48px, calc((100vw - 1180px) / 2));
   transition: height .28s cubic-bezier(.22, 1, .36, 1), background .3s ease, box-shadow .3s ease;
 }
+/* 案例页专用：导航不跟随滚动（随页面滚走），顶部只留给文章目录工具条 */
+.nav--static { position: absolute; }
 .nav.is-scrolled {
   height: 56px;
   background: rgba(255, 255, 255, .46);

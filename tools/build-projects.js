@@ -227,11 +227,17 @@ const TOC_CSS = `
     transform: translateX(102%); }
   .ptoc-sheet.is-open { transform: none; }
 }
-/* 打开时把工具条抬到面板之上：左段（§N 背景）文字浮于面板之上仍可见，☰→✕ */
+/* 打开时把工具条抬到面板之上，保持 ☰ 可见可点（并变为 X） */
 .ptoc.is-top { z-index: 305; }
 @media (max-width: 900px) {
-  /* 让出右半给抽屉：去掉通栏底色，避免压灰抽屉标题 */
+  /* 毛玻璃只留左段（§N 背景）；右段让位给抽屉与 ✕，避免压灰「本文目录」 */
   .ptoc.is-top { background: transparent; border-bottom: none; backdrop-filter: none; }
+  .ptoc.is-top::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+    right: calc(min(78vw, 340px) + 8px);   /* 止于抽屉左缘外，避免压住「本文目录」 */
+    background: rgba(243,245,244,.78);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line); }
+  .ptoc.is-top .ptoc__btn { position: relative; }   /* 让按钮内容压在 ::before 背景层之上 */
 }
 .ptoc__btn path { transition: transform .22s ease, opacity .18s ease;
   transform-box: fill-box; transform-origin: center; }
@@ -365,7 +371,6 @@ const PAGE_JS = `
   function closeExtModal() {
     if (!extMask) return;
     extMask.classList.remove('is-open');
-    document.body.style.overflow = '';
     if (extLastFocus && extLastFocus.focus) extLastFocus.focus();
   }
 
@@ -376,7 +381,6 @@ const PAGE_JS = `
   function closeLightbox() {
     if (!lbMask) return;
     lbMask.classList.remove('is-open');
-    document.body.style.overflow = '';
   }
   function openLightbox(img) {
     if (!lbMask) {
@@ -398,7 +402,6 @@ const PAGE_JS = `
     big.src = img.getAttribute('data-full') || img.currentSrc || img.src;
     big.alt = img.alt || '';
     lbMask.querySelector('.lb-caption').textContent = img.alt || '';
-    document.body.style.overflow = 'hidden';
     void lbMask.offsetWidth;                 // 触发 reflow，让过渡生效
     lbMask.classList.add('is-open');
   }
@@ -454,7 +457,6 @@ const PAGE_JS = `
       });
     }
     extLastFocus = document.activeElement;
-    document.body.style.overflow = 'hidden';   // 打开时锁背景滚动
     void extMask.offsetWidth;                  // 触发 reflow，让过渡动画生效
     extMask.classList.add('is-open');
     var goBtn = extMask.querySelector('[data-ext="go"]');
@@ -723,7 +725,7 @@ function page(activeSlug) {
 </head>
 <body class="ppage">
 
-<header class="nav">
+<header class="nav nav--static">
   <a class="nav__logo" href="/">Faye <em>Cai</em></a>
   <nav class="nav__links" aria-label="主导航">
     <a href="/project/">/Project</a>

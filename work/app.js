@@ -770,7 +770,6 @@ function openDetail(v) {
 
   // 先显示面板再渲染：hidden 状态下量不到宽度，左右箭头会算错
   el.detail.hidden = false;
-  document.body.style.overflow = 'hidden';
 
   // 清掉可能还在跑的卡片悬停轮播
   for (const [card] of hoverTimers) stopHoverPreview(card);
