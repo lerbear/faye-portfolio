@@ -43,25 +43,43 @@
    PC(>900)：锚在工具条右端下方的浮层（☰ 正下方，零对角线）
    移动(≤900)：右侧全高抽屉（右缘左滑拉开） */
 .ptoc-sheet { position: fixed; z-index: 300; display: flex; flex-direction: column;
-  background: #fff; box-shadow: var(--shadow-pop);
+  /* 磨砂白雾：半透明白 + 纯模糊（无边框、无玻璃高光） */
+  background: rgba(255,255,255,.72);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-pop);
   transition: transform .28s cubic-bezier(.2,.7,.3,1), opacity .24s ease; }
 @media (min-width: 901px) {
   .ptoc-sheet { top: 52px; right: max(22px, calc((100vw - 1180px) / 2));
     width: 320px; max-height: min(60vh, 520px);
-    border: 1px solid var(--line); border-radius: 14px;
+    border-radius: 14px;
     opacity: 0; transform: translateY(-8px); pointer-events: none; }
   .ptoc-sheet.is-open { opacity: 1; transform: none; pointer-events: auto; }
 }
 @media (max-width: 900px) {
   .ptoc-sheet { top: 0; right: 0; bottom: 0; height: 100%;
     width: min(78vw, 340px);
-    border-left: 1px solid var(--line); border-radius: 18px 0 0 0;
+    border-radius: 18px 0 0 0;
     transform: translateX(102%); }
   .ptoc-sheet.is-open { transform: none; }
 }
+/* 打开时把工具条抬到面板之上，保持 ☰ 可见可点（并变为 X） */
+.ptoc.is-top { z-index: 305; }
+@media (max-width: 900px) {
+  /* 移动端打开态：工具条左段（章节指示）让位给面板标题，只留右侧 ✕ 浮块 */
+  .ptoc.is-top { left: auto; right: 22px; width: 60px;
+    background: transparent; border-bottom: none; backdrop-filter: none; }
+  .ptoc.is-top .ptoc__num, .ptoc.is-top .ptoc__name { opacity: 0; }
+}
+.ptoc__btn path { transition: transform .22s ease, opacity .18s ease;
+  transform-box: fill-box; transform-origin: center; }
+.ptoc__btn.is-open path:nth-of-type(1) { transform: translateY(5px) rotate(45deg); }
+.ptoc__btn.is-open path:nth-of-type(2) { opacity: 0; }
+.ptoc__btn.is-open path:nth-of-type(3) { transform: translateY(-5px) rotate(-45deg); }
 .ptoc-sheet__bar { display: none; }   /* 两形态都不用拖动条（PC 无、移动用边框+位置表意） */
-.ptoc-sheet__title { margin: 10px 0 8px; padding: 0 22px; font-size: 12.5px;
-  letter-spacing: .14em; color: var(--ink-3); }
+/* 「本文目录」标题行与工具条同高（46px），字号不变，形成连续顶栏 */
+.ptoc-sheet__title { height: 46px; flex: none; margin: 0; padding: 0 22px;
+  display: flex; align-items: center;
+  font-size: 12.5px; letter-spacing: .14em; color: var(--ink-3); }
 .ptoc-list { list-style: none; margin: 0; padding: 0 12px 18px; overflow-y: auto; }
 .ptoc-item { display: flex; align-items: baseline; gap: 12px; padding: 13px 12px;
   border-radius: 10px; text-decoration: none; color: var(--ink); }
@@ -141,7 +159,7 @@
   <div class="ptoc" id="ptoc" hidden>
     <button class="ptoc__btn" type="button" aria-label="文章目录" aria-expanded="false" aria-controls="ptocSheet">
       <span class="ptoc__num">&sect;1</span><span class="ptoc__name"></span>
-      <svg class="ptoc__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="ptoc__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
     </button>
   </div>
   <div class="ptoc-mask" id="ptocMask" hidden></div>
@@ -362,7 +380,7 @@
         </a>
       </div>
     
-<p class="mt-2.5 text-[11px] sm:text-xs tracking-wide text-brand-limeLight/80 z-10">© 2026 Faye Cai · 蔡芳瑜</p>
+<p class="text-[11px] sm:text-xs tracking-wide text-brand-limeLight/80 z-10" style="margin-top:12px">© 2026 Faye Cai · 蔡芳瑜</p>
 </footer>
 
   </main>
@@ -911,11 +929,13 @@ body.about-open { overflow: hidden; }
     function open() {
       mask.hidden = false; sheet.hidden = false;
       mask.classList.add('is-open'); sheet.classList.add('is-open');
+      btn.classList.add('is-open'); bar.classList.add('is-top');   // ☰→✕，工具条保持可见可点
       document.body.style.overflow = 'hidden';
       btn.setAttribute('aria-expanded', 'true');
     }
     function close() {
       mask.classList.remove('is-open'); sheet.classList.remove('is-open');
+      btn.classList.remove('is-open'); bar.classList.remove('is-top');
       document.body.style.overflow = '';
       btn.setAttribute('aria-expanded', 'false');
       setTimeout(function () { mask.hidden = true; sheet.hidden = true; }, 280);
