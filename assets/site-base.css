@@ -38,6 +38,7 @@
 
 * { box-sizing: border-box; }
 
+html { scrollbar-gutter: stable; }   /* 滚动条槽常驻：锁背景时内容与 fixed 元素都不抖动 */
 body {
   margin: 0;
   background: var(--canvas);
