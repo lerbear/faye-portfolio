@@ -173,23 +173,21 @@ body {
 .colophon { max-width: 1180px; margin: 0 auto;
             padding: 34px 40px 54px;
             border-top: 1px solid rgba(17, 24, 39, .14);
-            display: grid; grid-template-columns: 1fr auto;
-            grid-template-areas: "quote quote" "links meta";
-            gap: 16px 30px; align-items: end; color: var(--ink); }
-.colophon__quote { grid-area: quote; font-family: Georgia, "Times New Roman", serif; font-style: italic;
-                  font-size: clamp(18px, 1.65vw, 23px); color: var(--ink); line-height: 1.35; }
-.colophon__links { grid-area: links; display: flex; flex-wrap: wrap; gap: 18px; font-size: 13.5px; }
+            display: flex; justify-content: space-between; align-items: flex-end;
+            gap: 24px; flex-wrap: wrap; color: var(--ink); }
+.colophon__quote { font-family: Georgia, "Times New Roman", serif; font-style: italic;
+                  font-size: clamp(18px, 1.65vw, 23px); color: var(--ink); line-height: 1.35; margin-bottom: 10px; }
+.colophon__links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13.5px; }
 .colophon__links a { color: rgba(17, 24, 39, .72); text-decoration: none;
                      border-bottom: 1px solid rgba(17, 24, 39, .22); padding-bottom: 1px;
                      transition: color .2s ease, border-color .2s ease; }
 .colophon__links a:hover { color: var(--brand-deep); border-bottom-color: var(--brand); }
-.colophon__meta { grid-area: meta; text-align: right; font-size: 12.5px; color: rgba(17, 24, 39, .58); line-height: 1.7; }
+.colophon__meta { text-align: right; font-size: 12.5px; color: rgba(17, 24, 39, .58); line-height: 1.7; }
 .colophon__meta a { color: inherit; }
 .colophon__top { display: inline-block; margin-left: 12px; color: var(--brand-deep);
                text-decoration: none; font-weight: 600; }
 .colophon__top:hover { text-decoration: underline; }
 @media (max-width: 900px) {
-  .colophon { padding: 28px 22px 92px;
-              grid-template-areas: "quote" "links" "meta"; }
+  .colophon { padding: 28px 22px 92px; flex-direction: column; align-items: flex-start; }
   .colophon__meta { text-align: left; }
 }
