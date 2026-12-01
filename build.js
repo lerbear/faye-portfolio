@@ -625,9 +625,39 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
   .hero__intro { flex: 1 1 auto; min-width: 0; padding-left: 2%; }
   /* 星芒：固定尺寸 + 居中（和竖版一致），放在文字上方 */
   .hero__intro .star { display: block; width: 240px; margin: -64px auto 18px; }
-  .hero__intro h1 { font-size: clamp(28px, 2.6vw, 42px); font-weight: 700; color: #111827; margin-bottom: 22px; }
-  .hero__intro p { font-size: clamp(14px, 1.25vw, 19px); color: #4B5563; margin-bottom: 14px; }
-  .hero__intro .tags { font-size: clamp(13px, 1.1vw, 17px); color: #6B7280; margin-top: 18px; }
+  .hero__intro h1 { font-size: clamp(28px, 2.6vw, 42px); font-weight: 700; color: #111827; margin-bottom: 18px; }
+  .hero__intro p { font-size: clamp(13.5px, 1.12vw, 17.5px); color: #4B5563; margin-bottom: 12px; }
+  .hero__intro .tags { font-size: clamp(12.5px, 1vw, 15.5px); color: #6B7280; margin-top: 16px; }
+  /* 眉题 / 分隔线 / Experience 横条 */
+  .hero__eyebrow { font-size: clamp(10.5px, .85vw, 12px); letter-spacing: .18em; text-transform: uppercase;
+                   color: rgba(20, 48, 31, .65); margin: 4px 0 12px; }
+  .hero__rule { width: 46px; height: 1px; background: rgba(20, 48, 31, .3); margin: 14px 0 18px; }
+  .hero__exp { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(20, 48, 31, .18);
+               display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 16px;
+               font-size: clamp(11.5px, .95vw, 13.5px); color: rgba(20, 48, 31, .8); }
+  .hero__exp .lab { font-family: Georgia, "Times New Roman", serif; font-style: italic;
+                    letter-spacing: .06em; color: #1b6e44; margin-right: 8px; }
+  .hero__exp span:not(.lab) { position: relative; }
+  .hero__exp span:not(.lab)+span:not(.lab)::before { content: "·"; margin-right: 12px; color: rgba(20,48,31,.4); }
+
+/* ============ 尾注 Colophon（位于绿底区末尾） ============ */
+.colophon { border-top: 1px solid rgba(20, 48, 31, .14);
+            padding: 34px 40px 54px;
+            display: flex; justify-content: space-between; align-items: flex-end;
+            gap: 24px; flex-wrap: wrap; color: #14301f; }
+.colophon__quote { font-family: Georgia, "Times New Roman", serif; font-style: italic;
+                  font-size: clamp(18px, 1.65vw, 23px); color: #163623; line-height: 1.35; margin-bottom: 10px; }
+.colophon__links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13.5px; }
+.colophon__links a { color: rgba(20, 48, 31, .76); text-decoration: none;
+                     border-bottom: 1px solid rgba(20, 48, 31, .22); padding-bottom: 1px;
+                     transition: color .2s ease, border-color .2s ease; }
+.colophon__links a:hover { color: #1b6e44; border-bottom-color: #1b6e44; }
+.colophon__meta { text-align: right; font-size: 12.5px; color: rgba(20, 48, 31, .62); line-height: 1.7; }
+.colophon__meta a { color: inherit; }
+@media (max-width: 900px) {
+  .colophon { padding: 28px 22px 40px; }
+  .colophon__meta { text-align: left; }
+}
 
 /* ============ 项目区 + Work 区：共用一张连续背景 ============ */
 /* 两段各自 background-size:cover 时，同一张图在两段里缩放/对位不同，拼接处会露出一道“拼贴缝”。
@@ -650,23 +680,28 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
 .bgstack > * { position: relative; z-index: 1; }
 .projects, .work { background: transparent; color: #14301f; padding: 96px 48px 120px; }
 /* 项目区与 Work 之间的绿色空档：桌面/窄屏统一收窄到 104px（原桌面 120+96=216px） */
-.projects { padding-bottom: 56px; }
-.work { padding-top: 48px; }
+.projects { padding-bottom: 52px; }
+.work { padding-top: 36px; padding-bottom: 72px; }
   .work__inner { max-width: 820px; margin: 0 auto; text-align: center; }
+  /* 斜体眉题（Work 区顶部，与 Selected Archive 语境） */
+  .work__eyebrow { font-family: Georgia, "Times New Roman", serif; font-style: italic;
+                font-size: 15.5px; letter-spacing: .04em; color: rgba(56, 43, 51, .68); margin-bottom: -8px;
+                position: relative; z-index: 2; }   /* 浮于 iframe 之上：选字不被劫持 */
   /* 方案 A：绿底透上来，文件夹居中（不加卡片） */
   /* 注意：不要盖透明点击层——会挡住 iframe 里文件夹自身的 hover 展开 */
-  .work__frame { display: flex; justify-content: center; padding: 8px 0; }
-  /* hover 时浮出的小字，本身就是跳转链接 */
-  .work__hint { display: inline-block; margin-top: 16px; font-size: 12.5px; letter-spacing: .12em;
-                color: rgba(20, 48, 31, .42); text-decoration: none;
-                opacity: 0; transform: translateY(3px);
-                transition: opacity .25s ease, transform .25s ease, color .25s ease; }
-  .work__inner:hover .work__hint { opacity: 1; transform: none; color: #1b6e44; }
+  .work__frame { display: flex; justify-content: center; padding: 0;
+                 position: relative; z-index: 1; margin-top: -26px; }   /* 轻微贴近 eyebrow；eyebrow 已浮于其上，不会误触 */
+  /* 常显小字（无胶囊），hover 时变绿；负边距贴向文件夹底部留白 */
+  .work__hint { display: inline-block; margin-top: 12px; font-size: 12.5px; letter-spacing: .12em;
+                position: relative; z-index: 2;   /* 浮于 iframe 之上，选/点不被劫持 */
+                color: rgba(20, 48, 31, .55); text-decoration: none;
+                transition: color .25s ease, letter-spacing .3s ease; }
+  .work__hint:hover { color: #1b6e44; letter-spacing: .16em; }
   /* 比文件夹本身略大，留出它自带的内边距，避免四边被裁 */
-  .work__frame iframe { display: block; width: 560px; height: 538px; border: 0; background: transparent; }
-  @media (max-width: 620px) {
+  .work__frame iframe { display: block; width: 640px; height: 560px; border: 0; background: transparent; }
+  @media (max-width: 700px) {
     /* 小屏整体缩放（除以 px 才得到无单位比例），避免横向溢出 */
-    .work__frame iframe { zoom: calc((100vw - 40px) / 560px); }
+    .work__frame iframe { zoom: calc((100vw - 40px) / 640px); }
   }
   .projects__head { max-width: 1240px; margin: 0 auto 44px; }
   .projects__head h2 { font-size: clamp(28px, 3vw, 44px); font-weight: 700; letter-spacing: -.03em; margin-bottom: 10px; }
@@ -677,13 +712,13 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
   /* 标题跟背景同基准（都按视口宽度缩放），避免宽屏下比例脱节 */
   .proj__title { display: block; width: min(35.8vw, 520px); margin: 8px 0 44px; }
   /* 列表：收缩到内容宽度再整体居中（文字仍左对齐，同自我介绍的处理） */
-  .proj__list { list-style: none; margin: 0 auto; padding: 0; width: max-content; max-width: 100%;
-                display: grid; grid-template-columns: repeat(3, max-content); gap: 56px 48px; }
-/* 序号在左，标题正文在右；hover 只做纯文字反馈（轻微右移 + 标题变绿），不要卡片 */
+  .proj__list { list-style: none; margin: 0 auto; padding: 0; width: min(1100px, 100%);
+                display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 44px; }
+/* 序号在左，标题正文在右；档案卡感：顶部细分隔线，hover 上浮 + 线/标题变绿 */
 .proj__item { display: flex; align-items: flex-start; gap: 18px; text-decoration: none; color: inherit;
-border-radius: 10px; padding: 6px 10px; margin: -6px -10px;
-transition: transform .3s cubic-bezier(.2,.7,.3,1), color .25s ease; }
-.proj__item:hover { transform: translateX(8px); }
+border-top: 1px solid rgba(20, 48, 31, .16); padding: 18px 6px 6px 0;
+transition: transform .3s cubic-bezier(.2,.7,.3,1), border-color .3s ease, color .25s ease; }
+.proj__item:hover { transform: translateY(-2px); border-top-color: #25965D; }
 .proj__item:hover .proj__head { color: #1b6e44; }
   .proj__num { width: 34px; height: auto; flex: none; margin-top: 4px; }
   .proj__body { min-width: 0; }
@@ -703,10 +738,12 @@ transition: transform .3s cubic-bezier(.2,.7,.3,1), color .25s ease; }
     .nav__links { gap: 16px; }
     .nav__links a { font-size: 12.5px; letter-spacing: .08em; }
     /* 项目区窄屏：单列堆叠 */
-    .proj__list { grid-template-columns: max-content; gap: 40px; }
+    .proj__list { grid-template-columns: minmax(0, 1fr); gap: 30px; }
     .proj__title { width: min(62vw, 320px); margin: 4px 0 32px; }
     .proj__star { position: static; display: block; width: 44%; max-width: 240px; margin: 24px 0 0 auto; }
-    .work { padding: 48px 22px 96px; }
+    .work { padding: 36px 22px 72px; }
+    .work__frame { margin-top: -16px; }
+    .work__hint { margin-top: 10px; }
 
     /* 窄屏通栏：hero 去掉左右内边距，拼贴左右顶到屏幕边 */
     .hero { flex-direction: column; align-items: stretch; gap: 30px; padding: 104px 0 40px; }
@@ -745,9 +782,11 @@ transition: transform .3s cubic-bezier(.2,.7,.3,1), color .25s ease; }
     <!-- 右：手写介绍 -->
     <aside class="hero__intro">
       <img class="star" src="__STAR__" alt="">
+      <p class="hero__eyebrow">Faye Cai · Portfolio</p>
       <h1>${INTRO.name}</h1>
-      ${INTRO.lines.map((l) => '      <p>' + l + '</p>').join('\n      ')}
+      ${INTRO.lines.map((l, i) => '      <p>' + l + '</p>' + (i === 0 ? '\n      <div class="hero__rule"></div>' : '')).join('\n      ')}
       <p class="tags">${INTRO.tags}</p>
+      <div class="hero__exp"><span class="lab">Experience</span><span>Cyagen 赛业</span><span>Lilie IELTS 177K+</span><span>广东广电</span><span>南都</span></div>
     </aside>
   </section>
 
@@ -760,12 +799,29 @@ __PROJECT__
 <!-- /Work：文件夹页（自包含，iframe 内嵌） -->
 <section id="work" class="work">
 <div class="work__inner">
+<p class="work__eyebrow">Selected Archive · 2023–2026</p>
 <div class="work__frame">
 <iframe src="components/_folder-frame.html" title="Work" loading="lazy" scrolling="no"></iframe>
 </div>
 <a class="work__hint" href="work/" target="_blank" rel="noopener">点击查看我的所有作品 ↗</a>
 </div>
 </section>
+
+<!-- ============ 尾注 Colophon（置于绿底区内，与上方背景连续） ============ -->
+<footer class="colophon">
+  <div class="colophon__left">
+    <p class="colophon__quote">Turning complex B2B ideas into stories worth watching.</p>
+    <nav class="colophon__links">
+      <a href="/project/">Project 深度案例 ↗</a>
+      <a href="/work/">Work 作品图库 ↗</a>
+      <a href="/#about">About 完整履历</a>
+    </nav>
+  </div>
+  <div class="colophon__meta">
+    <span>© 2026 Faye Cai · 蔡芳瑜　<a href="#top">Back to top ↑</a></span>
+    <span>B2B Content Marketing · Video Production · Growth</span>
+  </div>
+</footer>
 </div>
 </main>
 
@@ -827,7 +883,8 @@ if (heroBg) {
 try {
   const rawFolder = fs.readFileSync(path.join(COMPONENTS, 'folder-work.html'), 'utf8');
   // 只隐藏滚动条，不要 overflow:hidden（会把文件夹下半截裁掉）
-  const override = '<style>html,body{background:transparent!important;padding:18px!important}'
+  const override = '<style>html,body{background:transparent!important;padding:12px 20px 16px!important}'
+    + 'body{justify-content:flex-start!important}'
     + 'html{scrollbar-width:none!important}body::-webkit-scrollbar{display:none!important}</style>';
   let frameHtml = rawFolder.includes('</head>')
     ? rawFolder.replace('</head>', override + '\n</head>')
