@@ -1109,7 +1109,7 @@ body.about-open { overflow: hidden; }   /* modal 惯例：锁背景滚动，避�
 .ovl__scroll::-webkit-scrollbar-thumb { background: rgba(20,48,31,.18); border-radius: 6px; }
 .ovl__scroll::-webkit-scrollbar-track { background: transparent; }
 @media (max-width: 720px) {
-  .ovl__bar { padding: 16px 18px; }
+  .ovl__bar { padding: 0 max(22px, calc((100vw - 1180px) / 2)); height: 56px; }
   .ovl__scroll { padding: 20px 14px 70px; }
   .ovl__card { padding: 34px 22px 40px; border-radius: 22px; }
   .ovl__exp-head { flex-direction: column; gap: 2px; }
