@@ -188,7 +188,7 @@ const BUBBLE_JS = `
 const TOC_CSS = `
 /* ── 文章目录工具条 + 底部抽屉 ── */
 .ptoc { position: fixed; left: 0; right: 0; top: 0; z-index: 20; height: 46px;
-  display: flex; align-items: center; padding: 0 18px;
+  display: flex; align-items: center; padding: 0 max(22px, calc((100vw - 1180px) / 2));
   background: rgba(243,245,244,.78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
   opacity: 0; transform: translateY(-100%); pointer-events: none;
