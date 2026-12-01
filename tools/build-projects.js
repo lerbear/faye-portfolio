@@ -203,14 +203,28 @@ const TOC_CSS = `
 .ptoc-mask { position: fixed; inset: 0; z-index: 290; background: rgba(15,16,21,.42);
   opacity: 0; pointer-events: none; transition: opacity .24s ease; }
 .ptoc-mask.is-open { opacity: 1; pointer-events: auto; }
-.ptoc-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 300;
-  max-height: 58vh; display: flex; flex-direction: column;
-  background: #fff; border-radius: 18px 18px 0 0; box-shadow: var(--shadow-pop);
-  transform: translateY(102%); transition: transform .28s cubic-bezier(.2,.7,.3,1); }
-.ptoc-sheet.is-open { transform: none; }
-.ptoc-sheet__bar { width: 40px; height: 4px; border-radius: 4px; background: #e5e7eb;
-  margin: 10px auto 4px; flex: none; }
-.ptoc-sheet__title { margin: 4px 0 8px; padding: 0 22px; font-size: 12.5px;
+/* 目录面板：同一 DOM，两种形态
+   PC(>900)：锚在工具条右端下方的浮层（☰ 正下方，零对角线）
+   移动(≤900)：右侧全高抽屉（右缘左滑拉开） */
+.ptoc-sheet { position: fixed; z-index: 300; display: flex; flex-direction: column;
+  background: #fff; box-shadow: var(--shadow-pop);
+  transition: transform .28s cubic-bezier(.2,.7,.3,1), opacity .24s ease; }
+@media (min-width: 901px) {
+  .ptoc-sheet { top: 52px; right: max(22px, calc((100vw - 1180px) / 2));
+    width: 320px; max-height: min(60vh, 520px);
+    border: 1px solid var(--line); border-radius: 14px;
+    opacity: 0; transform: translateY(-8px); pointer-events: none; }
+  .ptoc-sheet.is-open { opacity: 1; transform: none; pointer-events: auto; }
+}
+@media (max-width: 900px) {
+  .ptoc-sheet { top: 0; right: 0; bottom: 0; height: 100%;
+    width: min(78vw, 340px);
+    border-left: 1px solid var(--line); border-radius: 18px 0 0 0;
+    transform: translateX(102%); }
+  .ptoc-sheet.is-open { transform: none; }
+}
+.ptoc-sheet__bar { display: none; }   /* 两形态都不用拖动条（PC 无、移动用边框+位置表意） */
+.ptoc-sheet__title { margin: 10px 0 8px; padding: 0 22px; font-size: 12.5px;
   letter-spacing: .14em; color: var(--ink-3); }
 .ptoc-list { list-style: none; margin: 0; padding: 0 12px 18px; overflow-y: auto; }
 .ptoc-item { display: flex; align-items: baseline; gap: 12px; padding: 13px 12px;
@@ -520,8 +534,43 @@ const PAGE_JS = `
       btn.setAttribute('aria-expanded', 'false');
       setTimeout(function () { mask.hidden = true; sheet.hidden = true; }, 280);
     }
-    btn.onclick = open;
+    // ☰：开 / 关切换
+    btn.onclick = function () {
+      if (sheet.classList.contains('is-open')) close(); else open();
+    };
     mask.onclick = close;
+    // PC 浮层形态：点击面板与工具条以外的区域即关（只绑一次）
+    if (!PTOC.__outBound) {
+      PTOC.__outBound = true;
+      document.addEventListener('click', function (e) {
+        if (!sheet.classList.contains('is-open')) return;
+        if (bar.contains(e.target) || sheet.contains(e.target)) return;
+        if (window.matchMedia('(min-width: 901px)').matches) close();
+      });
+    }
+    // 移动端抽屉形态：屏幕右缘 24px 热区内左滑拉开；打开后右推关闭（只绑一次）
+    if (!PTOC.__gestureBound) {
+      PTOC.__gestureBound = true;
+      var mqDrawer = window.matchMedia('(max-width: 900px)');
+      var tx0 = null, ty0 = null, tracking = false, wasOpen = false;
+      document.addEventListener('touchstart', function (e) {
+        if (!mqDrawer.matches) return;
+        var t = e.changedTouches[0];
+        wasOpen = sheet.classList.contains('is-open');
+        if (wasOpen || t.clientX >= window.innerWidth - 24) {
+          tracking = true; tx0 = t.clientX; ty0 = t.clientY;
+        }
+      }, { passive: true });
+      document.addEventListener('touchmove', function (e) {
+        if (!tracking || !mqDrawer.matches) return;
+        var t = e.changedTouches[0];
+        var dx = t.clientX - tx0, dy = t.clientY - ty0;
+        if (!wasOpen && Math.abs(dy) > 48) { tracking = false; return; }   // 垂直滚动优先
+        if (!wasOpen && dx <= -80) { tracking = false; open(); }
+        else if (wasOpen && dx >= 70) { tracking = false; close(); }
+      }, { passive: true });
+      document.addEventListener('touchend', function () { tracking = false; }, { passive: true });
+    }
     sheet.onclick = function (e) {
       var a = e.target.closest && e.target.closest('a[href^="#sec"], a[href^="#"]');
       if (!a) return;
