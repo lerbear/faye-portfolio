@@ -250,7 +250,11 @@ const TOC_CSS = `
 .ptoc-sheet__title { height: 46px; flex: none; margin: 0; padding: 0 22px;
   display: flex; align-items: center;
   font-size: 12.5px; letter-spacing: .14em; color: var(--ink-3); }
-.ptoc-list { list-style: none; margin: 0; padding: 0 12px 18px; overflow-y: auto; }
+.ptoc-list { list-style: none; margin: 0; padding: 0 12px 18px; overflow-y: auto;
+  scrollbar-width: thin; scrollbar-color: rgba(20,48,31,.18) transparent; }
+.ptoc-list::-webkit-scrollbar { width: 6px; }
+.ptoc-list::-webkit-scrollbar-thumb { background: rgba(20,48,31,.18); border-radius: 6px; }
+.ptoc-list::-webkit-scrollbar-track { background: transparent; }
 .ptoc-item { display: flex; align-items: baseline; gap: 12px; padding: 13px 12px;
   border-radius: 10px; text-decoration: none; color: var(--ink); }
 .ptoc-item:hover { background: var(--surface-2); }

@@ -221,8 +221,13 @@ function aboutCSS() {
 .ovl__dots { position: relative; padding-left: 16px; margin-bottom: 7px; color: #4B5563;
   font-size: 14.5px; line-height: 1.65; }
 .ovl__dots::before { content: "•"; position: absolute; left: 0; color: #25965D; }
+/* 面板滚动条：细浅定制（保留“还能滚”的提示，又不突兀） */
+.ovl__scroll { scrollbar-width: thin; scrollbar-color: rgba(20,48,31,.18) transparent; }
+.ovl__scroll::-webkit-scrollbar { width: 6px; }
+.ovl__scroll::-webkit-scrollbar-thumb { background: rgba(20,48,31,.18); border-radius: 6px; }
+.ovl__scroll::-webkit-scrollbar-track { background: transparent; }
 
-/* 注：不再锁 body 滚动（about-open）——滚动条消失会让 fixed 顶栏位移 */
+body.about-open { overflow: hidden; }   /* modal 惯例：锁背景滚动，避免透出页面滚动条 */
 @media (max-width: 720px) {
   .ovl__bar { padding: 0 max(22px, calc((100vw - 1180px) / 2)); height: 56px; }
   .ovl__scroll { padding: 20px 14px 70px; }

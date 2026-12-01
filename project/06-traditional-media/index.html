@@ -86,7 +86,11 @@
 .ptoc-sheet__title { height: 46px; flex: none; margin: 0; padding: 0 22px;
   display: flex; align-items: center;
   font-size: 12.5px; letter-spacing: .14em; color: var(--ink-3); }
-.ptoc-list { list-style: none; margin: 0; padding: 0 12px 18px; overflow-y: auto; }
+.ptoc-list { list-style: none; margin: 0; padding: 0 12px 18px; overflow-y: auto;
+  scrollbar-width: thin; scrollbar-color: rgba(20,48,31,.18) transparent; }
+.ptoc-list::-webkit-scrollbar { width: 6px; }
+.ptoc-list::-webkit-scrollbar-thumb { background: rgba(20,48,31,.18); border-radius: 6px; }
+.ptoc-list::-webkit-scrollbar-track { background: transparent; }
 .ptoc-item { display: flex; align-items: baseline; gap: 12px; padding: 13px 12px;
   border-radius: 10px; text-decoration: none; color: var(--ink); }
 .ptoc-item:hover { background: var(--surface-2); }
@@ -500,7 +504,12 @@
   font-size: 14.5px; line-height: 1.65; }
 .ovl__dots::before { content: "•"; position: absolute; left: 0; color: #25965D; }
 
-/* 注：不锁 body 滚动，避免滚动条消失导致 fixed 元素位移 */
+body.about-open { overflow: hidden; }   /* modal 惯例：锁背景滚动，避免透出页面滚动条 */
+/* 面板滚动条：细浅定制 */
+.ovl__scroll { scrollbar-width: thin; scrollbar-color: rgba(20,48,31,.18) transparent; }
+.ovl__scroll::-webkit-scrollbar { width: 6px; }
+.ovl__scroll::-webkit-scrollbar-thumb { background: rgba(20,48,31,.18); border-radius: 6px; }
+.ovl__scroll::-webkit-scrollbar-track { background: transparent; }
 @media (max-width: 720px) {
   .ovl__bar { padding: 16px 18px; }
   .ovl__scroll { padding: 20px 14px 70px; }
