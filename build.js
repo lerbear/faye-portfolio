@@ -157,7 +157,8 @@ function aboutCSS() {
 .ovl__bar {
   flex: none; position: relative; z-index: 2;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 22px 40px;
+  padding: 0 max(48px, calc((100vw - 1180px) / 2));
+  height: 68px;
   background: rgba(255,255,255,.5);
   -webkit-backdrop-filter: blur(20px) saturate(1.4);
   backdrop-filter: blur(20px) saturate(1.4);
@@ -223,11 +224,16 @@ function aboutCSS() {
 
 body.about-open { overflow: hidden; }
 @media (max-width: 720px) {
-  .ovl__bar { padding: 16px 18px; }
+  .ovl__bar { padding: 0 max(22px, calc((100vw - 1180px) / 2)); height: 56px; }
   .ovl__scroll { padding: 20px 14px 70px; }
   .ovl__card { padding: 34px 22px 40px; border-radius: 22px; }
   .ovl__exp-head { flex-direction: column; gap: 2px; }
 }
+/* 与主导航窄屏断点对齐：721~900 区间同样收窄，保证 ✕ 与 /About 入口同轴 */
+@media (min-width: 721px) and (max-width: 900px){
+  .ovl__bar{padding:0 max(22px,calc((100vw - 1180px)/2));height:56px;}
+}
+
 `;
 }
 
@@ -588,11 +594,11 @@ const INDEX = `<!DOCTYPE html>
   html { scroll-behavior: smooth; }
   .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20;
          display: flex; justify-content: space-between; align-items: center;
-         padding: 28px 48px;
-         transition: background .3s ease, box-shadow .3s ease, padding .3s ease; }
-/* 往下滑以后：只加透明玻璃底，高度/内边距不变（避免字看起来变小） */
-/* 底色做淡（.46），靠更强的虚化出玻璃感，不会显得是一块实心白板 */
-.nav.is-scrolled { background: rgba(255,255,255,.46);
+         /* 内容限宽居中（同 Gemini 顶栏）：视口够宽时两侧自动撑到 1180，不够则保底 48 */
+         height: 68px; padding: 0 max(48px, calc((100vw - 1180px) / 2));
+         transition: height .28s cubic-bezier(.22, 1, .36, 1), background .3s ease, box-shadow .3s ease; }
+/* 往下滑以后：高度收缩 + 透明玻璃底（底色做淡 .46，靠更强的虚化出玻璃感） */
+.nav.is-scrolled { height: 56px; background: rgba(255,255,255,.46);
 -webkit-backdrop-filter: blur(26px) saturate(1.6);
 backdrop-filter: blur(26px) saturate(1.6);
 box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
@@ -642,7 +648,8 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
 
 /* ============ 尾注 Colophon（位于绿底区末尾） ============ */
 .colophon { border-top: 1px solid rgba(20, 48, 31, .14);
-            padding: 34px 40px 54px;
+            /* 与导航同一限宽逻辑：内容居中于 1180，两侧保底 40 */
+            padding: 34px max(40px, calc((100vw - 1180px) / 2)) 54px;
             display: flex; justify-content: space-between; align-items: flex-end;
             gap: 24px; flex-wrap: wrap; color: #14301f; }
 .colophon__quote { font-family: Georgia, "Times New Roman", serif; font-style: italic;
@@ -655,7 +662,7 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
 .colophon__meta { text-align: right; font-size: 12.5px; color: rgba(20, 48, 31, .62); line-height: 1.7; }
 .colophon__meta a { color: inherit; }
 @media (max-width: 900px) {
-  .colophon { padding: 28px 22px 40px; }
+  .colophon { padding: 28px max(22px, calc((100vw - 1180px) / 2)) 40px; }
   .colophon__meta { text-align: left; }
 }
 
@@ -739,7 +746,8 @@ transition: transform .3s cubic-bezier(.2,.7,.3,1), border-color .3s ease, color
     /* 滚动吸附（仅手机宽度生效）：吸附点=首屏顶与绿底区起点（背景变色缝）；work 不设点，长列表里不被打断 */
     html { scroll-snap-type: y proximity; }
     .hero, .bgstack { scroll-snap-align: start; }
-    .nav { padding: 20px 22px; }
+    .nav { height: 56px; padding: 0 max(22px, calc((100vw - 1180px) / 2)); }
+    .nav.is-scrolled { height: 48px; }
     .nav__links { gap: 16px; }
     .nav__links a { font-size: 12.5px; letter-spacing: .08em; }
     /* 项目区窄屏：单列堆叠 */

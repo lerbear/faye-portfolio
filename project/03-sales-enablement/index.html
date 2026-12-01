@@ -90,14 +90,18 @@
 </head>
 <body class="ppage">
 
+<header class="nav">
+  <a class="nav__logo" href="/">Faye <em>Cai</em></a>
+  <nav class="nav__links" aria-label="主导航">
+    <a href="/project/">/Project</a>
+    <a href="/work/">/Work</a>
+    <a href="#about" data-open-about role="button">/About</a>
+  </nav>
+</header>
+
 <main class="pwrap">
   <header class="phero">
     <h1 class="phero__title">/Project</h1>
-    <nav class="phero__links" aria-label="快捷导航">
-      <a href="/">/home</a>
-      <a href="/work/">/work</a>
-      <a href="#about" data-open-about role="button">/about</a>
-    </nav>
     <nav class="ptabs" role="tablist" aria-label="项目书签">
       <button class="ptab" id="tab-01" role="tab" aria-selected="false" aria-controls="panel-01" data-n="01" data-slug="01-content-growth" type="button">
         <span class="ptab__num">01</span><span class="ptab__name">　内容增长</span>
@@ -525,7 +529,8 @@
 .ovl__bar {
   flex: none; position: relative; z-index: 2;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 22px 40px;
+  padding: 0 max(48px, calc((100vw - 1180px) / 2));
+  height: 68px;
   background: rgba(255,255,255,.5);
   -webkit-backdrop-filter: blur(20px) saturate(1.4);
   backdrop-filter: blur(20px) saturate(1.4);
@@ -596,6 +601,11 @@ body.about-open { overflow: hidden; }
   .ovl__card { padding: 34px 22px 40px; border-radius: 22px; }
   .ovl__exp-head { flex-direction: column; gap: 2px; }
 }
+/* 与主导航窄屏断点对齐：721~900 区间同样收窄，保证 ✕ 与 /About 入口同轴 */
+@media (min-width: 721px) and (max-width: 900px){
+  .ovl__bar{padding:0 max(22px,calc((100vw - 1180px)/2));height:56px;}
+}
+
 </style>
 <div class="ovl" id="ovlAbout" role="dialog" aria-modal="true" aria-label="关于我" hidden>
   <header class="ovl__bar">

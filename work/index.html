@@ -25,16 +25,20 @@
 </head>
 <body>
 
+<header class="nav">
+  <a class="nav__logo" href="/">Faye <em>Cai</em></a>
+  <nav class="nav__links" aria-label="主导航">
+    <a href="/project/">/Project</a>
+    <a href="/work/">/Work</a>
+    <a href="#about" data-open-about role="button">/About</a>
+  </nav>
+</header>
+
 <div class="app">
   <!-- ── 主区域 ──────────────────────────────────────────── -->
   <main class="main">
     <header class="hero">
       <h1 class="hero__title">/Work</h1>
-      <nav class="hero__links" aria-label="快捷导航">
-        <a href="/">/home</a>
-        <a href="/project/">/project</a>
-        <a href="#about" data-open-about role="button">/about</a>
-      </nav>
       <span id="resultCount" hidden></span>
 
       <nav class="tabs" role="tablist">
@@ -153,6 +157,17 @@
   </div>
 </div>
 
+<script>
+(function () {
+  var nav = document.querySelector('.nav');
+  if (!nav) return;
+  function onScroll() {
+    nav.classList.toggle('is-scrolled', (window.scrollY || document.documentElement.scrollTop) > window.innerHeight * .5);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 <script src="layout.js"></script>
 <script src="app.js"></script>
 
@@ -196,7 +211,8 @@
 .ovl__bar {
   flex: none; position: relative; z-index: 2;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 22px 40px;
+  padding: 0 max(48px, calc((100vw - 1180px) / 2));
+  height: 68px;
   background: rgba(255,255,255,.5);
   -webkit-backdrop-filter: blur(20px) saturate(1.4);
   backdrop-filter: blur(20px) saturate(1.4);
@@ -267,6 +283,11 @@ body.about-open { overflow: hidden; }
   .ovl__card { padding: 34px 22px 40px; border-radius: 22px; }
   .ovl__exp-head { flex-direction: column; gap: 2px; }
 }
+/* 与主导航窄屏断点对齐：721~900 区间同样收窄，保证 ✕ 与 /About 入口同轴 */
+@media (min-width: 721px) and (max-width: 900px){
+  .ovl__bar{padding:0 max(22px,calc((100vw - 1180px)/2));height:56px;}
+}
+
 </style>
 <div class="ovl" id="ovlAbout" role="dialog" aria-modal="true" aria-label="关于我" hidden>
   <header class="ovl__bar">

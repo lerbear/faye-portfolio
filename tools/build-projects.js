@@ -657,14 +657,18 @@ function page(activeSlug) {
 </head>
 <body class="ppage">
 
+<header class="nav">
+  <a class="nav__logo" href="/">Faye <em>Cai</em></a>
+  <nav class="nav__links" aria-label="主导航">
+    <a href="/project/">/Project</a>
+    <a href="/work/">/Work</a>
+    <a href="#about" data-open-about role="button">/About</a>
+  </nav>
+</header>
+
 <main class="pwrap">
   <header class="phero">
     <h1 class="phero__title">/Project</h1>
-    <nav class="phero__links" aria-label="快捷导航">
-      <a href="/">/home</a>
-      <a href="/work/">/work</a>
-      <a href="#about" data-open-about role="button">/about</a>
-    </nav>
     <nav class="ptabs" role="tablist" aria-label="项目书签">
 ${tabs(active.slug)}
     </nav>
