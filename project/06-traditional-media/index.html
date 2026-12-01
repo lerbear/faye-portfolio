@@ -65,20 +65,17 @@
     transform: translateX(102%); }
   .ptoc-sheet.is-open { transform: none; }
 }
-/* 打开时把工具条抬到面板之上，保持 ☰ 可见可点（并变为 X） */
-.ptoc.is-top { z-index: 305; }
-@media (max-width: 900px) {
-  /* 毛玻璃只留左段（§N 背景）；右段让位给抽屉与 ✕，避免压灰「本文目录」 */
-  .ptoc.is-top { background: transparent; border-bottom: none; backdrop-filter: none; }
-  .ptoc.is-top::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0;
-    right: calc(min(78vw, 340px) + 8px);   /* 止于抽屉左缘外，避免压住「本文目录」 */
-    background: rgba(243,245,244,.78);
-    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--line); }
-  .ptoc.is-top .ptoc__btn { position: relative; }   /* 让按钮内容压在 ::before 背景层之上 */
-  /* 打开态：章节名最长不超过抽屉左缘，避免与「本文目录」打架 */
-  .ptoc.is-top .ptoc__name { max-width: calc(100vw - min(78vw, 340px) - 116px); }
-}
+/* 面板层级高于工具条（300>20）：移动端抽屉直接盖住工具条右半（☰ 区域），
+   「本文目录」不再被毛玻璃压灰；工具条通栏毛玻璃保持完整不断开 */
+/* 打开态：章节名最长不超过抽屉左缘（小屏保底 96px），避免与标题打架 */
+.ptoc.is-top .ptoc__name { max-width: clamp(96px, calc(100vw - min(78vw, 340px) - 116px), 100%); }
+/* 抽屉内关闭按钮（移动端显示；PC 端用工具条上的 ✕） */
+.ptoc-sheet__x { margin-left: auto; width: 30px; height: 30px; flex: none;
+  display: none; align-items: center; justify-content: center;
+  background: none; border: 0; cursor: pointer; color: var(--ink-2); border-radius: 8px; }
+.ptoc-sheet__x:hover { background: var(--surface-2); color: var(--ink); }
+.ptoc-sheet__x svg { width: 18px; height: 18px; }
+@media (max-width: 900px) { .ptoc-sheet__x { display: inline-flex; } }
 .ptoc__btn path { transition: transform .22s ease, opacity .18s ease;
   transform-box: fill-box; transform-origin: center; }
 .ptoc__btn.is-open path:nth-of-type(1) { transform: translateY(5px) rotate(45deg); }
@@ -174,7 +171,11 @@
   <div class="ptoc-mask" id="ptocMask" hidden></div>
   <div class="ptoc-sheet" id="ptocSheet" role="dialog" aria-modal="true" aria-label="本文目录" hidden>
     <div class="ptoc-sheet__bar"></div>
-    <p class="ptoc-sheet__title">本文目录</p>
+    <div class="ptoc-sheet__title"><span>本文目录</span>
+      <button class="ptoc-sheet__x" type="button" aria-label="关闭目录">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
     <ol class="ptoc-list"></ol>
   </div>
   <section class="ppanel is-on" id="panel-06" role="tabpanel" data-n="06" data-slug="06-traditional-media" aria-labelledby="tab-06">
@@ -499,7 +500,7 @@
   font-size: 14.5px; line-height: 1.65; }
 .ovl__dots::before { content: "•"; position: absolute; left: 0; color: #25965D; }
 
-body.about-open { overflow: hidden; }
+/* 注：不锁 body 滚动，避免滚动条消失导致 fixed 元素位移 */
 @media (max-width: 720px) {
   .ovl__bar { padding: 16px 18px; }
   .ovl__scroll { padding: 20px 14px 70px; }
@@ -934,7 +935,8 @@ body.about-open { overflow: hidden; }
     function open() {
       mask.hidden = false; sheet.hidden = false;
       mask.classList.add('is-open'); sheet.classList.add('is-open');
-      btn.classList.add('is-open'); bar.classList.add('is-top');   // ☰→✕，工具条保持可见可点
+      btn.classList.add('is-open');   // PC 端：工具条 ☰→✕（移动端抽屉自带 ✕）
+      bar.classList.add('is-top');    // 样式钩子：限制章节名宽度
       btn.setAttribute('aria-expanded', 'true');
     }
     function close() {
@@ -943,6 +945,9 @@ body.about-open { overflow: hidden; }
       btn.setAttribute('aria-expanded', 'false');
       setTimeout(function () { mask.hidden = true; sheet.hidden = true; }, 280);
     }
+    // 抽屉内关闭按钮（幂等赋值，不重复绑定）
+    var sheetX = sheet.querySelector('.ptoc-sheet__x');
+    if (sheetX) sheetX.onclick = close;
     // ☰：开 / 关切换
     btn.onclick = function () {
       if (sheet.classList.contains('is-open')) close(); else open();

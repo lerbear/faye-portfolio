@@ -276,7 +276,8 @@
   font-size: 14.5px; line-height: 1.65; }
 .ovl__dots::before { content: "•"; position: absolute; left: 0; color: #25965D; }
 
-body.about-open { overflow: hidden; }
+/* 注：不锁 body 滚动，避免滚动条消失导致 fixed 元素位移 */
+
 @media (max-width: 720px) {
   .ovl__bar { padding: 16px 18px; }
   .ovl__scroll { padding: 20px 14px 70px; }
