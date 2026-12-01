@@ -316,6 +316,233 @@
 </div>
 </div>
 </div>
+
+<!-- C-Addon: Headless Campaign Clips Bookmark Accordion (belongs to C · 内容矩阵) -->
+<div class="pt-1" id="cya-c-clips-wrap">
+  <style>
+    .cya-c-acc{display:flex;gap:8px;height:276px;width:100%;align-items:stretch}
+    .cya-c-pane{position:relative;flex:1 1 0%;min-width:24px;border-radius:14px;overflow:hidden;cursor:pointer;border:1px solid #e2e8f0;background:#0f172a;transition:flex-basis .38s cubic-bezier(.2,.7,.3,1),flex-grow .38s cubic-bezier(.2,.7,.3,1),border-color .25s ease,box-shadow .25s ease}
+    .cya-c-pane.is-on{border-color:#25965D;box-shadow:0 8px 24px rgba(16,60,38,.12)}
+    .cya-c-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.58;transition:opacity .28s ease}
+    .cya-c-pane.is-on .cya-c-bg{opacity:1}
+    .cya-c-vig,.cya-c-fg9,.cya-c-fg16{display:none}
+    .cya-c-cnt{display:none;position:absolute;top:7px;right:7px;z-index:3;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:700;line-height:1.45;color:rgba(255,255,255,.94);background:rgba(15,23,42,.52);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);pointer-events:none}
+    .cya-c-pane.is-on .cya-c-cnt{display:inline-flex}
+    .cya-c-spine{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;background:linear-gradient(to top,rgba(15,23,42,.78),rgba(15,23,42,.14));transition:opacity .2s ease}
+    .cya-c-pane.is-on .cya-c-spine{opacity:0;pointer-events:none}
+    .cya-c-spine span{writing-mode:vertical-rl;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em}
+    @media(min-width:641px){
+      .cya-c-pane.is-on{flex:0 0 clamp(340px,60%,490px)}
+      .cya-c-pane.is-on.is-9x16{background:#f4f6f8}
+      .cya-c-pane.is-on.is-9x16 .cya-c-bg{filter:blur(6.5px) saturate(1.26) contrast(.96) brightness(1.03);transform:scale(1.08);opacity:.88}
+      .cya-c-pane.is-on.is-9x16 .cya-c-vig{display:block;position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.1) 35%,rgba(255,255,255,.1) 65%,rgba(255,255,255,.28) 100%);box-shadow:inset 0 0 0 1px rgba(15,23,42,.04)}
+      .cya-c-pane.is-on.is-9x16 .cya-c-fg9{display:block;position:absolute;top:8px;bottom:8px;left:50%;z-index:2;transform:translateX(-50%);height:calc(100% - 16px);aspect-ratio:9/16;object-fit:cover;border-radius:10px;border:1.5px solid rgba(255,255,255,.94);box-shadow:0 10px 28px rgba(15,23,42,.16),0 2px 6px rgba(15,23,42,.08)}
+    }
+    @media(max-width:640px){
+      .cya-c-acc{height:256px;gap:5px}
+      .cya-c-pane{border-radius:11px;min-width:20px}
+      .cya-c-pane.is-on.is-9x16{flex:0 0 clamp(128px,42%,148px)}
+      .cya-c-pane.is-on.is-16x9{flex:0 0 clamp(184px,58%,212px);background:#f1f5f9}
+      .cya-c-pane.is-on.is-16x9 .cya-c-bg{filter:blur(8px) saturate(1.25) brightness(.98);transform:scale(1.16);opacity:.9}
+      .cya-c-pane.is-on.is-16x9 .cya-c-fg16{display:block;position:absolute;left:6px;right:6px;top:50%;z-index:2;transform:translateY(-50%);width:calc(100% - 12px);aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1.5px solid rgba(255,255,255,.92);box-shadow:0 8px 22px rgba(15,23,42,.18),0 1px 3px rgba(15,23,42,.08)}
+    }
+    .cya-c-cap{margin-top:11px;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+    .cya-c-desk{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%}
+    .cya-c-mob{display:none;flex-direction:column;gap:4px;width:100%}
+    .cya-c-copy{flex:1 1 0%;min-width:0;max-width:560px;display:flex;flex-direction:column;gap:3px}
+    .cya-c-head{display:flex;align-items:baseline;gap:6px;min-width:0;flex-wrap:nowrap}
+    .cya-c-kicker{font-size:12px;font-weight:700;letter-spacing:.01em;flex-shrink:0}
+    .cya-c-sep{color:#cbd5e1;font-size:12px;flex-shrink:0;user-select:none}
+    .cya-c-title{font-size:13.5px;font-weight:700;color:#0f172a;line-height:1.32;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .cya-c-desc{margin:0;font-size:12px;color:#64748b;line-height:1.55}
+    .cya-c-rcluster{display:inline-flex;align-items:center;gap:12px;flex-shrink:0}
+    .cya-c-vsep{width:1px;height:15px;background:#cbd5e1;flex-shrink:0}
+    .cya-c-link{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;flex-shrink:0;transition:opacity .16s ease}
+    .cya-c-link:hover{text-decoration:underline;opacity:.86}
+    .cya-c-wins{display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+    .cya-c-dwin{width:46px;height:30px;padding:0;border-radius:6px;overflow:hidden;border:1px solid #cbd5e1;background:#fff;opacity:.82;cursor:pointer;transition:all .18s ease;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+    .cya-c-dwin:hover{opacity:1;border-color:#94a3b8;transform:translateY(-1px)}
+    .cya-c-dwin.is-on{opacity:1;border:2px solid #25965D;box-shadow:0 3px 9px rgba(37,150,93,.22);transform:translateY(-1px)}
+    .cya-c-dwin.is-plum.is-on{border-color:#711079;box-shadow:0 3px 9px rgba(113,16,121,.22)}
+    .cya-c-dwin img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
+    @media(max-width:640px){
+      .cya-c-cap{margin-top:10px;min-height:56px}
+      .cya-c-desk{display:none}
+      .cya-c-mob{display:flex}
+      .cya-c-kicker{font-size:11.5px}
+      .cya-c-title{font-size:12.8px}
+      .cya-c-desc{font-size:11.5px;line-height:1.5}
+      .cya-c-link{font-size:11.5px}
+      .cya-c-dwin{width:42px;height:28px}
+      .cya-c-mtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+      .cya-c-mbtm{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    }
+  </style>
+  <div id="cyaCampaignAcc"></div>
+  <script>
+  (function () {
+    var mount = document.getElementById('cyaCampaignAcc');
+    if (!mount) return;
+    var CDN = 'https://cdn.assets.new.tg/';
+    var isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1' || new URLSearchParams(location.search).get('assets') === 'local';
+    function imgAttrs(rel) {
+      var cdnUrl = CDN + rel;
+      var primary = isLocal ? ('/work/' + rel) : cdnUrl;
+      return 'src="' + primary + '" data-cdn="' + cdnUrl + '"';
+    }
+    function bindFallbacks(root) {
+      root.querySelectorAll('img[data-cdn]').forEach(function (img) {
+        img.addEventListener('error', function () {
+          var c = img.getAttribute('data-cdn');
+          if (c && img.src !== c) img.src = c;
+        });
+      });
+    }
+    var ITEMS = [
+      {
+        slug: 'socal-gemm-seminar-series',
+        aspect: '9:16',
+        theme: 'green',
+        badge: '线下巡讲',
+        shortTag: '南加州高校巡回 Seminar',
+        caption: '地图动效串联 UCLA 等 7 校日程，定向邀约南加州科研社群参会。',
+        fIdx: 0,
+        frames: [
+          { lbl: 'UCLA站点卡', rel: 'YouTube_Frames_Cut_All/05_cAAivPei1Os/015_00m13s71.jpg' },
+          { lbl: '7校总排期', rel: 'YouTube_Frames_Cut_All/05_cAAivPei1Os/042_00m40s15.jpg' }
+        ]
+      },
+      {
+        slug: 'glaucoma-ophthalmic-gene-therapy',
+        aspect: '9:16',
+        theme: 'plum',
+        badge: '直播引流',
+        shortTag: '青光眼基因疗法引流短片',
+        caption: '切入眼科疾病痛点展示 HUGO-GT 模型矩阵，以竖屏短片撬动报名。',
+        fIdx: 0,
+        frames: [
+          { lbl: '模型矩阵卡', rel: 'YouTube_Frames_Cut_All/04_CMJkwCO8CZM/060_00m57s77.jpg' },
+          { lbl: '实验实拍帧', rel: 'YouTube_Frames_Cut_All/04_CMJkwCO8CZM/045_00m43s08.jpg' }
+        ]
+      },
+      {
+        slug: 'ko-mice-bogo-academic-grant',
+        aspect: '9:16',
+        theme: 'green',
+        badge: '高校买赠',
+        shortTag: '欧美高校 KO 鼠买一送一',
+        caption: '直击高校课题预算痛点，突出限时买赠机制与 16K 品系库检索入口。',
+        fIdx: 0,
+        frames: [
+          { lbl: '双鼠买赠卡', rel: 'YouTube_Frames_Cut_All/25_zGj1pvdnlMQ/023_00m21s27.jpg' },
+          { lbl: '手机查库帧', rel: 'YouTube_Frames_Cut_All/25_zGj1pvdnlMQ/013_00m11s60.jpg' }
+        ]
+      },
+      {
+        slug: 'trailblazer-grant-1m-campaign',
+        aspect: '9:16',
+        theme: 'plum',
+        badge: '百万资助',
+        shortTag: '$1M Trailblazer 科研资助',
+        caption: '真人口播结合动效字卡宣发百万美元资助计划，吸引全球创新课题申报。',
+        fIdx: 0,
+        frames: [
+          { lbl: '真人口播帧', rel: 'YouTube_Frames_Cut_All/14_5hmtctyo8vY/006_00m04s85.jpg' },
+          { lbl: '资助主视觉', rel: 'YouTube_Frames_Cut_All/14_5hmtctyo8vY/021_00m19s41.jpg' }
+        ]
+      },
+      {
+        slug: 'hugo-gt-neuroscience-models',
+        aspect: '16:9',
+        theme: 'green',
+        badge: '快闪预告',
+        shortTag: 'HUGO-GT 神经专场预告',
+        caption: '16 秒快节奏悬念预告，突出全基因组人源化优势并引导直播注册。',
+        fIdx: 0,
+        frames: [
+          { lbl: '讲者主海报', rel: 'YouTube_Frames_Cut_All/63_twdxZG_8yc0/cover.jpg' },
+          { lbl: '电脑报名帧', rel: 'YouTube_Frames_Cut_All/63_twdxZG_8yc0/010_00m08s47.jpg' }
+        ]
+      },
+      {
+        slug: 'grantbridge-research-funding',
+        aspect: '16:9',
+        theme: 'plum',
+        badge: '延期结算',
+        shortTag: 'GrantBridge 经费延期方案',
+        caption: '针对实验室经费空窗期，以 Research Now, Pay Later 流程促询盘。',
+        fIdx: 0,
+        frames: [
+          { lbl: 'Pay Later封面', rel: 'YouTube_Frames_Cut_All/48_0cD3nPWUCBk/cover.jpg' },
+          { lbl: '四步流程图', rel: 'YouTube_Frames_Cut_All/48_0cD3nPWUCBk/034_00m31s94.jpg' }
+        ]
+      }
+    ];
+    var cur = 0;
+    function winsHtml(it) {
+      var fi = it.fIdx || 0;
+      var pl = it.theme === 'plum' ? ' is-plum' : '';
+      return '<div class="cya-c-wins" aria-label="切换精选帧">' + it.frames.map(function (f, k) {
+        return '<button type="button" data-cya-f="' + k + '" title="' + f.lbl + '" class="cya-c-dwin' + pl + (k === fi ? ' is-on' : '') + '"><img ' + imgAttrs(f.rel) + ' alt="' + f.lbl + '"></button>';
+      }).join('') + '</div>';
+    }
+    function render() {
+      var it = ITEMS[cur];
+      if (!it) return;
+      var acc = it.theme === 'plum' ? '#711079' : '#25965D';
+      var panes = ITEMS.map(function (x, i) {
+        var on = i === cur ? ' is-on' : '';
+        var ar = x.aspect === '9:16' ? 'is-9x16' : 'is-16x9';
+        var fi = x.fIdx || 0;
+        var ia = imgAttrs(x.frames[fi].rel);
+        return '<div class="cya-c-pane ' + ar + on + '" data-cya-i="' + i + '">'
+          + '<img class="cya-c-bg" ' + ia + ' alt="' + x.shortTag + '" loading="lazy">'
+          + '<div class="cya-c-vig"></div>'
+          + '<img class="cya-c-fg9" ' + ia + ' alt="' + x.shortTag + '" loading="lazy">'
+          + '<img class="cya-c-fg16" ' + ia + ' alt="' + x.shortTag + '" loading="lazy">'
+          + '<span class="cya-c-cnt">' + (fi + 1) + '/' + x.frames.length + '</span>'
+          + '<div class="cya-c-spine"><span>' + x.badge + '</span></div>'
+          + '</div>';
+      }).join('');
+      var head = '<div class="cya-c-head">'
+        + '<span class="cya-c-kicker" style="color:' + acc + '">' + it.badge + '</span>'
+        + '<span class="cya-c-sep">/</span>'
+        + '<strong class="cya-c-title">' + it.shortTag + '</strong>'
+        + '</div>';
+      var lnk = '<a href="/work/' + it.slug + '" target="_blank" rel="noopener" data-no-preview class="cya-c-link" style="color:' + acc + '">查看原片 ↗</a>';
+      var cap = '<div class="cya-c-cap">'
+        + '<div class="cya-c-desk">'
+        +   '<div class="cya-c-copy">' + head + '<p class="cya-c-desc">' + it.caption + '</p></div>'
+        +   '<div class="cya-c-rcluster">' + winsHtml(it) + '<span class="cya-c-vsep" aria-hidden="true"></span>' + lnk + '</div>'
+        + '</div>'
+        + '<div class="cya-c-mob">'
+        +   '<div class="cya-c-mtop">' + head + lnk + '</div>'
+        +   '<div class="cya-c-mbtm"><p class="cya-c-desc" style="flex:1 1 0%;min-width:0">' + it.caption + '</p>' + winsHtml(it) + '</div>'
+        + '</div>'
+        + '</div>';
+      mount.innerHTML = '<div class="cya-c-acc">' + panes + '</div>' + cap;
+      bindFallbacks(mount);
+      mount.querySelectorAll('[data-cya-f]').forEach(function (b) {
+        b.onclick = function (e) {
+          e.stopPropagation();
+          it.fIdx = Number(b.getAttribute('data-cya-f')) || 0;
+          render();
+        };
+      });
+      mount.querySelectorAll('[data-cya-i]').forEach(function (p) {
+        p.onclick = function (e) {
+          if (e.target.closest('a,button')) return;
+          var idx = Number(p.getAttribute('data-cya-i')) || 0;
+          if (idx !== cur) { cur = idx; render(); }
+          else { it.fIdx = ((it.fIdx || 0) + 1) % it.frames.length; render(); }
+        };
+      });
+    }
+    render();
+  })();
+  </script>
+</div>
+
 <div class="space-y-4">
 <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
 <h3 class="text-xs font-bold uppercase tracking-wider text-[#25965D] flex items-center gap-2">
