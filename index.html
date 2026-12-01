@@ -41,7 +41,7 @@
   .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20;
          display: flex; justify-content: space-between; align-items: center;
          /* 内容限宽居中（同 Gemini 顶栏）：视口够宽时两侧自动撑到 1180，不够则保底 48 */
-         height: 68px; padding: 0 calc(max(48px, calc((100vw - 1180px) / 2)) + 20px);
+         height: 68px; padding: 0 calc(max(48px, calc((100vw - 1180px) / 2)) + clamp(20px, 5vw, 48px));
          transition: height .28s cubic-bezier(.22, 1, .36, 1), background .3s ease, box-shadow .3s ease; }
 /* 往下滑以后：高度收缩 + 透明玻璃底（底色做淡 .46，靠更强的虚化出玻璃感） */
 .nav.is-scrolled { height: 56px; background: rgba(255,255,255,.46);
@@ -459,7 +459,7 @@ NAV.forEach(function (item) {
 .ovl__bar {
   flex: none; position: relative; z-index: 2;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 calc(max(48px, calc((100vw - 1180px) / 2)) + 20px);
+  padding: 0 calc(max(48px, calc((100vw - 1180px) / 2)) + clamp(20px, 5vw, 48px));
   height: 68px;
   background: rgba(255,255,255,.5);
   -webkit-backdrop-filter: blur(20px) saturate(1.4);

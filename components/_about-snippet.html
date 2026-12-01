@@ -21,7 +21,7 @@
 .ovl__bar {
   flex: none; position: relative; z-index: 2;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 calc(max(48px, calc((100vw - 1180px) / 2)) + 20px);
+  padding: 0 calc(max(48px, calc((100vw - 1180px) / 2)) + clamp(20px, 5vw, 48px));
   height: 68px;
   background: rgba(255,255,255,.5);
   -webkit-backdrop-filter: blur(20px) saturate(1.4);
