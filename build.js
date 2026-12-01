@@ -791,7 +791,7 @@ transition: transform .3s cubic-bezier(.2,.7,.3,1), border-color .3s ease, color
       <h1>${INTRO.name}</h1>
       ${INTRO.lines.map((l, i) => '      <p>' + l + '</p>' + (i === 0 ? '\n      <div class="hero__rule"></div>' : '')).join('\n      ')}
       <p class="tags">${INTRO.tags}</p>
-      <div class="hero__exp"><span class="lab">Selected Experience</span><span>Cyagen 赛业生物</span><span>Lilie IELTS</span><span>广东广播电视台</span><span>南都大数据研究院</span></div>
+      <div class="hero__exp"><span class="lab">Experience</span><span>Cyagen 赛业生物</span><span>Lilie IELTS</span><span>广东广播电视台</span><span>南都大数据研究院</span></div>
     </aside>
   </section>
 
