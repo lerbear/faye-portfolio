@@ -36,7 +36,7 @@
 .ptoc__num { font-family: var(--font-serif); font-style: italic; color: var(--brand-deep); flex: none; }
 .ptoc__name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--ink-2); }
 .ptoc__ico { margin-left: auto; flex: none; width: 22px; height: 22px; color: var(--brand-deep); }
-.ptoc-mask { position: fixed; inset: 0; z-index: 290; background: rgba(15,16,21,.42);
+.ptoc-mask { position: fixed; inset: 0; z-index: 290; background: transparent;
   opacity: 0; pointer-events: none; transition: opacity .24s ease; }
 .ptoc-mask.is-open { opacity: 1; pointer-events: auto; }
 /* 目录面板：同一 DOM，两种形态
@@ -56,19 +56,22 @@
   .ptoc-sheet.is-open { opacity: 1; transform: none; pointer-events: auto; }
 }
 @media (max-width: 900px) {
-  .ptoc-sheet { top: 0; right: 0; bottom: 0; height: 100%;
+  /* 抽屉顶边对齐工具条下沿；工具条整条保留（§N 背景 · 本文目录 ····· ✕） */
+  .ptoc-sheet { top: 46px; right: 0; bottom: 0; height: auto;
     width: min(78vw, 340px);
-    border-radius: 18px 0 0 0;
+    border-radius: 0;
     transform: translateX(102%); }
   .ptoc-sheet.is-open { transform: none; }
+  .ptoc-sheet .ptoc-sheet__title { display: none; }   /* 「本文目录」已并入工具条行（提高优先级压过基础规则的 flex） */
 }
 /* 打开时把工具条抬到面板之上，保持 ☰ 可见可点（并变为 X） */
 .ptoc.is-top { z-index: 305; }
+/* 移动端打开态：在工具条内补「本文目录」段，与 §N 章节名同一行、同高 */
+.ptoc__toc-label { display: none; }
 @media (max-width: 900px) {
-  /* 移动端打开态：工具条左段（章节指示）让位给面板标题，只留右侧 ✕ 浮块 */
-  .ptoc.is-top { left: auto; right: 22px; width: 60px;
-    background: transparent; border-bottom: none; backdrop-filter: none; }
-  .ptoc.is-top .ptoc__num, .ptoc.is-top .ptoc__name { opacity: 0; }
+  .ptoc.is-top .ptoc__toc-label { display: inline-block; flex: none;
+    margin-left: 12px; padding-left: 12px; border-left: 1px solid rgba(20,48,31,.18);
+    font-size: 12.5px; letter-spacing: .14em; color: var(--ink-3); }
 }
 .ptoc__btn path { transition: transform .22s ease, opacity .18s ease;
   transform-box: fill-box; transform-origin: center; }
@@ -159,6 +162,7 @@
   <div class="ptoc" id="ptoc" hidden>
     <button class="ptoc__btn" type="button" aria-label="文章目录" aria-expanded="false" aria-controls="ptocSheet">
       <span class="ptoc__num">&sect;1</span><span class="ptoc__name"></span>
+      <span class="ptoc__toc-label" aria-hidden="true">本文目录</span>
       <svg class="ptoc__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
     </button>
   </div>
