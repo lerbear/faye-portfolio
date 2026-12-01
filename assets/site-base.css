@@ -170,8 +170,9 @@ body {
 }
 
 /* ── 尾注 Colophon（work 页用；与 home 同构，配色用本站令牌，底色继承 --canvas） ── */
-.colophon { border-top: 1px solid rgba(17, 24, 39, .14);
-            padding: 34px max(40px, calc((100vw - 1180px) / 2)) 54px;
+.colophon { max-width: 1180px; margin: 0 auto;
+            padding: 34px 40px 54px;
+            border-top: 1px solid rgba(17, 24, 39, .14);
             display: grid; grid-template-columns: 1fr auto;
             grid-template-areas: "quote quote" "links meta";
             gap: 16px 30px; align-items: end; color: var(--ink); }
@@ -184,8 +185,11 @@ body {
 .colophon__links a:hover { color: var(--brand-deep); border-bottom-color: var(--brand); }
 .colophon__meta { grid-area: meta; text-align: right; font-size: 12.5px; color: rgba(17, 24, 39, .58); line-height: 1.7; }
 .colophon__meta a { color: inherit; }
+.colophon__top { display: inline-block; margin-left: 12px; color: var(--brand-deep);
+               text-decoration: none; font-weight: 600; }
+.colophon__top:hover { text-decoration: underline; }
 @media (max-width: 900px) {
-  .colophon { padding: 28px max(22px, calc((100vw - 1180px) / 2)) 40px;
+  .colophon { padding: 28px 22px 92px;
               grid-template-areas: "quote" "links" "meta"; }
   .colophon__meta { text-align: left; }
 }

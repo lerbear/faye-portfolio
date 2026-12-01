@@ -647,10 +647,11 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
                     letter-spacing: .05em; color: #4d3f47; }
 
 /* ============ 尾注 Colophon（位于绿底区末尾） ============ */
-.colophon { border-top: 1px solid rgba(20, 48, 31, .14);
-            /* 与导航同一限宽逻辑：内容居中于 1180，两侧保底 40 */
-            padding: 34px max(40px, calc((100vw - 1180px) / 2)) 54px;
-            /* 三行式：金句独占一行；links 与版权同行两端（对齐 Gemini 版尾注） */
+/* 限宽居中（同 Gemini 原代码：元素本身 max-width，分隔线随容器收窄）；
+   三行式：金句独占一行；links 与版权同行两端 */
+.colophon { max-width: 1180px; margin: 0 auto;
+            padding: 34px 40px 54px;
+            border-top: 1px solid rgba(20, 48, 31, .14);
             display: grid; grid-template-columns: 1fr auto;
             grid-template-areas: "quote quote" "links meta";
             gap: 16px 30px; align-items: end; color: #14301f; }
@@ -663,8 +664,11 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
 .colophon__links a:hover { color: #1b6e44; border-bottom-color: #1b6e44; }
 .colophon__meta { grid-area: meta; text-align: right; font-size: 12.5px; color: rgba(20, 48, 31, .62); line-height: 1.7; }
 .colophon__meta a { color: inherit; }
+.colophon__top { display: inline-block; margin-left: 12px; color: #1b6e44;
+               text-decoration: none; font-weight: 600; }
+.colophon__top:hover { text-decoration: underline; }
 @media (max-width: 900px) {
-  .colophon { padding: 28px max(22px, calc((100vw - 1180px) / 2)) 40px;
+  .colophon { padding: 28px 22px 92px;   /* 同 Gemini：底部留足间距 */
               grid-template-areas: "quote" "links" "meta"; }
   .colophon__meta { text-align: left; }
 }
@@ -824,7 +828,7 @@ __PROJECT__
 </section>
 
 <!-- ============ 尾注 Colophon（置于绿底区内，与上方背景连续） ============ -->
-<footer class="colophon">
+<footer class="colophon" aria-label="页脚信息">
   <p class="colophon__quote">Turning complex B2B ideas into stories worth watching.</p>
   <nav class="colophon__links">
     <a href="/project/">Project 案例 ↗</a>
@@ -832,8 +836,8 @@ __PROJECT__
     <a href="/#about">About 完整履历</a>
   </nav>
   <div class="colophon__meta">
-    <span>© 2026 Faye Cai · 蔡芳瑜　<a href="#top">Back to top ↑</a></span>
-    <span>B2B Content Marketing · Video Production · Growth</span>
+    <div>© 2026 Faye Cai · 蔡芳瑜　<a class="colophon__top" href="#top">Back to top ↑</a></div>
+    <div>B2B Content Marketing · Video Production · Growth</div>
   </div>
 </footer>
 </div>
@@ -868,6 +872,15 @@ ${NAV_JS(NAV, false)}
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+
+    // Back to top：平滑回顶（同 Gemini）
+    var topBackLink = document.querySelector('.colophon__top');
+    if (topBackLink) {
+      topBackLink.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
   })();
   </script>
 

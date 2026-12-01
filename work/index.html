@@ -363,7 +363,7 @@ body.about-open { overflow: hidden; }
   </div>
 </div>
 
-<footer class="colophon">
+<footer class="colophon" aria-label="页脚信息">
   <p class="colophon__quote">Turning complex B2B ideas into stories worth watching.</p>
   <nav class="colophon__links">
     <a href="/project/">Project 案例 ↗</a>
@@ -371,8 +371,8 @@ body.about-open { overflow: hidden; }
     <a href="#about" data-open-about role="button">About 完整履历</a>
   </nav>
   <div class="colophon__meta">
-    <span>© 2026 Faye Cai · 蔡芳瑜　<a href="#top">Back to top ↑</a></span>
-    <span>B2B Content Marketing · Video Production · Growth</span>
+    <div>© 2026 Faye Cai · 蔡芳瑜　<a class="colophon__top" href="#top">Back to top ↑</a></div>
+    <div>B2B Content Marketing · Video Production · Growth</div>
   </div>
 </footer>
 
@@ -390,6 +390,15 @@ body.about-open { overflow: hidden; }
   function close() {
     ovl.hidden = true;
     document.body.classList.remove('about-open');
+  }
+
+  // Back to top：平滑回顶
+  var topBackLink = document.querySelector('.colophon__top');
+  if (topBackLink) {
+    topBackLink.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   }
 
   // 开启入口：导航里的 /About，以及各页手写的 [data-open-about]
