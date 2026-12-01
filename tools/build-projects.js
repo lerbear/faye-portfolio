@@ -658,7 +658,7 @@ function tocBar() {
   <div class="ptoc-mask" id="ptocMask" hidden></div>
   <div class="ptoc-sheet" id="ptocSheet" role="dialog" aria-modal="true" aria-label="本文目录" hidden>
     <div class="ptoc-sheet__bar"></div>
-    <div class="ptoc-sheet__title"><span>本文目录</span>
+    <div class="ptoc-sheet__title"><span>目录</span>
       <button class="ptoc-sheet__x" type="button" aria-label="关闭目录">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
