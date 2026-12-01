@@ -629,16 +629,16 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
   .hero__intro p { font-size: clamp(13.5px, 1.12vw, 17.5px); color: #4B5563; margin-bottom: 12px; }
   .hero__intro .tags { font-size: clamp(12.5px, 1vw, 15.5px); color: #6B7280; margin-top: 16px; }
   /* 眉题 / 分隔线 / Experience 横条 */
-  .hero__eyebrow { font-size: clamp(10.5px, .85vw, 12px); letter-spacing: .18em; text-transform: uppercase;
-                   color: rgba(20, 48, 31, .65); margin: 4px 0 12px; }
+  .hero__eyebrow { font-family: Georgia, "Times New Roman", serif; font-style: italic;
+                   font-size: clamp(14px, 1.1vw, 16px); letter-spacing: .015em;
+                   color: #4d3f47; margin: 4px 0 12px; }
   .hero__rule { width: 46px; height: 1px; background: rgba(20, 48, 31, .3); margin: 14px 0 18px; }
   .hero__exp { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(20, 48, 31, .18);
-               display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 16px;
-               font-size: clamp(11.5px, .95vw, 13.5px); color: rgba(20, 48, 31, .8); }
-  .hero__exp .lab { font-family: Georgia, "Times New Roman", serif; font-style: italic;
-                    letter-spacing: .06em; color: #1b6e44; margin-right: 8px; }
-  .hero__exp span:not(.lab) { position: relative; }
-  .hero__exp span:not(.lab)+span:not(.lab)::before { content: "·"; margin-right: 12px; color: rgba(20,48,31,.4); }
+               display: grid; grid-template-columns: repeat(2, minmax(0, auto)); gap: 8px 32px;
+               justify-content: start; align-items: baseline;
+               font-size: clamp(12px, 1vw, 14px); color: rgba(20, 48, 31, .85); }
+  .hero__exp .lab { grid-column: 1 / -1; font-family: Georgia, "Times New Roman", serif; font-style: italic;
+                    letter-spacing: .05em; color: #4d3f47; }
 
 /* ============ 尾注 Colophon（位于绿底区末尾） ============ */
 .colophon { border-top: 1px solid rgba(20, 48, 31, .14);
@@ -786,7 +786,7 @@ transition: transform .3s cubic-bezier(.2,.7,.3,1), border-color .3s ease, color
       <h1>${INTRO.name}</h1>
       ${INTRO.lines.map((l, i) => '      <p>' + l + '</p>' + (i === 0 ? '\n      <div class="hero__rule"></div>' : '')).join('\n      ')}
       <p class="tags">${INTRO.tags}</p>
-      <div class="hero__exp"><span class="lab">Experience</span><span>Cyagen 赛业</span><span>Lilie IELTS 177K+</span><span>广东广电</span><span>南都</span></div>
+      <div class="hero__exp"><span class="lab">Selected Experience</span><span>Cyagen 赛业生物</span><span>Lilie IELTS</span><span>广东广播电视台</span><span>南都大数据研究院</span></div>
     </aside>
   </section>
 
@@ -812,8 +812,8 @@ __PROJECT__
   <div class="colophon__left">
     <p class="colophon__quote">Turning complex B2B ideas into stories worth watching.</p>
     <nav class="colophon__links">
-      <a href="/project/">Project 深度案例 ↗</a>
-      <a href="/work/">Work 作品图库 ↗</a>
+      <a href="/project/">Project 案例 ↗</a>
+      <a href="/work/">Work 作品集 ↗</a>
       <a href="/#about">About 完整履历</a>
     </nav>
   </div>
