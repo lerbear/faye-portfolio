@@ -650,19 +650,22 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
 .colophon { border-top: 1px solid rgba(20, 48, 31, .14);
             /* 与导航同一限宽逻辑：内容居中于 1180，两侧保底 40 */
             padding: 34px max(40px, calc((100vw - 1180px) / 2)) 54px;
-            display: flex; justify-content: space-between; align-items: flex-end;
-            gap: 24px; flex-wrap: wrap; color: #14301f; }
-.colophon__quote { font-family: Georgia, "Times New Roman", serif; font-style: italic;
-                  font-size: clamp(18px, 1.65vw, 23px); color: #163623; line-height: 1.35; margin-bottom: 10px; }
-.colophon__links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13.5px; }
+            /* 三行式：金句独占一行；links 与版权同行两端（对齐 Gemini 版尾注） */
+            display: grid; grid-template-columns: 1fr auto;
+            grid-template-areas: "quote quote" "links meta";
+            gap: 16px 30px; align-items: end; color: #14301f; }
+.colophon__quote { grid-area: quote; font-family: Georgia, "Times New Roman", serif; font-style: italic;
+                  font-size: clamp(18px, 1.65vw, 23px); color: #163623; line-height: 1.35; }
+.colophon__links { grid-area: links; display: flex; flex-wrap: wrap; gap: 18px; font-size: 13.5px; }
 .colophon__links a { color: rgba(20, 48, 31, .76); text-decoration: none;
                      border-bottom: 1px solid rgba(20, 48, 31, .22); padding-bottom: 1px;
                      transition: color .2s ease, border-color .2s ease; }
 .colophon__links a:hover { color: #1b6e44; border-bottom-color: #1b6e44; }
-.colophon__meta { text-align: right; font-size: 12.5px; color: rgba(20, 48, 31, .62); line-height: 1.7; }
+.colophon__meta { grid-area: meta; text-align: right; font-size: 12.5px; color: rgba(20, 48, 31, .62); line-height: 1.7; }
 .colophon__meta a { color: inherit; }
 @media (max-width: 900px) {
-  .colophon { padding: 28px max(22px, calc((100vw - 1180px) / 2)) 40px; }
+  .colophon { padding: 28px max(22px, calc((100vw - 1180px) / 2)) 40px;
+              grid-template-areas: "quote" "links" "meta"; }
   .colophon__meta { text-align: left; }
 }
 
@@ -822,14 +825,12 @@ __PROJECT__
 
 <!-- ============ 尾注 Colophon（置于绿底区内，与上方背景连续） ============ -->
 <footer class="colophon">
-  <div class="colophon__left">
-    <p class="colophon__quote">Turning complex B2B ideas into stories worth watching.</p>
-    <nav class="colophon__links">
-      <a href="/project/">Project 案例 ↗</a>
-      <a href="/work/">Work 作品集 ↗</a>
-      <a href="/#about">About 完整履历</a>
-    </nav>
-  </div>
+  <p class="colophon__quote">Turning complex B2B ideas into stories worth watching.</p>
+  <nav class="colophon__links">
+    <a href="/project/">Project 案例 ↗</a>
+    <a href="/work/">Work 作品集 ↗</a>
+    <a href="/#about">About 完整履历</a>
+  </nav>
   <div class="colophon__meta">
     <span>© 2026 Faye Cai · 蔡芳瑜　<a href="#top">Back to top ↑</a></span>
     <span>B2B Content Marketing · Video Production · Growth</span>

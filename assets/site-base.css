@@ -168,3 +168,24 @@ body {
 @media (min-width: 721px) and (max-width: 900px){
   .nav{padding:0 max(22px,calc((100vw - 1180px)/2));height:56px;}
 }
+
+/* ── 尾注 Colophon（work 页用；与 home 同构，配色用本站令牌，底色继承 --canvas） ── */
+.colophon { border-top: 1px solid rgba(17, 24, 39, .14);
+            padding: 34px max(40px, calc((100vw - 1180px) / 2)) 54px;
+            display: grid; grid-template-columns: 1fr auto;
+            grid-template-areas: "quote quote" "links meta";
+            gap: 16px 30px; align-items: end; color: var(--ink); }
+.colophon__quote { grid-area: quote; font-family: Georgia, "Times New Roman", serif; font-style: italic;
+                  font-size: clamp(18px, 1.65vw, 23px); color: var(--ink); line-height: 1.35; }
+.colophon__links { grid-area: links; display: flex; flex-wrap: wrap; gap: 18px; font-size: 13.5px; }
+.colophon__links a { color: rgba(17, 24, 39, .72); text-decoration: none;
+                     border-bottom: 1px solid rgba(17, 24, 39, .22); padding-bottom: 1px;
+                     transition: color .2s ease, border-color .2s ease; }
+.colophon__links a:hover { color: var(--brand-deep); border-bottom-color: var(--brand); }
+.colophon__meta { grid-area: meta; text-align: right; font-size: 12.5px; color: rgba(17, 24, 39, .58); line-height: 1.7; }
+.colophon__meta a { color: inherit; }
+@media (max-width: 900px) {
+  .colophon { padding: 28px max(22px, calc((100vw - 1180px) / 2)) 40px;
+              grid-template-areas: "quote" "links" "meta"; }
+  .colophon__meta { text-align: left; }
+}
