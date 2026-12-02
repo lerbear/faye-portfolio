@@ -1068,8 +1068,8 @@ body.about-open { overflow: hidden; }   /* modal 惯例：锁背景滚动，避�
         if (!mqDrawer.matches) return;
         var t = e.changedTouches[0];
         wasOpen = sheet.classList.contains('is-open');
-        /* 热区内移：右缘内侧 12~40px 竖带（避开系统边缘返回手势），全高可用 */
-        var hot = t.clientX >= window.innerWidth - 40 && t.clientX <= window.innerWidth - 12;
+        /* 热区内移且放宽：右缘内侧 6~60px 竖带（避开系统边缘返回手势），全高可用 */
+        var hot = t.clientX >= window.innerWidth - 60 && t.clientX <= window.innerWidth - 6;
         if (wasOpen || hot) {
           tracking = true; tx0 = t.clientX; ty0 = t.clientY;
         }
@@ -1079,7 +1079,7 @@ body.about-open { overflow: hidden; }   /* modal 惯例：锁背景滚动，避�
         var t = e.changedTouches[0];
         var dx = t.clientX - tx0, dy = t.clientY - ty0;
         if (!wasOpen && Math.abs(dy) > 48) { tracking = false; return; }   // 垂直滚动优先
-        if (!wasOpen && dx <= -80) { tracking = false; open(); }
+        if (!wasOpen && dx <= -48) { tracking = false; open(); }
         else if (wasOpen && dx >= 70) { tracking = false; close(); }
       }, { passive: true });
       document.addEventListener('touchend', function () { tracking = false; }, { passive: true });
