@@ -350,7 +350,8 @@ function buildFilters() {
     el.filters.appendChild(chip);
 
     function openMenu(forHover) {
-      closeAllMenus();
+      clearTimeout(menu.__hideTimer);
+      closeAllMenus(menu);
       menu.hidden = false;
       chip.classList.add('is-open');
       chip.setAttribute('aria-expanded', 'true');
@@ -363,14 +364,14 @@ function buildFilters() {
         menu.classList.remove('is-modal');
         placeDropdown(chip, menu);
       }
+      void menu.offsetWidth;          // 唤醒入场过渡，避免 0ms 硬弹
+      menu.classList.add('is-open');
     }
 
     chip.addEventListener('click', (e) => {
       if (e.target.closest('.dropdown__option')) return;
-      if (menu.hidden) { openMenu(false); return; }
-      menu.hidden = true;
-      chip.classList.remove('is-open');
-      chip.setAttribute('aria-expanded', 'false');
+      if (!menu.classList.contains('is-open')) { openMenu(false); return; }
+      closeAllMenus();
     });
 
     // 鼠标设备：hover 即展开；菜单与芯片间有 6px 间隙，移出后延迟片刻再收（跨过间隙不误关）
@@ -381,7 +382,7 @@ function buildFilters() {
         cancelHide();
         hideTimer = setTimeout(() => { closeAllMenus(); }, 180);   // 同时拆掉可能存在的 modal 遮罩
       };
-      chip.addEventListener('mouseenter', () => { if (menu.hidden) openMenu(true); });
+      chip.addEventListener('mouseenter', () => { if (!menu.classList.contains('is-open')) openMenu(true); });
       chip.addEventListener('mouseleave', scheduleHide);
       menu.addEventListener('mouseenter', cancelHide);
       menu.addEventListener('mouseleave', scheduleHide);
@@ -411,10 +412,23 @@ function buildFilters() {
   syncChips();
 }
 
-function closeAllMenus() {
-  document.querySelector('.dropdown-backdrop')?.remove();
-  el.filters.querySelectorAll('.dropdown').forEach((d) => { d.hidden = true; d.classList.remove('is-modal'); });
+function closeAllMenus(exceptMenu) {
+  const b = document.querySelector('.dropdown-backdrop');
+  if (b && !exceptMenu) {
+    b.classList.remove('is-open');
+    clearTimeout(b.__hideTimer);
+    b.__hideTimer = setTimeout(() => b.remove(), 200);
+  }
+  el.filters.querySelectorAll('.dropdown').forEach((d) => {
+    if (d === exceptMenu) return;
+    d.classList.remove('is-open');
+    clearTimeout(d.__hideTimer);
+    d.__hideTimer = setTimeout(() => {
+      if (!d.classList.contains('is-open')) { d.hidden = true; d.classList.remove('is-modal'); }
+    }, 180);
+  });
   el.filters.querySelectorAll('.chip').forEach((c) => {
+    if (exceptMenu && c.contains(exceptMenu)) return;
     c.classList.remove('is-open');
     c.setAttribute('aria-expanded', 'false');
   });
@@ -424,11 +438,16 @@ const mobileQuery = window.matchMedia('(max-width: 720px)');
 
 /* 居中弹窗的遮罩层 */
 function ensureBackdrop() {
-  if (document.querySelector('.dropdown-backdrop')) return;
-  const b = document.createElement('div');
-  b.className = 'dropdown-backdrop';
-  b.addEventListener('click', closeAllMenus);
-  document.body.appendChild(b);
+  let b = document.querySelector('.dropdown-backdrop');
+  if (!b) {
+    b = document.createElement('div');
+    b.className = 'dropdown-backdrop';
+    b.addEventListener('click', () => closeAllMenus());
+    document.body.appendChild(b);
+  }
+  clearTimeout(b.__hideTimer);
+  void b.offsetWidth;
+  b.classList.add('is-open');
 }
 
 /* 窄屏下 .filters 横向滚动会裁剪 absolute 子菜单 → 改 fixed，按芯片位置就近摆放（不飞天）；高度过低时走 is-modal 居中弹窗 */
@@ -718,6 +737,7 @@ function resetStage() {
 }
 
 function openDetail(v) {
+  clearTimeout(el.detail.__hideTimer);
   resetStage();
   state.active = v;
   state.shots = buildStoryboard(v);
@@ -787,27 +807,35 @@ function openDetail(v) {
   if (v.channel && v.channel !== 'youtube') updateEmbedHeight();
   requestAnimationFrame(() => { updateStripNav(); updateStripProgress(); });
 
+  document.body.style.overflow = 'hidden';
+  void el.detail.offsetWidth;
+  el.detail.classList.add('is-open');
   el.detailClose.focus({ preventScroll: true });
 }
 
 // 关闭详情
 function closeDetail(back) {
-  if (el.detail.hidden) return;
-  resetStage();
-  el.detail.hidden = true;
-  document.body.style.overflow = '';
-  state.active = null;
-  state.shots = [];
-  state.activeShot = null;
-  // 放大态不持久化：关闭即恢复缩小
-  el.detail.classList.remove('detail--zoomed', 'detail--playing', 'detail--vertical');
-  el.stripTrack.innerHTML = '';
-
-  // 不再记录来源、也不自动跳回：从 project 新标签页过来时，关闭就留在作品墙
-  // （若仍有 history 记录则退回列表）
-  try {
-    if (location.pathname !== '/') history.pushState({}, '', './');
-  } catch (e) { /* 忽略 */ }
+  if (el.detail.hidden || !el.detail.classList.contains('is-open')) return;
+  if (ytPlayer && ytPlayer.pauseVideo) { try { ytPlayer.pauseVideo(); } catch {} }   // 声音立即停，画面随面板柔顺淡出
+  el.detail.classList.remove('is-open');
+  clearTimeout(el.detail.__hideTimer);
+  el.detail.__hideTimer = setTimeout(() => {
+    if (el.detail.classList.contains('is-open')) return;
+    resetStage();
+    el.detail.hidden = true;
+    document.body.style.overflow = '';
+    state.active = null;
+    state.shots = [];
+    state.activeShot = null;
+    // 放大态不持久化：关闭即恢复缩小
+    el.detail.classList.remove('detail--zoomed', 'detail--playing', 'detail--vertical');
+    el.stripTrack.innerHTML = '';
+    // 不再记录来源、也不自动跳回：从 project 新标签页过来时，关闭就留在作品墙
+    // （若仍有 history 记录则退回列表）
+    try {
+      if (location.pathname !== '/') history.pushState({}, '', './');
+    } catch (e) { /* 忽略 */ }
+  }, 210);
 }
 
 /* 从地址栏路径找作品：/work/<slug> 或 /video/<id> */
