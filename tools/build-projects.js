@@ -199,7 +199,7 @@ const TOC_CSS = `
   background: rgba(243,245,244,.78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
   opacity: 0; transform: translateY(-100%); pointer-events: none;
-  transition: opacity .22s ease, transform .22s ease; }
+  transition: opacity .28s cubic-bezier(.16, 1, .3, 1), transform .32s cubic-bezier(.16, 1, .3, 1); }
 .ptoc[hidden] { display: none; }
 .ptoc.is-on { opacity: 1; transform: none; pointer-events: auto; }
 .ptoc__btn { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0;
@@ -220,13 +220,18 @@ const TOC_CSS = `
   background: rgba(255,255,255,.72);
   -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
   box-shadow: var(--shadow-pop);
-  transition: transform .28s cubic-bezier(.2,.7,.3,1), opacity .24s ease; }
+  /* 退场 200ms 干脆收起；进场走 380ms 气垫阻尼 */
+  transition: transform .2s ease, opacity .18s ease; }
 @media (min-width: 901px) {
   .ptoc-sheet { top: 52px; right: max(22px, calc((100% - 1180px) / 2));
     width: 320px; max-height: min(60vh, 520px);
     border-radius: 14px;
-    opacity: 0; transform: translateY(-8px); pointer-events: none; }
-  .ptoc-sheet.is-open { opacity: 1; transform: none; pointer-events: auto; }
+    transform-origin: top right;
+    opacity: 0; transform: translateY(-8px) scale(.98); pointer-events: none; }
+  .ptoc-sheet.is-open {
+    opacity: 1; transform: none; pointer-events: auto;
+    transition: transform .38s cubic-bezier(.16, 1, .3, 1), opacity .28s cubic-bezier(.16, 1, .3, 1);
+  }
 }
 @media (max-width: 900px) {
   /* 右侧抽屉从顶升起，遮住工具条右半；抽屉第一行=「本文目录」（与工具条同高），右侧 ✕ 由工具条图标变身而来 */
@@ -247,7 +252,7 @@ const TOC_CSS = `
 .ptoc-sheet__x:hover { background: var(--surface-2); color: var(--ink); }
 .ptoc-sheet__x svg { width: 18px; height: 18px; }
 @media (max-width: 900px) { .ptoc-sheet__x { display: inline-flex; } }
-.ptoc__btn path { transition: transform .22s ease, opacity .18s ease;
+.ptoc__btn path { transition: transform .28s cubic-bezier(.16, 1, .3, 1), opacity .18s ease;
   transform-box: fill-box; transform-origin: center; }
 .ptoc__btn.is-open path:nth-of-type(1) { transform: translateY(5px) rotate(45deg); }
 .ptoc__btn.is-open path:nth-of-type(2) { opacity: 0; }
