@@ -12,6 +12,16 @@
               rgba(255,255,255,.34) 62%,
               rgba(255,255,255,.06) 100%);
 }
+/* 打开/关闭过渡：整层淡入 + 内容区轻微上浮 */
+.ovl { opacity: 0; visibility: hidden; transition: opacity .18s ease, visibility 0s linear .22s; }
+.ovl.is-open { opacity: 1; visibility: visible; transition: opacity .18s ease; }
+.ovl__scroll { transform: translateY(8px); transition: transform .24s cubic-bezier(.2,.7,.3,1); }
+.ovl.is-open .ovl__scroll { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ovl, .ovl__scroll { transition: none !important; }
+  .ovl__scroll { transform: none !important; }
+}
+
 .ovl[hidden] { display: none; }
 .ovl::before {           /* 斜向反光带，增加玻璃感 */
   content: ""; position: absolute; inset: -12% -22%; pointer-events: none;
@@ -192,14 +202,23 @@ body.about-open { overflow: hidden; }   /* modal 惯例：锁背景滚动，避�
     var bar = ovl.querySelector('.ovl__bar');
     var nav = document.querySelector('.nav');
     if (bar && nav) bar.classList.toggle('is-scrolled', nav.classList.contains('is-scrolled'));
+    /* 过渡：双 rAF 确保已显示再加类，触发 CSS 淡入/上浮 */
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { ovl.classList.add('is-open'); });
+    });
     var x = ovl.querySelector('[data-close]');
     if (x) x.focus && x.focus();
   }
   function close() {
-    ovl.hidden = true;
+    if (!ovl.classList.contains('is-open') && ovl.hidden) return;   // 幂等：已关闭不重复
+    ovl.classList.remove('is-open');
     document.body.classList.remove('about-open');
     var bar = ovl.querySelector('.ovl__bar');
     if (bar) bar.classList.remove('is-scrolled');
+    clearTimeout(ovl.__hideTimer);
+    ovl.__hideTimer = setTimeout(function () {
+      if (!ovl.classList.contains('is-open')) ovl.hidden = true;
+    }, 220);
   }
 
   // 开启入口：导航里的 /About，以及各页手写的 [data-open-about]
