@@ -47,3 +47,16 @@
     box-shadow: none;
   }
 }
+
+/* 案例切换轻浮过渡（阻尼长尾，进慢即优雅） */
+.ppanel.is-on {
+  display: block;
+  animation: ppanelIn .36s cubic-bezier(.16, 1, .3, 1);
+}
+@keyframes ppanelIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ppanel.is-on { animation: none; }
+}
