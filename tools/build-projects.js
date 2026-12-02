@@ -593,7 +593,7 @@ const PAGE_JS = `
     if (!PTOC.__hoverBound) {
       PTOC.__hoverBound = true;
       var mqPC = window.matchMedia('(min-width: 901px)');
-      var leaveTimer = null, enterTimer = null;
+      var leaveTimer = null;
       function cancelAutoClose() { clearTimeout(leaveTimer); }
       function scheduleAutoClose(ms) {
         clearTimeout(leaveTimer);
@@ -602,17 +602,13 @@ const PAGE_JS = `
       bar.addEventListener('mouseenter', function () {
         if (!mqPC.matches) return;
         cancelAutoClose();
-        clearTimeout(enterTimer);
-        enterTimer = setTimeout(function () {
-          if (!sheet.classList.contains('is-open')) open();   // 停留确认，防划过误触
-        }, 300);
+        if (!sheet.classList.contains('is-open')) open();   // 即碰即开，无延迟
       });
       bar.addEventListener('mouseleave', function () {
         if (!mqPC.matches) return;
-        clearTimeout(enterTimer);
         scheduleAutoClose(160);          // 短宽限：穿越工具条与面板之间的接缝
       });
-      sheet.addEventListener('mouseenter', function () { if (mqPC.matches) { clearTimeout(enterTimer); cancelAutoClose(); } });
+      sheet.addEventListener('mouseenter', function () { if (mqPC.matches) cancelAutoClose(); });
       sheet.addEventListener('mouseleave', function () { if (mqPC.matches) scheduleAutoClose(280); });
     }
     // PC 浮层形态：点击面板与工具条以外的区域即关（只绑一次）
