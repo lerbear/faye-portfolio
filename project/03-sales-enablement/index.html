@@ -1160,6 +1160,33 @@ body.about-open { overflow: hidden; }   /* modal 惯例：锁背景滚动，避�
       if (sheet.classList.contains('is-open')) close(); else open();
     };
     mask.onclick = close;
+    // PC 悬停即开（仅 >900px 且设备支持 hover）：靠近工具条停留 300ms 自动展开；
+    // 鼠标在工具条/面板内保持打开，移出热区自动收起（只绑一次）
+    if (!PTOC.__hoverBound) {
+      PTOC.__hoverBound = true;
+      var mqPC = window.matchMedia('(min-width: 901px)');
+      var leaveTimer = null, enterTimer = null;
+      function cancelAutoClose() { clearTimeout(leaveTimer); }
+      function scheduleAutoClose(ms) {
+        clearTimeout(leaveTimer);
+        leaveTimer = setTimeout(function () { close(); }, ms || 280);
+      }
+      bar.addEventListener('mouseenter', function () {
+        if (!mqPC.matches) return;
+        cancelAutoClose();
+        clearTimeout(enterTimer);
+        enterTimer = setTimeout(function () {
+          if (!sheet.classList.contains('is-open')) open();   // 停留确认，防划过误触
+        }, 300);
+      });
+      bar.addEventListener('mouseleave', function () {
+        if (!mqPC.matches) return;
+        clearTimeout(enterTimer);
+        scheduleAutoClose(160);          // 短宽限：穿越工具条与面板之间的接缝
+      });
+      sheet.addEventListener('mouseenter', function () { if (mqPC.matches) { clearTimeout(enterTimer); cancelAutoClose(); } });
+      sheet.addEventListener('mouseleave', function () { if (mqPC.matches) scheduleAutoClose(280); });
+    }
     // PC 浮层形态：点击面板与工具条以外的区域即关（只绑一次）
     if (!PTOC.__outBound) {
       PTOC.__outBound = true;
