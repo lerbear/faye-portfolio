@@ -650,7 +650,8 @@ const PAGE_JS = `
       if (!el) return;
       e.preventDefault();
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      close();
+      /* PC hover 模式：点章节后不关面板，方便连续跳读（移出热区自动收起）；移动端维持点完即关 */
+      if (!mqPC.matches) close();
     };
     // Esc 关闭：改用 addEventListener（不再覆盖 document.onkeydown），且仅目录抽屉真开着时才响应
     PTOC.closeSheet = close;
