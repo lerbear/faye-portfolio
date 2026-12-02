@@ -643,28 +643,41 @@ box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
   .nav__links a:hover::after { background: #25965D; }
 
   /* ============ Hero：左拼贴 + 右介绍 ============ */
-  .hero { display: flex; align-items: center; gap: 3.5%; max-width: 1700px; margin: 0 auto;
-          min-height: 100vh; padding: 120px 48px 48px; }
-  /* 按视口高度封顶，避免拼贴过高溢出屏幕 */
-  .hero__collage { flex: 0 0 auto; width: min(66%, 80vh); min-width: 0; }
-  .collage-frame { position: relative; width: 100%; aspect-ratio: ${CROP} / 1081; overflow: hidden; }
+  .hero { display: flex; align-items: center; justify-content: center;
+          gap: clamp(12px, 2vw, 32px); max-width: 1360px; margin: 0 auto;
+          min-height: 100vh; min-height: 100svh;
+          padding: clamp(60px, 7vh, 84px) 48px clamp(20px, 3vh, 36px); }
+  /* 按视口可用高度封顶，并用负左边距抵消拼贴画布左侧约 10% 的透明留白，使左右墨迹真正对称 */
+  .hero__collage { flex: 0 0 auto;
+                   width: min(56%, calc(100vh - 96px), 700px);
+                   width: min(56%, calc(100svh - 96px), 700px);
+                   margin-left: clamp(-70px, -5.4%, -44px); min-width: 0; }
+  .collage-frame { position: relative; width: 100%; aspect-ratio: 1080 / 1081; overflow: hidden; }
   .collage-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
 
-  .hero__intro { flex: 1 1 auto; min-width: 0; padding-left: 2%; }
-  /* 星芒：固定尺寸 + 居中（和竖版一致），放在文字上方 */
-  .hero__intro .star { display: block; width: 240px; margin: -64px auto 18px; }
-  .hero__intro h1 { font-size: clamp(28px, 2.6vw, 42px); font-weight: 700; color: #111827; margin-bottom: 18px; }
-  .hero__intro p { font-size: clamp(13.5px, 1.12vw, 17.5px); color: #4B5563; margin-bottom: 12px; }
-  .hero__intro .tags { font-size: clamp(12.5px, 1vw, 15.5px); color: #6B7280; margin-top: 16px; }
+  /* 右栏收缩到实际文字宽度（不再 flex:1 吞掉右侧数百像素空白），让整组真正居中、星芒也对准文字正上方 */
+  .hero__intro { flex: 0 1 auto; width: max-content; max-width: min(420px, 44%); min-width: 0; padding-left: 0; }
+  /* 星芒：随视口高度自适应缩放，居中在介绍文字上方 */
+  .hero__intro .star { display: block; width: clamp(148px, 21vh, 210px);
+                       margin: clamp(-36px, -4vh, -22px) auto clamp(6px, 1.2vh, 14px); }
+  .hero__intro h1 { font-size: clamp(28px, min(2.6vw, 4.4vh), 40px); line-height: 1.22;
+                    font-weight: 700; color: #111827; margin-bottom: clamp(10px, 1.5vh, 16px); }
+  .hero__intro p { font-size: clamp(13.5px, min(1.1vw, 1.95vh), 17px); line-height: 1.55;
+                   color: #4B5563; margin-bottom: clamp(6px, 1.1vh, 11px); }
+  .hero__intro .tags { font-size: clamp(12.5px, min(1vw, 1.75vh), 15px); color: #6B7280;
+                       margin-top: clamp(10px, 1.5vh, 15px); margin-bottom: 0; }
   /* 眉题 / 分隔线 / Experience 横条 */
   .hero__eyebrow { font-family: Georgia, "Times New Roman", serif; font-style: italic;
-                   font-size: clamp(14px, 1.1vw, 16px); letter-spacing: .015em;
-                   color: #4d3f47; margin: 4px 0 12px; }
-  .hero__rule { width: 46px; height: 1px; background: rgba(20, 48, 31, .3); margin: 14px 0 18px; }
-  .hero__exp { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(20, 48, 31, .18);
-               display: grid; grid-template-columns: repeat(2, minmax(0, auto)); gap: 8px 32px;
+                   font-size: clamp(13.5px, 1.05vw, 15.5px); letter-spacing: .015em;
+                   color: #4d3f47; margin: 0 0 clamp(6px, 1vh, 10px); }
+  .hero__rule { width: 46px; height: 1px; background: rgba(20, 48, 31, .3);
+                margin: clamp(8px, 1.3vh, 13px) 0 clamp(10px, 1.5vh, 16px); }
+  .hero__exp { margin-top: clamp(12px, 2vh, 20px); padding-top: clamp(10px, 1.5vh, 15px);
+               border-top: 1px solid rgba(20, 48, 31, .18);
+               display: grid; grid-template-columns: repeat(2, minmax(0, auto));
+               gap: clamp(4px, 0.8vh, 8px) 32px;
                justify-content: start; align-items: baseline;
-               font-size: clamp(12px, 1vw, 14px); color: rgba(20, 48, 31, .85); }
+               font-size: clamp(12px, min(1vw, 1.7vh), 14px); color: rgba(20, 48, 31, .85); }
   .hero__exp .lab { grid-column: 1 / -1; font-family: Georgia, "Times New Roman", serif; font-style: italic;
                     letter-spacing: .05em; color: #4d3f47; }
 
@@ -786,7 +799,7 @@ transition: transform .3s cubic-bezier(.2,.7,.3,1), border-color .3s ease, color
 
     /* 窄屏通栏：hero 去掉左右内边距，拼贴左右顶到屏幕边 */
     .hero { flex-direction: column; align-items: stretch; gap: 30px; padding: 104px 0 40px; }
-    .hero__collage { flex: none; width: 100%; }
+    .hero__collage { flex: none; width: 100%; margin-left: 0; }
     /* 介绍区：收缩到文字宽度再居中 → 左对齐的文字看起来也是居中的 */
     .hero__intro { padding: 0 22px; width: max-content; max-width: 92%; margin: 0 auto; text-align: left; }
     /* 星芒：固定尺寸，往上压 */
