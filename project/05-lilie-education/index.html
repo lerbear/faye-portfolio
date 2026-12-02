@@ -1388,17 +1388,22 @@ body.about-open { overflow: hidden; }   /* modal 惯例：锁背景滚动，避�
     // 抽屉开合
     var mask = document.getElementById('ptocMask');
     function open() {
-      mask.hidden = false; sheet.hidden = false;
-      mask.classList.add('is-open'); sheet.classList.add('is-open');
+      /* PC 端不用 mask 拦截层：hover 悬停时它会劫持指针下的元素、
+         导致 mouseleave 误触发 → 面板“一闪一闪”；点外面关闭交给全局 click 监听 */
+      if (!mqPC.matches) mask.hidden = false;
+      sheet.hidden = false;
+      if (!mqPC.matches) mask.classList.add('is-open');
+      sheet.classList.add('is-open');
       btn.classList.add('is-open');   // PC 端：工具条 ☰→✕（移动端抽屉自带 ✕）
       bar.classList.add('is-top');    // 样式钩子：限制章节名宽度
       btn.setAttribute('aria-expanded', 'true');
     }
     function close() {
-      mask.classList.remove('is-open'); sheet.classList.remove('is-open');
+      if (!mqPC.matches) { mask.classList.remove('is-open'); setTimeout(function () { mask.hidden = true; }, 280); }
+      sheet.classList.remove('is-open');
       btn.classList.remove('is-open'); bar.classList.remove('is-top');
       btn.setAttribute('aria-expanded', 'false');
-      setTimeout(function () { mask.hidden = true; sheet.hidden = true; }, 280);
+      setTimeout(function () { sheet.hidden = true; }, 280);
     }
     // 抽屉内关闭按钮（幂等赋值，不重复绑定）
     var sheetX = sheet.querySelector('.ptoc-sheet__x');
