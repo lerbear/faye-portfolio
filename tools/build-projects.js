@@ -50,7 +50,14 @@ function fragment(file) {
     if (!node || !node.childNodes) return;
     for (const c of node.childNodes) {
       if (c === article) continue;
-      if (c.tagName === 'style') {
+      if (c.tagName === 'link') {
+        /* 案例专属字体样式表透传（如 Project 05 的 Kaushan/Playfair/Source Serif/DM Sans），其余字体一律剥离 */
+        const attrs = Object.fromEntries((c.attrs || []).map(a => [a.name, a.value]));
+        if (attrs.rel === 'stylesheet' && attrs.href && /fonts\.googleapis\.com/.test(attrs.href)
+            && /(Kaushan|Playfair|Source\+Serif|DM\+Sans)/.test(attrs.href)) {
+          extraStyles.push(wrap(c));
+        }
+      } else if (c.tagName === 'style') {
         const s = wrap(c);
         if (s.trim()) extraStyles.push(s);
       } else if (c.tagName === 'script') {

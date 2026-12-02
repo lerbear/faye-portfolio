@@ -799,7 +799,7 @@
 </div>
 </div>
 <div class="relative w-full h-60">
-<canvas height="240" id="q1q2ScissorChart" style="display: block; box-sizing: border-box; height: 240px; width: 383px;" width="383"></canvas>
+<canvas id="q1q2ScissorChart"></canvas>
 </div>
 <!-- Inline Metric Strip for Per-Video Contraction & GA4 Engagement -->
 <div class="mt-3 pt-3 border-t space-y-2 text-xs">
@@ -824,7 +824,7 @@
 </div>
 </div>
 <div class="relative w-full h-60">
-<canvas height="240" id="contentMixChart" style="display: block; box-sizing: border-box; height: 240px; width: 383px;" width="383"></canvas>
+<canvas id="contentMixChart"></canvas>
 </div>
 <div class="mt-3 pt-3 border-t border-slate-100 space-y-2 text-xs">
 <div class="flex flex-wrap items-center justify-between gap-2 text-slate-600">
@@ -1017,7 +1017,7 @@
                   backgroundColor: '#25965D',
                   hoverBackgroundColor: '#25965D',
                   yAxisID: 'y',
-                  barThickness: 64,
+                  maxBarThickness: 64,
                   borderRadius: 6,
                   order: 2
                 },
@@ -1128,7 +1128,7 @@
                   backgroundColor: '#25965D',
                   hoverBackgroundColor: '#25965D',
                   stack: 'mix',
-                  barThickness: 34,
+                  maxBarThickness: 34,
                   borderRadius: { bottomLeft: 6, bottomRight: 6 },
                   borderSkipped: false
                 },
@@ -1138,7 +1138,7 @@
                   backgroundColor: '#ECA0F6',
                   hoverBackgroundColor: '#ECA0F6',
                   stack: 'mix',
-                  barThickness: 34,
+                  maxBarThickness: 34,
                   borderRadius: { topLeft: 6, topRight: 6 },
                   borderSkipped: false
                 }

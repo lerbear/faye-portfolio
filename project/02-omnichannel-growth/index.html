@@ -409,7 +409,7 @@
 </div>
 <div class="chart-scroll w-full my-1">
 <div class="chart-inner relative h-64 sm:h-72">
-<canvas id="trafficChart" width="798" height="288" style="display: block; box-sizing: border-box; height: 288px; width: 798px;"></canvas>
+<canvas id="trafficChart"></canvas>
 </div>
 </div>
 <p class="text-xs italic text-center w-full text-slate-500 pt-1">
@@ -435,7 +435,7 @@
               </span>
 </div>
 <div class="w-full h-56 my-1 relative">
-<canvas id="leadsChart" width="383" height="224" style="display: block; box-sizing: border-box; height: 224px; width: 383px;"></canvas>
+<canvas id="leadsChart"></canvas>
 </div>
 <p class="text-xs italic text-center w-full text-slate-500 pt-3">
               活动线索总数从 71 条增至 142 条（+100%），已转化线索由 7 条跃升至 22 条，转化率提升至 15.49%。
@@ -458,7 +458,7 @@
               </span>
 </div>
 <div class="w-full h-56 my-1 relative">
-<canvas id="mqlSqlChart" width="383" height="224" style="display: block; box-sizing: border-box; height: 224px; width: 383px;"></canvas>
+<canvas id="mqlSqlChart"></canvas>
 </div>
 <p class="text-xs italic text-center w-full text-slate-500 pt-3">
               2025 下半年全渠道内容上线后，SQL 转化效率显著高于 2024 年基准（26.09%），累计沉淀 10 个企业客户 SQL。
@@ -760,7 +760,7 @@
                   backgroundColor: '#25965D',
                   borderRadius: { bottomLeft: 6, bottomRight: 6 },
                   borderSkipped: false,
-                  barThickness: 64,
+                  maxBarThickness: 64,
                   stack: 'leads',
                   yAxisID: 'y',
                   order: 2,
@@ -773,7 +773,7 @@
                   backgroundColor: '#DBF8AA',
                   borderRadius: { topLeft: 6, topRight: 6 },
                   borderSkipped: false,
-                  barThickness: 64,
+                  maxBarThickness: 64,
                   stack: 'leads',
                   yAxisID: 'y',
                   order: 2,
@@ -914,7 +914,7 @@
                   backgroundColor: '#ECA0F6',
                   borderRadius: 6,
                   borderSkipped: false,
-                  barThickness: 36,
+                  maxBarThickness: 36,
                   yAxisID: 'y',
                   order: 2,
                   pointStyle: 'circle'
@@ -926,7 +926,7 @@
                   backgroundColor: '#25965D',
                   borderRadius: 6,
                   borderSkipped: false,
-                  barThickness: 36,
+                  maxBarThickness: 36,
                   yAxisID: 'y',
                   order: 2,
                   pointStyle: 'circle'
