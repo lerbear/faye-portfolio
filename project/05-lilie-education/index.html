@@ -1454,7 +1454,9 @@ body.about-open { overflow: hidden; }   /* modal 惯例：锁背景滚动，避�
         if (!mqDrawer.matches) return;
         var t = e.changedTouches[0];
         wasOpen = sheet.classList.contains('is-open');
-        if (wasOpen || t.clientX >= window.innerWidth - 24) {
+        /* 热区内移：右缘内侧 12~40px 竖带（避开系统边缘返回手势），全高可用 */
+        var hot = t.clientX >= window.innerWidth - 40 && t.clientX <= window.innerWidth - 12;
+        if (wasOpen || hot) {
           tracking = true; tx0 = t.clientX; ty0 = t.clientY;
         }
       }, { passive: true });
