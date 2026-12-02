@@ -319,12 +319,14 @@ function aboutJS() {
   function close() {
     if (!ovl.classList.contains('is-open') && ovl.hidden) return;   // 幂等：已关闭不重复
     ovl.classList.remove('is-open');
-    document.body.classList.remove('about-open');
     var bar = ovl.querySelector('.ovl__bar');
     if (bar) bar.classList.remove('is-scrolled');
     clearTimeout(ovl.__hideTimer);
     ovl.__hideTimer = setTimeout(function () {
-      if (!ovl.classList.contains('is-open')) ovl.hidden = true;
+      if (ovl.classList.contains('is-open')) return;
+      ovl.hidden = true;
+      /* 动画结束后再解除背景锁定，避免淡出途中页面可滚动造成的“下跳” */
+      document.body.classList.remove('about-open');
     }, 220);
   }
 
