@@ -6,7 +6,7 @@
 
 /* 设计令牌 / 页面容器 / hero / chip 标签栏已统一到 assets/site-base.css（两页共用） */
 
-html, body { height: 100%; }
+body { min-height: 100%; }
 
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 input  { font: inherit; color: inherit; }
