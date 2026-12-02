@@ -1367,10 +1367,19 @@ body.about-open { overflow: hidden; }   /* modal 惯例：锁背景滚动，避�
       setPanelAttrs(p);
       PTOC.refresh();
     }
-    if (!opts.silent) {
-      try { history.replaceState({}, '', '/project/' + p.slug + '/'); } catch (e) {}
+    if (!opts.silent && !opts.fromPop) {
+      var targetUrl = '/project/' + p.slug + '/';
+      try { if (location.pathname !== targetUrl) history.pushState({ n: p.n, slug: p.slug }, '', targetUrl); } catch (e) {}
     }
   }
+
+  // 浏览器前进/后退：按 URL 同步当前案例（popstate 不回写历史）
+  window.addEventListener('popstate', function () {
+    var seg = location.pathname.split('/');
+    var bySlug = (seg[1] === 'project' && seg[2]) ? BY_SLUG[seg[2]] : null;
+    var target = bySlug || LIST[0];
+    if (target && !target.href) select(target.n, { fromPop: true });
+  });
 
   /* ---------- 外链案例确认弹窗（玻璃拟态） ----------
      04「视频创作」点击时不直接跳 /work/：先提示可以去作品墙，也可以留在 Project 继续逛。 */
@@ -1481,8 +1490,8 @@ body.about-open { overflow: hidden; }   /* modal 惯例：锁背景滚动，避�
     });
   });
 
-  var m = location.pathname.match(/\/project\/([a-z0-9-]+)\//i);
-  var initial = m ? BY_SLUG[m[1]] : null;
+  var seg0 = location.pathname.split('/');
+  var initial = (seg0[1] === 'project' && seg0[2]) ? BY_SLUG[seg0[2]] : null;
   select((initial || LIST[0]).n, { silent: true });
 
   /* ---------- 文章目录 ---------- */

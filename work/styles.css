@@ -847,7 +847,7 @@ cursor: pointer;
 position: fixed;
 right: max(20px, env(safe-area-inset-right));
 bottom: max(24px, env(safe-area-inset-bottom));
-z-index: 150;
+z-index: 80;   /* 保持在模态层（detail 40+ / ovl 等）之下，不再穿透 */
 width: 46px;
 height: 46px;
 display: grid;
