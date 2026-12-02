@@ -92,10 +92,10 @@ body {
 .nav__links { display: flex; gap: 30px; align-items: center; }
 /* About 打开时：真 Logo 瞬间交棒给同坐标克隆，右侧链接与目录工具条柔和隐去不留重影 */
 .nav__logo { line-height: 1.2; }
-.nav__links { transition: opacity .18s ease; }
+.nav__links { transition: opacity .22s ease; }
 body.about-open .nav__logo { visibility: hidden; }
-body.about-open .nav__links,
-body.about-open .ptoc { opacity: 0; pointer-events: none; }
+body.about-active .nav__links,
+body.about-active .ptoc { opacity: 0; pointer-events: none; }
 
 .nav__links a {
   font-family: var(--font);

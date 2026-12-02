@@ -1023,11 +1023,10 @@
 .ovl {
   position: fixed; inset: 0; z-index: 400;
   display: flex; flex-direction: column; overflow: hidden;
-  /* 祖先层绝不设 opacity < 1，避免形成 Backdrop Root 阻断子元素采样真实背景 */
-  visibility: hidden; pointer-events: none;
-  transition: visibility 0s linear .23s;
+  /* 显隐全交给同帧的 [hidden]，不留 visibility 断档帧 */
+  pointer-events: none;
 }
-.ovl.is-open { visibility: visible; pointer-events: auto; transition: visibility 0s; }
+.ovl.is-open { pointer-events: auto; }
 .ovl[hidden] { display: none; }
 
 /* 平级伪元素承载反光带 + 白雾渐变（不是玻璃层的祖先，不阻断 backdrop 采样） */
@@ -1272,7 +1271,7 @@ body.about-open { overflow: hidden; }   /* modal 惯例：锁背景滚动，避�
   function open() {
     clearTimeout(ovl.__hideTimer);
     ovl.hidden = false;
-    document.body.classList.add('about-open');
+    document.body.classList.add('about-open', 'about-active');   // active：右侧链接随 ✕ 交叉淡入
     /* 顶栏高度跟随导航当前状态（滚动收缩时同步为 56/48） */
     var bar = ovl.querySelector('.ovl__bar');
     var nav = document.querySelector('.nav');
@@ -1286,14 +1285,14 @@ body.about-open { overflow: hidden; }   /* modal 惯例：锁背景滚动，避�
   function close() {
     if (!ovl.classList.contains('is-open') && ovl.hidden) return;   // 幂等：已关闭不重复
     ovl.classList.remove('is-open');
+    document.body.classList.remove('about-active');   // 第 0ms：右侧链接立即开始淡回
     clearTimeout(ovl.__hideTimer);
     ovl.__hideTimer = setTimeout(function () {
       if (ovl.classList.contains('is-open')) return;
-      ovl.hidden = true;
+      ovl.hidden = true;                            // 与下一行同一渲染帧执行，0 毫秒空窗不闪
+      document.body.classList.remove('about-open'); // logo 交棒零断档
       var bar = ovl.querySelector('.ovl__bar');
       if (bar) bar.classList.remove('is-scrolled');   // 等彻底隐藏后再摘除，杜绝淡出途中跳回 68px
-      /* 动画结束后再解除背景锁定，避免淡出途中页面可滚动造成的“下跳” */
-      document.body.classList.remove('about-open');
     }, 240);
   }
 
