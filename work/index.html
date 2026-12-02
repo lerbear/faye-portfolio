@@ -211,7 +211,7 @@
 .ovl__bar {
   flex: none; position: relative; z-index: 2;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 calc(max(48px, calc((100vw - 1180px) / 2)) + clamp(16px, 4vw, 36px));
+  padding: 0 calc(max(48px, calc((100vw - 1180px) / 2)) + clamp(16px, 4vw, 36px)) 0 max(48px, calc((100vw - 1180px) / 2));
   height: 68px;
   background: rgba(255,255,255,.5);
   -webkit-backdrop-filter: blur(20px) saturate(1.4);
@@ -284,14 +284,14 @@ body.about-open { overflow: hidden; }   /* modal 惯例：锁背景滚动，避�
 .ovl__scroll::-webkit-scrollbar-track { background: transparent; }
 
 @media (max-width: 720px) {
-  .ovl__bar { padding: 0 calc(max(22px, calc((100vw - 1180px) / 2)) + 20px); height: 56px; }
+  .ovl__bar { padding: 0 calc(max(22px, calc((100vw - 1180px) / 2)) + 20px) 0 max(22px, calc((100vw - 1180px) / 2)); height: 56px; }
   .ovl__scroll { padding: 20px 14px 70px; }
   .ovl__card { padding: 34px 22px 40px; border-radius: 22px; }
   .ovl__exp-head { flex-direction: column; gap: 2px; }
 }
 /* 与主导航窄屏断点对齐：721~900 区间同样收窄，保证 ✕ 与 /About 入口同轴 */
 @media (min-width: 721px) and (max-width: 900px){
-  .ovl__bar{padding:0 calc(max(22px,calc((100vw - 1180px)/2)) + 20px);height:56px;}
+  .ovl__bar{padding:0 calc(max(22px,calc((100vw - 1180px)/2)) + 20px) 0 max(22px,calc((100vw - 1180px)/2));height:56px;}
 }
 
 </style>
