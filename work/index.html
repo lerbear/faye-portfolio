@@ -389,15 +389,21 @@ body.about-open { overflow: hidden; }   /* modal 惯例：锁背景滚动，避�
   'use strict';
   var ovl = document.getElementById('ovlAbout');
   if (!ovl) return;
-  function open() {
+    function open() {
     ovl.hidden = false;
     document.body.classList.add('about-open');
+    /* 顶栏高度跟随导航当前状态（滚动收缩时同步为 56/48） */
+    var bar = ovl.querySelector('.ovl__bar');
+    var nav = document.querySelector('.nav');
+    if (bar && nav) bar.classList.toggle('is-scrolled', nav.classList.contains('is-scrolled'));
     var x = ovl.querySelector('[data-close]');
     if (x) x.focus && x.focus();
   }
   function close() {
     ovl.hidden = true;
     document.body.classList.remove('about-open');
+    var bar = ovl.querySelector('.ovl__bar');
+    if (bar) bar.classList.remove('is-scrolled');
   }
 
   // Back to top：平滑回顶

@@ -446,6 +446,7 @@
   backdrop-filter: blur(20px) saturate(1.4);
   border-bottom: 1px solid rgba(20, 48, 31, .07);
 }
+.ovl__bar.is-scrolled { height: 56px; }
 .ovl__brand { font-size: 19px; font-weight: 700; letter-spacing: .01em; color: #111827; }
 .ovl__brand em { font-style: italic; font-weight: 400; color: #25965D; }
 .ovl__x {
@@ -512,6 +513,7 @@ body.about-open { overflow: hidden; }   /* modal 惯例：锁背景滚动，避�
 .ovl__scroll::-webkit-scrollbar-track { background: transparent; }
 @media (max-width: 720px) {
   .ovl__bar { padding: 0 calc(max(22px, calc((100vw - 1180px) / 2)) + 20px) 0 max(22px, calc((100vw - 1180px) / 2)); height: 56px; }
+  .ovl__bar.is-scrolled { height: 48px; }
   .ovl__scroll { padding: 20px 14px 70px; }
   .ovl__card { padding: 34px 22px 40px; border-radius: 22px; }
   .ovl__exp-head { flex-direction: column; gap: 2px; }
@@ -519,6 +521,7 @@ body.about-open { overflow: hidden; }   /* modal 惯例：锁背景滚动，避�
 /* 与主导航窄屏断点对齐：721~900 区间同样收窄，保证 ✕ 与 /About 入口同轴 */
 @media (min-width: 721px) and (max-width: 900px){
   .ovl__bar{padding:0 calc(max(22px,calc((100vw - 1180px)/2)) + 20px) 0 max(22px,calc((100vw - 1180px)/2));height:56px;}
+  .ovl__bar.is-scrolled{height:48px;}
 }
 
 </style>
@@ -603,12 +606,18 @@ body.about-open { overflow: hidden; }   /* modal 惯例：锁背景滚动，避�
   function open() {
     ovl.hidden = false;
     document.body.classList.add('about-open');
+    /* 顶栏高度跟随导航当前状态（滚动收缩时同步为 56/48） */
+    var bar = ovl.querySelector('.ovl__bar');
+    var nav = document.querySelector('.nav');
+    if (bar && nav) bar.classList.toggle('is-scrolled', nav.classList.contains('is-scrolled'));
     var x = ovl.querySelector('[data-close]');
     if (x) x.focus && x.focus();
   }
   function close() {
     ovl.hidden = true;
     document.body.classList.remove('about-open');
+    var bar = ovl.querySelector('.ovl__bar');
+    if (bar) bar.classList.remove('is-scrolled');
   }
 
   // 开启入口：导航里的 /About，以及各页手写的 [data-open-about]

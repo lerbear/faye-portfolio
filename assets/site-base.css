@@ -170,6 +170,7 @@ body {
 /* 与 About 顶栏断点对齐：721~900 区间导航同步收窄，保证两者左右同轴 */
 @media (min-width: 721px) and (max-width: 900px){
   .nav{padding:0 max(22px,calc((100vw - 1180px)/2));height:56px;}
+  .nav.is-scrolled{height:48px;}
 }
 
 /* ── 尾注 Colophon（work 页用；与 home 同构，配色用本站令牌，底色继承 --canvas） ── */
