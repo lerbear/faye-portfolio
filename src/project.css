@@ -154,3 +154,35 @@ background: #f1f5f9; box-shadow: 0 1px 2px rgba(15, 16, 21, .06); }
 
 /* 可放大图片统一放大镜光标（HTML 类为准，这里兜底覆盖） */
 .ppanel img.zoomable { cursor: zoom-in; }
+
+/* ── 响应式表格与 Grid 伪表规范补充（保持桌面零改动，修复窄屏挤压与孤立表头） ── */
+.p-table-3 { min-width: 540px; }
+.p-table-4 { min-width: 640px; }
+.p-grid-head { display: none; }
+@media (min-width: 768px) {
+  .p-grid-head { display: grid; }
+}
+@media (max-width: 767px) {
+  .p-grid-row > div + div { padding-top: 0; }
+}
+.p-scroll-hint {
+  display: none;
+  margin-top: 6px;
+  text-align: center;
+  font-size: 11px;
+  color: #94a3b8;
+  letter-spacing: .04em;
+}
+@media (max-width: 899px) {
+  .p-scroll-hint { display: block; }
+}
+/* RDDC 16:9 官网截图框：桌面端支持框内滚轮浏览，移动端禁内层滚动陷阱、改走点击 Lightbox 放大 */
+.p-browser-shot { overflow: hidden; }
+@media (min-width: 768px) {
+  .p-browser-shot { overflow: auto; }
+}
+/* 补齐页脚版权行半透明与响应式字号工具类 */
+.text-brand-limeLight\/50, .text-\[\#ECFDD0\]\/50 { color: rgba(236, 253, 208, .5); }
+@media (min-width: 40rem) {
+  .sm\:text-xs { font-size: .75rem; line-height: 1rem; }
+}

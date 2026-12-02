@@ -322,13 +322,13 @@
         <div class="ab-badge">Temporary Access</div>
         <div class="ab-item">Howdy, Faye Cai</div>
         <!-- 替换头像：改 src 即可，object-position 调脸部位置 -->
-        <img class="ab-avatar" alt="" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=64&amp;h=64&amp;q=70" data-fb="https://picsum.photos/id/64/64/64">
+        <img class="ab-avatar" alt="" src="/assets/about-avatar.webp">
       </div>
     </div>
 
     <div class="admin-body">
       <nav class="wp-side">
-        <a class="active" href="#"><svg class="ic"><use href="#i-dash"></use></svg>Dashboard</a>
+        <a class="active"><svg class="ic"><use href="#i-dash"></use></svg>Dashboard</a>
         <a><svg class="ic"><use href="#i-pin"></use></svg>Posts</a>
         <a><svg class="ic"><use href="#i-img"></use></svg>Media</a>
         <a><svg class="ic"><use href="#i-doc"></use></svg>Pages</a>
@@ -467,7 +467,7 @@
           <p>IELTS Speaking Part 3 Topics: September–December 2026 Forecast</p>
         </div>
         <button class="ed-fig">Set featured image</button>
-        <a class="ed-link" href="#">Add an excerpt…</a>
+        <span class="ed-link">Add an excerpt…</span>
         <p class="ed-meta">26,593 words, 141 minutes read time.<br>Last edited a second ago.</p>
         <div class="ed-rows">
           <div class="ed-row"><span>Status</span><b class="draft-tag"><i class="dot"></i>Draft</b></div>
@@ -521,10 +521,11 @@
         <div class="rule"></div>
         <div class="upd"><svg class="ic"><use href="#i-cal"></use></svg>Last updated on August 20, 2026</div>
 
-        <!-- 真实 YouTube 视频内嵌 -->
-        <div class="thumb" style="background:#000;">
-          <iframe src="https://www.youtube.com/embed/tOOpus8xSVU" title="Lilie Educational Long-Form Video" style="width:100%;height:100%;border:0;display:block;" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="">
-          </iframe>
+        <!-- 轻量点击播放 YouTube 封面（避免初始并发加载跨域播放器，小屏亦清晰可看） -->
+        <div class="thumb" id="lilieYtBox" style="background:#000;cursor:pointer;" role="button" tabindex="0" aria-label="播放 Lilie 教育长视频">
+          <img src="https://i.ytimg.com/vi/tOOpus8xSVU/hqdefault.jpg" alt="Lilie Educational Long-Form Video" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;opacity:.92;">
+          <span class="thumb-play" style="cursor:pointer;" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg></span>
+          <span class="thumb-watch" aria-hidden="true"><span class="yt-mark"><svg viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg></span>Watch on YouTube</span>
         </div>
 
         <p class="post-lead">Below are IELTS Speaking Part 3 topics for September–December 2026. Click the “+” icon to view the questions and answers.</p>
@@ -555,7 +556,7 @@
         Explore more <span class="italic font-normal">video production</span> &amp; <span class="italic font-normal">content operations</span> work.
       </p>
       <div class="flex flex-wrap items-center justify-center gap-3 z-10">
-        <a href="/work" class="bg-brand-limeLight hover:bg-white text-brand-forest font-bold text-xs sm:text-sm px-5 py-2 rounded-full shadow-sm transition">
+        <a href="/work/" class="bg-brand-limeLight hover:bg-white text-brand-forest font-bold text-xs sm:text-sm px-5 py-2 rounded-full shadow-sm transition">
           浏览全部媒体作品库 (/work) →
         </a>
         <a href="/project/" class="bg-brand-forestDark/80 hover:bg-brand-forestDark text-brand-limeLight border border-brand-limeAccent/40 font-semibold text-xs sm:text-sm px-5 py-2 rounded-full transition">
@@ -798,33 +799,6 @@
       color: #111;
     }
   </style>
-<script>
-  (function(){
-    var wrap = document.getElementById('essay-bank-showcase');
-    var stage = document.getElementById('essayBankStage');
-    function fit(){
-      if (!wrap || !stage) return;
-      var s = wrap.clientWidth / 1600;
-      stage.style.transform = 'scale(' + s + ')';
-    }
-    fit();
-    if (window.__lilieFitHandler) window.removeEventListener('resize', window.__lilieFitHandler);
-    window.__lilieFitHandler = fit;
-    window.addEventListener('resize', fit);
-    if (typeof ResizeObserver !== 'undefined' && wrap) {
-      new ResizeObserver(fit).observe(wrap);
-    }
-
-    document.querySelectorAll('#essay-bank-showcase img[data-fb]').forEach(function(img){
-      img.addEventListener('error', function(){
-        var fb = img.getAttribute('data-fb');
-        if (fb){ img.removeAttribute('data-fb'); img.src = fb; }
-        else { img.style.visibility = 'hidden'; }
-      });
-      if (img.complete && img.naturalWidth === 0) img.dispatchEvent(new Event('error'));
-    });
-  })();
-  </script>
   </section>
 </main>
 
