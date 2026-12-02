@@ -595,13 +595,14 @@ const INDEX = `<!DOCTYPE html>
 <style>
   /* ============ 基础 ============ */
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
+  /* 根滚动容器：不设 height，让 html 自然高度随内容滚动；横向裁切用 clip（不产生内滚容器） */
   body {
+    min-height: 100%;
     background: ${SITE.bgColor} url(__BG__) center / cover no-repeat fixed;
     color: #111827;
     font: 16px/1.6 "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont,
           "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; }
