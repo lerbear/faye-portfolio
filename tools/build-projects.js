@@ -195,7 +195,7 @@ const BUBBLE_JS = `
 const TOC_CSS = `
 /* ── 文章目录工具条 + 底部抽屉 ── */
 .ptoc { position: fixed; left: 0; right: 0; top: 0; z-index: 20; height: 46px;
-  display: flex; align-items: center; padding: 0 max(22px, calc((100vw - 1180px) / 2));
+  display: flex; align-items: center; padding: 0 max(22px, calc((100% - 1180px) / 2));
   background: rgba(243,245,244,.78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
   opacity: 0; transform: translateY(-100%); pointer-events: none;
@@ -222,7 +222,7 @@ const TOC_CSS = `
   box-shadow: var(--shadow-pop);
   transition: transform .28s cubic-bezier(.2,.7,.3,1), opacity .24s ease; }
 @media (min-width: 901px) {
-  .ptoc-sheet { top: 52px; right: max(22px, calc((100vw - 1180px) / 2));
+  .ptoc-sheet { top: 52px; right: max(22px, calc((100% - 1180px) / 2));
     width: 320px; max-height: min(60vh, 520px);
     border-radius: 14px;
     opacity: 0; transform: translateY(-8px); pointer-events: none; }
@@ -239,7 +239,7 @@ const TOC_CSS = `
 /* 面板层级高于工具条（300>20）：移动端抽屉直接盖住工具条右半（☰ 区域），
    「本文目录」不再被毛玻璃压灰；工具条通栏毛玻璃保持完整不断开 */
 /* 打开态：章节名最长不超过抽屉左缘（小屏保底 96px），避免与标题打架 */
-.ptoc.is-top .ptoc__name { max-width: clamp(96px, calc(100vw - min(78vw, 340px) - 116px), 100%); }
+.ptoc.is-top .ptoc__name { max-width: clamp(96px, calc(100% - min(78vw, 340px) - 116px), 100%); }
 /* 抽屉内关闭按钮（移动端显示；PC 端用工具条上的 ✕） */
 .ptoc-sheet__x { margin-left: auto; width: 30px; height: 30px; flex: none;
   display: none; align-items: center; justify-content: center;

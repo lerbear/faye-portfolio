@@ -42,7 +42,7 @@
   .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20;
          display: flex; justify-content: space-between; align-items: center;
          /* 内容限宽居中（同 Gemini 顶栏）：视口够宽时两侧自动撑到 1180，不够则保底 48 */
-         height: 68px; padding: 0 max(48px, calc((100vw - 1180px) / 2));
+         height: 68px; padding: 0 max(48px, calc((100% - 1180px) / 2));
          transition: height .28s cubic-bezier(.22, 1, .36, 1), background .3s ease, box-shadow .3s ease; }
 /* 往下滑以后：高度收缩 + 透明玻璃底（底色做淡 .46，靠更强的虚化出玻璃感） */
 .nav.is-scrolled { height: 56px; background: rgba(255,255,255,.46);
@@ -210,7 +210,7 @@ transition: transform .3s cubic-bezier(.2,.7,.3,1), border-color .3s ease, color
     /* 滚动吸附（仅手机宽度生效）：吸附点=首屏顶与绿底区起点（背景变色缝）；work 不设点，长列表里不被打断 */
     html { scroll-snap-type: y proximity; }
     .hero, .bgstack { scroll-snap-align: start; }
-    .nav { height: 56px; padding: 0 max(22px, calc((100vw - 1180px) / 2)); }
+    .nav { height: 56px; padding: 0 max(22px, calc((100% - 1180px) / 2)); }
     .nav.is-scrolled { height: 48px; }
     .nav__links { gap: 16px; }
     .nav__links a { font-size: 12.5px; letter-spacing: .08em; }
@@ -456,40 +456,44 @@ NAV.forEach(function (item) {
 /* ===== About 覆盖层 ===== */
 /* 全覆盖：铺满整个视口，四周不留空隙；自带顶栏 */
 .ovl {
-  position: fixed; inset: 0; z-index: 25;
+  position: fixed; inset: 0; z-index: 400;
   display: flex; flex-direction: column; overflow: hidden;
-  background: linear-gradient(135deg,
-              rgba(255,255,255,.75) 0%,
-              rgba(255,255,255,.68) 30%,
-              rgba(255,255,255,.34) 62%,
-              rgba(255,255,255,.06) 100%);
+  /* 祖先层绝不设 opacity < 1，避免形成 Backdrop Root 阻断子元素采样真实背景 */
+  visibility: hidden; pointer-events: none;
+  transition: visibility 0s linear .24s;
 }
-/* 打开/关闭过渡：整层淡入 + 内容区轻微上浮 */
-.ovl { opacity: 0; visibility: hidden; transition: opacity .18s ease, visibility 0s linear .22s; }
-.ovl.is-open { opacity: 1; visibility: visible; transition: opacity .18s ease; }
-.ovl__scroll { transform: translateY(8px); transition: transform .24s cubic-bezier(.2,.7,.3,1); }
-.ovl.is-open .ovl__scroll { transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  .ovl, .ovl__scroll { transition: none !important; }
-  .ovl__scroll { transform: none !important; }
-}
-
+.ovl.is-open { visibility: visible; pointer-events: auto; transition: visibility 0s; }
 .ovl[hidden] { display: none; }
-.ovl::before {           /* 斜向反光带，增加玻璃感 */
-  content: ""; position: absolute; inset: -12% -22%; pointer-events: none;
-  background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,.5) 50%, transparent 58%);
+
+/* 平级伪元素承载反光带 + 白雾渐变（不是玻璃层的祖先，不阻断 backdrop 采样） */
+.ovl::before {
+  content: ""; position: absolute; inset: -12% -22%; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 42%, rgba(255,255,255,.5) 50%, transparent 58%),
+    linear-gradient(135deg,
+      rgba(255,255,255,.75) 0%,
+      rgba(255,255,255,.68) 30%,
+      rgba(255,255,255,.34) 62%,
+      rgba(255,255,255,.06) 100%);
+  opacity: 0;
+  transition: opacity .22s ease;
 }
-/* 顶栏：左品牌名 + 右 ✕ */
+.ovl.is-open::before { opacity: 1; }
+
+/* 顶栏：左品牌名 + 右 ✕（右侧固定 +9px 使 ✕ 中心对准 /About 字母 o；窄屏 +4px） */
 .ovl__bar {
   flex: none; position: relative; z-index: 2;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 calc(max(48px, calc((100vw - 1180px) / 2)) + clamp(16px, 4vw, 36px)) 0 max(48px, calc((100vw - 1180px) / 2));
+  padding: 0 calc(max(48px, calc((100% - 1180px) / 2)) + 9px) 0 max(48px, calc((100% - 1180px) / 2));
   height: 68px;
   background: rgba(255,255,255,.5);
-  -webkit-backdrop-filter: blur(20px) saturate(1.4);
-  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(0px) saturate(1);
+  backdrop-filter: blur(0px) saturate(1);
   border-bottom: 1px solid rgba(20, 48, 31, .07);
+  opacity: 0;
+  transition: opacity .2s ease, -webkit-backdrop-filter .22s ease, backdrop-filter .22s ease;
 }
+.ovl.is-open .ovl__bar { opacity: 1; -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); }
 .ovl__bar.is-scrolled { height: 56px; }
 .ovl__brand { font-size: 19px; font-weight: 700; letter-spacing: .01em; color: #111827; }
 .ovl__brand em { font-style: italic; font-weight: 400; color: #25965D; }
@@ -502,18 +506,35 @@ NAV.forEach(function (item) {
 .ovl__scroll {
   flex: 1; overflow-y: auto; overscroll-behavior: contain;
   padding: 34px 24px 90px;
+  position: relative; z-index: 1;
 }
 .ovl__panel {
   position: relative; max-width: 880px; margin: 0 auto;
 }
 .ovl__card {
   background: rgba(255,255,255,.5);
-  -webkit-backdrop-filter: blur(26px) saturate(1.4);
-  backdrop-filter: blur(26px) saturate(1.4);
+  -webkit-backdrop-filter: blur(0px) saturate(1);
+  backdrop-filter: blur(0px) saturate(1);
   border: 1px solid rgba(255,255,255,.72);
   border-radius: 28px;
   padding: 54px 56px 60px;
   box-shadow: 0 30px 80px rgba(16, 60, 38, .16);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity .22s ease,
+    transform .24s cubic-bezier(.2,.7,.3,1),
+    -webkit-backdrop-filter .24s ease,
+    backdrop-filter .24s ease;
+}
+.ovl.is-open .ovl__card {
+  opacity: 1; transform: none;
+  -webkit-backdrop-filter: blur(26px) saturate(1.4);
+  backdrop-filter: blur(26px) saturate(1.4);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ovl, .ovl::before, .ovl__bar, .ovl__card { transition: none !important; }
+  .ovl__card { transform: none !important; }
 }
 /* 头像是异形相框（不是正圆）：形状由内联 SVG 的 clipPath 决定 */
 .ovl__avatar {
@@ -556,7 +577,7 @@ body.about-open { overflow: hidden; }   /* modal 惯例：锁背景滚动，避�
 .ovl__scroll::-webkit-scrollbar-thumb { background: rgba(20,48,31,.18); border-radius: 6px; }
 .ovl__scroll::-webkit-scrollbar-track { background: transparent; }
 @media (max-width: 720px) {
-  .ovl__bar { padding: 0 calc(max(22px, calc((100vw - 1180px) / 2)) + 20px) 0 max(22px, calc((100vw - 1180px) / 2)); height: 56px; }
+  .ovl__bar { padding: 0 calc(max(22px, calc((100% - 1180px) / 2)) + 4px) 0 max(22px, calc((100% - 1180px) / 2)); height: 56px; }
   .ovl__bar.is-scrolled { height: 48px; }
   .ovl__scroll { padding: 20px 14px 70px; }
   .ovl__card { padding: 34px 22px 40px; border-radius: 22px; }
@@ -564,7 +585,7 @@ body.about-open { overflow: hidden; }   /* modal 惯例：锁背景滚动，避�
 }
 /* 与主导航窄屏断点对齐：721~900 区间同样收窄，保证 ✕ 与 /About 入口同轴 */
 @media (min-width: 721px) and (max-width: 900px){
-  .ovl__bar{padding:0 calc(max(22px,calc((100vw - 1180px)/2)) + 20px) 0 max(22px,calc((100vw - 1180px)/2));height:56px;}
+  .ovl__bar{padding:0 calc(max(22px,calc((100% - 1180px)/2)) + 9px) 0 max(22px,calc((100% - 1180px)/2));height:56px;}
   .ovl__bar.is-scrolled{height:48px;}
 }
 
@@ -672,7 +693,7 @@ body.about-open { overflow: hidden; }   /* modal 惯例：锁背景滚动，避�
       ovl.hidden = true;
       /* 动画结束后再解除背景锁定，避免淡出途中页面可滚动造成的“下跳” */
       document.body.classList.remove('about-open');
-    }, 220);
+    }, 240);
   }
 
   // 开启入口：导航里的 /About，以及各页手写的 [data-open-about]

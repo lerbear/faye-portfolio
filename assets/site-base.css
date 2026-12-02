@@ -69,7 +69,7 @@ body {
   position: fixed; top: 0; left: 0; right: 0; z-index: 20;
   display: flex; justify-content: space-between; align-items: center;
   /* 内容限宽居中：视口够宽时两侧自动撑到 1180，不够则保底 48 */
-  height: 68px; padding: 0 max(48px, calc((100vw - 1180px) / 2));
+  height: 68px; padding: 0 max(48px, calc((100% - 1180px) / 2));
   transition: height .28s cubic-bezier(.22, 1, .36, 1), background .3s ease, box-shadow .3s ease;
 }
 /* 案例页专用：导航不跟随滚动（随页面滚走），顶部只留给文章目录工具条 */
@@ -156,7 +156,7 @@ body {
 }
 
 @media (max-width: 720px) {
-  .nav { height: 56px; padding: 0 max(22px, calc((100vw - 1180px) / 2)); }
+  .nav { height: 56px; padding: 0 max(22px, calc((100% - 1180px) / 2)); }
   .nav.is-scrolled { height: 48px; }
   .nav__links { gap: 16px; }
   .nav__links a { font-size: 12.5px; letter-spacing: .08em; }
@@ -169,7 +169,7 @@ body {
 
 /* 与 About 顶栏断点对齐：721~900 区间导航同步收窄，保证两者左右同轴 */
 @media (min-width: 721px) and (max-width: 900px){
-  .nav{padding:0 max(22px,calc((100vw - 1180px)/2));height:56px;}
+  .nav{padding:0 max(22px,calc((100% - 1180px)/2));height:56px;}
   .nav.is-scrolled{height:48px;}
 }
 
