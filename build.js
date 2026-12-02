@@ -345,11 +345,18 @@ function syncWorkAbout() {
   if (!fs.existsSync(P)) return;
   let s = fs.readFileSync(P, 'utf8');
   // 先拆掉旧的注入块（幂等，方便改版后重灌）
+  // 双标记截取：只替换 About 覆盖层本身，其后内容（含页脚/脚本）一律保留
   const MARK = '<!-- ===== About 覆盖层（浮在当前页上，不跳转） ===== -->';
+  const END_MARK = '<!-- ===== /About 覆盖层 ===== -->';
   const i = s.indexOf(MARK);
   if (i >= 0) {
-    const j = s.indexOf('</' + 'script>', i);
-    if (j >= 0) s = s.slice(0, i).trimEnd() + '\n' + s.slice(j + 9).trimStart();   // 避免每次构建累积空行
+    const k = s.indexOf(END_MARK, i);
+    if (k >= 0) {
+      s = s.slice(0, i).trimEnd() + '\n' + s.slice(k + END_MARK.length).trimStart();
+    } else {
+      const j = s.indexOf('</' + 'script>', i);
+      if (j >= 0) s = s.slice(0, i).trimEnd() + '\n' + s.slice(j + 9).trimStart();
+    }
   }
   if (!s.includes('</body>')) { console.warn('⚠ work 页没有 </body>'); return; }
   fs.writeFileSync(P, s.replace('</body>', aboutSnippet() + '\n</body>'));
