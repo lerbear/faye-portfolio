@@ -704,7 +704,7 @@ const INDEX = `<!DOCTYPE html>
 .nav.is-scrolled { height: 56px; background: rgba(255,255,255,.46);
 -webkit-backdrop-filter: blur(26px) saturate(1.6);
 backdrop-filter: blur(26px) saturate(1.6);
-box-shadow: 0 6px 24px rgba(15, 16, 21, .08); }
+box-shadow: 0 1px 0 rgba(20, 48, 31, .12); }
   .nav__logo { font-size: 19px; font-weight: 700; letter-spacing: .01em;
                color: #111827; text-decoration: none;
                transition: color .25s ease; }
