@@ -887,7 +887,7 @@ height: 46px;
 display: grid;
 place-items: center;
 border-radius: 50%;
-background: rgba(17, 24, 39, .78);
+background: rgba(17, 24, 39, .66);   /* 浅一点的深色玻璃 */
 color: #fff;
 box-shadow: var(--shadow-pop);
 backdrop-filter: blur(6px);
@@ -895,11 +895,14 @@ backdrop-filter: blur(6px);
 opacity: 0;
 transform: translateY(14px) scale(.92);
 pointer-events: none;
-transition: opacity .22s ease, transform .22s ease, background .18s ease;
+transition: opacity .26s cubic-bezier(.16, 1, .3, 1), transform .3s cubic-bezier(.16, 1, .3, 1), background .22s ease;
 }
+.totop svg { transition: transform .28s cubic-bezier(.16, 1, .3, 1); }
 .totop.is-on { opacity: 1; transform: none; pointer-events: auto; }
 @media (hover: hover) and (pointer: fine) {
-.totop:hover { background: var(--brand-deep); }
+.totop.is-on:hover { background: var(--brand-deep); transform: scale(1.06); }
+.totop.is-on:hover svg { transform: translateY(-2px); }
+.totop.is-on:active { transform: scale(.94); }
 }
 @media (max-width: 720px) {
 .totop {
