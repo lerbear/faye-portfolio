@@ -61,8 +61,8 @@ function fragment(file) {
         const s = wrap(c);
         if (s.trim()) extraStyles.push(s);
       } else if (c.tagName === 'script') {
+        if ((c.attrs || []).some(a => a.name === 'src')) continue; // 只跳过带 src 的外链脚本，保留正文含 src= 的内联脚本
         const s = wrap(c);
-        if (/src=/.test(s)) continue;                 // 外链库不搬（页面头部统一提供本地版）
         if (/tailwind\.config/i.test(s)) continue;    // CDN 时代的配置不需要了
         if (!s.trim()) continue;
         tailScripts.push(s);

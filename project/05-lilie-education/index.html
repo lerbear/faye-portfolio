@@ -804,6 +804,44 @@
       color: #111;
     }
   </style>
+<script>
+  (function(){
+    var wrap = document.getElementById('essay-bank-showcase');
+    var stage = document.getElementById('essayBankStage');
+    function fit(){
+      if (!wrap || !stage) return;
+      var s = wrap.clientWidth / 1600;
+      stage.style.transform = 'scale(' + s + ')';
+    }
+    fit();
+    if (window.__lilieFitHandler) window.removeEventListener('resize', window.__lilieFitHandler);
+    window.__lilieFitHandler = fit;
+    window.addEventListener('resize', fit);
+    if (typeof ResizeObserver !== 'undefined' && wrap) {
+      new ResizeObserver(fit).observe(wrap);
+    }
+
+    var ytBox = document.getElementById('lilieYtBox');
+    if (ytBox && !ytBox.__ytBound) {
+      ytBox.__ytBound = true;
+      ytBox.addEventListener('click', function () {
+        if (window.innerWidth < 520) {
+          window.open('https://www.youtube.com/watch?v=tOOpus8xSVU', '_blank', 'noopener');
+          return;
+        }
+        ytBox.innerHTML = '<iframe src="https://www.youtube.com/embed/tOOpus8xSVU?autoplay=1" title="Lilie Educational Long-Form Video" style="width:100%;height:100%;border:0;display:block;" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+      });
+    }
+    document.querySelectorAll('#essay-bank-showcase img[data-fb]').forEach(function(img){
+      img.addEventListener('error', function(){
+        var fb = img.getAttribute('data-fb');
+        if (fb){ img.removeAttribute('data-fb'); img.src = fb; }
+        else { img.style.visibility = 'hidden'; }
+      });
+      if (img.complete && img.naturalWidth === 0) img.dispatchEvent(new Event('error'));
+    });
+  })();
+  </script>
   </section>
 </main>
 

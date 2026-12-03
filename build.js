@@ -372,8 +372,12 @@ function aboutJS() {
     var x = ovl.querySelector('[data-close]');
     if (x) x.focus && x.focus();
   }
+  // #about 直链进入（尾注入口）：hash 变化即开
+  window.addEventListener('hashchange', function () { if (location.hash === '#about') open(); });
+
   function close() {
-    if (!ovl.classList.contains('is-open') && ovl.hidden) return;   // 幂等：已关闭不重复
+    if (!ovl.classList.contains('is-open') && ovl.hidden) return;
+    if (location.hash === '#about') history.replaceState(null, '', location.pathname + location.search);   // 幂等：已关闭不重复
     ovl.classList.remove('is-open');
     document.body.classList.remove('about-active');   // 第 0ms：右侧链接立即开始淡回
     clearTimeout(ovl.__hideTimer);
@@ -950,7 +954,7 @@ __PROJECT__
     <nav class="colophon__links">
       <a href="/project/">Project 案例 ↗</a>
       <a href="/work/">Work 作品集 ↗</a>
-      <a href="/#about">About 完整履历</a>
+      <a href="#about" data-open-about role="button">About 完整履历</a>
     </nav>
   </div>
   <div class="colophon__meta">
