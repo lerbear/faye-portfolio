@@ -20,6 +20,8 @@ const OUT = path.join(ROOT, 'deploy');
 
 const FILES = [
   'index.html',
+  '_headers',    // CF Pages 边缘缓存 + 安全头 + X-Robots-Tag（私密模式）
+  'robots.txt',  // 公网搜索引擎/AI 语料爬虫默认 Disallow，社交卡片与审计 agent 显式放行
   '_redirects',
   'favicon.ico',   // 浏览器无 link 时的兜底请求路径
   path.join('work', 'index.html'),

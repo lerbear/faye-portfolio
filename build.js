@@ -235,13 +235,13 @@ function aboutCSS() {
     backdrop-filter .34s ease .02s;
 }
 /* 卡片内部半拍微错峰：头像标题先落，履历章节晚 ~45ms 跟上 */
-.ovl__avatar, .ovl__card > h1, .ovl__tagline, .ovl__sec {
+.ovl__avatar, .ovl__card > .ovl__title, .ovl__tagline, .ovl__sec {
   opacity: 0;
   transform: translateY(8px);
   transition: opacity .16s ease, transform .18s ease;
 }
 .ovl.is-open .ovl__avatar,
-.ovl.is-open .ovl__card > h1,
+.ovl.is-open .ovl__card > .ovl__title,
 .ovl.is-open .ovl__tagline {
   opacity: 1; transform: none;
   transition: opacity .36s cubic-bezier(.16, 1, .3, 1) .06s, transform .42s cubic-bezier(.16, 1, .3, 1) .06s;
@@ -252,8 +252,8 @@ function aboutCSS() {
 }
 @media (prefers-reduced-motion: reduce) {
   .ovl, .ovl::before, .ovl__bar, .ovl__x, .ovl__card,
-  .ovl__avatar, .ovl__card > h1, .ovl__tagline, .ovl__sec { transition: none !important; }
-  .ovl__bar, .ovl__card, .ovl__avatar, .ovl__card > h1, .ovl__tagline, .ovl__sec { transform: none !important; }
+  .ovl__avatar, .ovl__card > .ovl__title, .ovl__tagline, .ovl__sec { transition: none !important; }
+  .ovl__bar, .ovl__card, .ovl__avatar, .ovl__card > .ovl__title, .ovl__tagline, .ovl__sec { transform: none !important; }
 }
 /* 头像是异形相框（不是正圆）：形状由内联 SVG 的 clipPath 决定 */
 .ovl__avatar {
@@ -261,11 +261,11 @@ function aboutCSS() {
   margin: 0 auto 22px;
   filter: drop-shadow(0 12px 26px rgba(16, 60, 38, .20));
 }
-.ovl__card h1 {
+.ovl__card .ovl__title {
   font-size: clamp(26px, 3vw, 36px); font-weight: 700; letter-spacing: -.02em;
   color: #111827; text-align: center; margin: 0;
 }
-.ovl__card h1 span { display: block; font-size: .5em; font-weight: 500;
+.ovl__card .ovl__title span { display: block; font-size: .5em; font-weight: 500;
   letter-spacing: .14em; color: #6B7280; margin-top: 6px; }
 .ovl__tagline { text-align: center; color: #1b6e44; font-size: clamp(14px,1.4vw,17px);
   margin: 14px 0 0; letter-spacing: .04em; }
@@ -340,7 +340,7 @@ function aboutBody() {
   + '        <image href="' + ABOUT.avatar + '" x="0" y="0" width="' + BOX + '" height="' + BOX
   + '" preserveAspectRatio="xMidYMid slice" clip-path="url(#aboutAvatarClip)"/>\n'
   + '      </svg>\n'
-  + '      <h1>' + esc(ABOUT.name) + ' <span>' + esc(ABOUT.en) + '</span></h1>\n'
+  + '      <h2 class="ovl__title">' + esc(ABOUT.name) + ' <span>' + esc(ABOUT.en) + '</span></h2>\n'
   + '      <p class="ovl__tagline">' + esc(ABOUT.tagline) + '</p>\n'
   + '      <section class="ovl__sec">\n        <h2>教育背景</h2>\n        <ul>\n' + edu + '\n        </ul>\n      </section>\n'
   + '      <section class="ovl__sec">\n        <h2>工作与实习经历</h2>\n' + jobs + '\n      </section>\n'
@@ -664,6 +664,8 @@ const INDEX = `<!DOCTYPE html>
 <meta property="og:title" content="${SITE.title}">
 <meta property="og:description" content="${SITE.description}">
 <meta property="og:type" content="website">
+<link rel="canonical" href="https://fangyu.cyou/">
+<meta property="og:url" content="https://fangyu.cyou/">
 <!-- 分享图：与作品墙共用素材站的拼贴封面（绝对地址，避免相对路径抓不到） -->
 <meta property="og:image" content="https://cdn.assets.new.tg/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -902,6 +904,30 @@ transition: transform .3s cubic-bezier(.2,.7,.3,1), border-color .3s ease, color
               cursor: pointer; transition: color .25s ease; }
 .nav__close:hover { color: #1b6e44; }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://fangyu.cyou/",
+  "name": "蔡芳瑜 · 作品集",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "蔡芳瑜",
+    "alternateName": "Faye Cai",
+    "url": "https://fangyu.cyou/",
+    "image": "https://fangyu.cyou/assets/about-avatar.webp",
+    "jobTitle": "B2B Content Marketing & Growth Specialist",
+    "description": "B2B 内容营销 / 新媒体运营 / 视觉叙事",
+    "knowsAbout": [
+      "B2B Content Marketing",
+      "Omnichannel Growth",
+      "Sales Enablement",
+      "Video Production",
+      "Technical SEO"
+    ]
+  }
+}
+</script>
 </head>
 <body id="top">
 
@@ -1104,7 +1130,8 @@ function buildWall() {
   let wIndex = fs.readFileSync(path.join(WALL, 'index.html'), 'utf8');
   wIndex = wIndex
     .replace('<base href="/">', '')
-    .replace(/(og:image|twitter:image)" content="\//g, '$1" content="/work/');
+    // 幂等：仅把「站点根相对」的 OG 图改成 /work/ 前缀（已是 /work/ 或绝对地址的跳过，防 /work/work/）
+    .replace(/(og:image|twitter:image)" content="\/(?!work\/)/g, '$1" content="/work/');
   fs.writeFileSync(path.join(WORK, 'index.html'), wIndex);
 
   // app.js：数据路径挂到 /work/；关闭详情回到 /work/ 而不是站点根

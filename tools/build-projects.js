@@ -17,12 +17,17 @@ const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'project');
 
 const PROJECTS = [
-  { n: '01', slug: '01-content-growth', name: '内容增长', file: '01-content-growth.html' },
-  { n: '02', slug: '02-omnichannel-growth', name: '整合营销', file: '02-omnichannel-growth.html' },
-  { n: '03', slug: '03-sales-enablement', name: '销售赋能', file: '03-sales-enablement.html' },
+  { n: '01', slug: '01-content-growth', name: '内容增长', file: '01-content-growth.html',
+    desc: '内容增长案例（蔡芳瑜）：从公域广泛触达到高意向潜客转化，涵盖 YouTube 频道增长、爆款短视频切片与长尾 SEO 内容矩阵。' },
+  { n: '02', slug: '02-omnichannel-growth', name: '整合营销', file: '02-omnichannel-growth.html',
+    desc: '整合营销案例（蔡芳瑜）：以 Webinar 为核心引擎的全渠道增长闭环，打通活动策划、多触点分发与线索孵化。' },
+  { n: '03', slug: '03-sales-enablement', name: '销售赋能', file: '03-sales-enablement.html',
+    desc: '销售赋能案例（蔡芳瑜）：点击之后的信任构建与客户引导（Onboarding），打造高转化销售物料与产品实操指南。' },
   { n: '04', slug: '04-video-production', name: '视频创作', file: null, href: '/work/' },
-  { n: '05', slug: '05-lilie-education', name: '教育长视频', file: '05-lilie-education.html' },
-  { n: '06', slug: '06-traditional-media', name: '传统媒体', file: '06-traditional-media.html' },
+  { n: '05', slug: '05-lilie-education', name: '教育长视频', file: '05-lilie-education.html',
+    desc: '教育长视频与 AI 工作流案例（蔡芳瑜）：Lilie 雅思教育长视频剪辑、双语字幕精校、Agent 自动化口播流水线与 WordPress 官网发布。' },
+  { n: '06', slug: '06-traditional-media', name: '传统媒体', file: '06-traditional-media.html',
+    desc: '传统媒体与公众号主笔案例（蔡芳瑜）：深度图文报道、公众号爆款内容策划与高阅读完成率视觉排版。' },
 ];
 
 /* 从源 HTML 里抽出文章本体：parse5 解析后取第一个 <main>（自带 bg-white rounded-3xl shadow-xl），
@@ -764,6 +769,8 @@ function page(activeSlug) {
   const active = PROJECTS.find((p) => p.slug === activeSlug) || PROJECTS[0];
   // 只给了外链、没内容可写的案例（如 04）：整页自动跳走
   if (active.href && !active.file) return redirectPage(active);
+  // Canonical：落地页渲染的就是 01，与 /project/01-content-growth/ 同内容 → 统一指向该 URL，避免权重分散
+  const canonical = `https://fangyu.cyou/project/${active.slug}/`;
   const aboutPath = path.join(ROOT, 'components', '_about-snippet.html');
   const about = fs.existsSync(aboutPath) ? fs.readFileSync(aboutPath, 'utf8') : '';
 
@@ -776,10 +783,12 @@ function page(activeSlug) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${active.name} · Project · 蔡芳瑜</title>
-<meta name="description" content="项目案例：${PROJECTS.map((p) => p.name).join(' / ')}">
+<meta name="description" content="${active.desc || ('项目案例：' + PROJECTS.map((p) => p.name).join(' / '))}">
+<link rel="canonical" href="${canonical}">
+<meta property="og:url" content="${canonical}">
 <!-- OG / Twitter 分享图：与站点其它页统一用素材站拼贴封面（绝对地址，避免相对路径抓不到） -->
 <meta property="og:title" content="${active.name} · Project · 蔡芳瑜">
-<meta property="og:description" content="项目案例：${PROJECTS.map((p) => p.name).join(' / ')}">
+<meta property="og:description" content="${active.desc || ('项目案例：' + PROJECTS.map((p) => p.name).join(' / '))}">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://cdn.assets.new.tg/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -795,6 +804,21 @@ function page(activeSlug) {
 <link rel="stylesheet" href="/assets/project-page.css">
 <style>${TOC_CSS}${BUBBLE_CSS}</style>
 <script src="/assets/vendor/chart.umd.min.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "${active.name} · Project · 蔡芳瑜",
+  "description": "${active.desc || ('项目案例：' + PROJECTS.map((p) => p.name).join(' / '))}",
+  "url": "${canonical}",
+  "author": {
+    "@type": "Person",
+    "name": "蔡芳瑜",
+    "alternateName": "Faye Cai",
+    "url": "https://fangyu.cyou/"
+  }
+}
+</script>
 </head>
 <body class="ppage">
 
@@ -809,7 +833,7 @@ function page(activeSlug) {
 
 <main class="pwrap">
   <header class="phero">
-    <h1 class="phero__title">/Project</h1>
+    <div class="phero__title">/Project</div>
     <nav class="ptabs" role="tablist" aria-label="项目书签">
 ${tabs(active.slug)}
     </nav>
